@@ -1,0 +1,11 @@
+<odoo>
+    <data>
+        <record id="action_vetenery_dashboard" model="ir.actions.client">
+            <field name="name">Dashboard</field>
+            <field name="tag">vetenery_dashboard.dashboard</field>
+        </record>
+
+        <menuitem name="Dashboard" id="menu_vetenery_dahsboard" parent="pragtech_veterinary_app.medical_menu"
+                action="action_vetenery_dashboard" sequence="1"/>
+    </data>
+</odoo>

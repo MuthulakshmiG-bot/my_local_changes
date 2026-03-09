@@ -1,0 +1,185 @@
+<templates xml:space="preserve">
+    <t t-name="vetenery_dashboard.template" owl="1">
+        <div class="vh-100 overflow-auto" style="background-color: #f7f7f7;">
+            <div class="vh-100 overflow-auto" style="margin-bottom: 30px; background-color: #f7f7f7;">
+                <div class="row m-3">
+                    <div class="col-lg-12">
+                        <div class="row">
+                            <div class="col m-0 p-0">
+                                <div class="shadow-sm border m-2 p-4 bg-white">
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <h1 class="text-dark fw-bold">Veterinary Management Dashboard</h1>
+                                        <div>
+                                            <select class="form-select" t-model="state.period" t-on-change="onChangePeriod">
+                                                <option value="0">Today</option>
+                                                <option value="7">Last 7 Days</option>
+                                                <option value="30">Last 30 Days</option>    
+                                                <option value="90">Last 90 Days</option>
+                                                <option value="365">Last 365 Days</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row m-3">
+                            <!-- appointments -->
+                            <div class="col-lg-3">
+                              <div class="header-card" style="background-color: #624BFF;">
+                                  <div class="header-card__detail">
+                                      <i class="fa fa-calendar header-card__icon"></i>
+                                      <div class="header-card__text">
+                                          <p class="header-card__title">Appointments</p>
+                                          <p class="header-card__count" id="appointment_count">Loading...</p>
+                                          <a href="#" class="header-card__link" t-on-click="(ev) => this.onClickAppointmentsBtn(ev)">More info</a>
+                                      </div>
+                                  </div>
+                              </div>
+                          </div>
+
+                           <!-- Todays appointments -->
+                            <div class="col-lg-3">
+                                <div class="header-card" style="background-color: #5B2C6F;">
+                                    <div class="header-card__detail">
+                                        <i class="fa fa-book header-card__icon"></i>
+                                        <div class="header-card__text">
+                                            <p class="header-card__title">Today's Appointments</p>
+                                            <p class="header-card__count" id="todays_appointment_count">Loading...</p>
+                                            <a href="#" class="header-card__link" t-on-click="(ev) => this.onClickTodayAppointmentBtn(ev)">More info</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                             <!-- Admtted Pets -->
+                            <div class="col-lg-3">
+                                <div class="header-card" style="background-color: #637381;">
+                                    <div class="header-card__detail">
+                                        <i class="fa fa-paw header-card__icon"></i>
+                                        <div class="header-card__text">
+                                            <p class="header-card__title">Admitted Pets</p>
+                                            <p class="header-card__count" id="pet_details">Loading...</p>
+                                            <a href="#" class="header-card__link" t-on-click="(ev) => this.onClickInpatientBtn(ev)">More info</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                             <!-- Emergency Cases -->
+                            <div class="col-lg-3">
+                                <div class="header-card" style="background-color: #198754;">
+                                    <div class="header-card__detail">
+                                        <i class="fa fa-ambulance header-card__icon"></i>
+                                        <div class="header-card__text">
+                                            <p class="header-card__title">Emergency Cases</p>
+                                            <p class="header-card__count" id="emergency_cases_count">Loading...</p>
+                                            <a href="#" class="header-card__link" t-on-click="(ev) => this.onClickEmergencyBtn(ev)">More info</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row m-3">
+                            <!-- Today's Lab Test -->
+                            <div class="col-lg-3">
+                              <div class="header-card" style="background-color: #008B8B;">
+                                  <div class="header-card__detail">
+                                      <i class="fa fa-flask header-card__icon"></i>
+                                      <div class="header-card__text">
+                                          <p class="header-card__title">Today's Lab Test</p>
+                                          <p class="header-card__count" id="todays_lab_test_count">Loading...</p>
+                                          <a href="#" class="header-card__link" t-on-click="(ev) => this.onClickLabRequestBtn(ev)">More info</a>
+                                      </div>
+                                  </div>
+                              </div>
+                          </div>
+
+                            <!-- Surgery -->
+                            <div class="col-lg-3">
+                              <div class="header-card" style="background-color: #DC3545;">
+                                  <div class="header-card__detail">
+                                      <i class="fa fa-cut header-card__icon"></i>
+                                      <div class="header-card__text">
+                                          <p class="header-card__title">Surgery</p>
+                                          <p class="header-card__count" id="surgery_count">Loading...</p>
+                                          <a href="#" class="header-card__link" t-on-click="(ev) => this.onClickSurgeryCaseBtn(ev)">More info</a>
+                                      </div>
+                                  </div>
+                              </div>
+                          </div>
+
+                           <!-- Revenue -->
+                          <div class="col-lg-3">
+                            <div class="header-card" style="background-color: #5F4339;">
+                                <div class="header-card__detail">
+                                    <i class="fa fa-money header-card__icon"></i>
+                                    <div class="header-card__text">
+                                        <p class="header-card__title">Revenue</p>
+                                        <p class="header-card__count" id="total_revenue">Loading...</p>
+                                        <a href="#" class="header-card__link" t-on-click="(ev) => this.onClickRevenue(ev)">More info</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                         </div>
+                        </div>
+
+            <!-- service based chart view -->
+                    <div class="col-lg-4">
+                        <div class="row">
+                            <div class="col m-0 p-0">
+                                <div class="shadow-sm border m-2 p-4 bg-white">
+                                    <div class="d-flex align-items-center justify-content-center">
+                                        <h3 class="text-primary fw-bold">Service Based Appointments</h3>
+                                        <div class="px-3 -y-1 bg-primary cursor-pointer"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <canvas t-ref="chart" id="service_appointment"></canvas>
+                        </div>
+                    </div>
+            
+            
+            
+            <!-- doctor based appointments -->
+                    <div class="col-lg-4">
+                        <div class="row">
+                            <div class="col m-0 p-0">
+                                <div class="shadow-sm border m-2 p-4 bg-white">
+                                    <div class="d-flex align-items-center justify-content-center">
+                                        <h3 class="text-primary fw-bold">Doctor Based Appointments</h3>
+                                        <div class="px-3 -y-1 bg-primary cursor-pointer"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <canvas t-ref="chart1" id="doctor_appointment"></canvas>
+                        </div>
+                    </div>
+
+             <!-- doctor based revenue -->
+                    <div class="col-lg-4">
+                        <div class="row">
+                            <div class="col m-0 p-0">
+                                <div class="shadow-sm border m-2 p-4 bg-white">
+                                    <div class="d-flex align-items-center justify-content-center">
+                                        <h3 class="text-primary fw-bold">Doctors Based Revenue</h3>
+                                        <div class="px-3 -y-1 bg-primary cursor-pointer">
+                </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <canvas t-ref="chart2" id="doctor_revenue"/>
+                        </div>
+                    </div>        
+                
+           
+           
+                       
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

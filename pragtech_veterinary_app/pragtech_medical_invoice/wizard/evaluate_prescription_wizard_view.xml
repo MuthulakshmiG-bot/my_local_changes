@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record model="ir.ui.view" id="evaluation_prescription_wizard_form">
+        <field name="name">appointment_prescription_wizard.form</field>
+        <field name="model">appointment.prescription.wizard</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Prescription Wizard" version="7.0">
+                <group colspan="4" col='4'>
+
+                    <field name="phy_id"/>
+
+                    <newline/>
+                    <field name="s_date"/>
+                    <field name="e_date"/>
+                </group>
+                <footer>
+                    <button string="Show" type="object" name="show_record"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+
+            </form>
+        </field>
+    </record>
+
+
+    <record model="ir.actions.act_window" id="action_medical_appointment_prescription_wizard">
+        <field name="name">Appointment Evaluation per Prescription</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">appointment.prescription.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- <menuitem name="Appointment Evaluation per Prescription" id="medical_appointment_prescription1_wizard_menu"
+              parent="pragtech_veterinary_app.medical_reporting_menu"
+              action="action_medical_appointment_prescription_wizard"/> -->
+
+</odoo>      

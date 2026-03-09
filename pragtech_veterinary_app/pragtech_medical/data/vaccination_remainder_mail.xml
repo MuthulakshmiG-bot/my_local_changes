@@ -1,0 +1,56 @@
+<odoo>
+    <data>
+        <!--Email template -->
+        <record id="email_template_vaccination_remainder" model="mail.template">
+            <field name="name">Vaccination details</field>
+            <field name="model_id" ref="pragtech_veterinary_app.model_medical_vaccination"/>
+            <field name="email_from">{{ (object.user_id.email_formatted) }}</field>
+            <field name="email_to">{{ object.email_to}}</field>
+            <field name="subject">Vaccination</field>
+            <field name="description">Vaccination Remainder</field>
+            <field name="body_html" type="html">
+                <div style="margin: 0px; padding: 0px;">
+                    <p style="margin: 0px; padding: 0px; font-size: 13px;">
+                        Dear <t t-esc="object.name.partner_id.name" />,
+                        <br/><br/>
+                        This is a friendly reminder that your next vaccination is scheduled soon.
+                        <br/><br/>
+                        <strong>Scheduled Date:</strong> <t t-esc="object.next_dose_date.strftime('%B %d, %Y')" />
+                        <br/><br/>
+                        Please ensure you attend your appointment on time for the best care.
+                        <br/><br/>
+                        If you have any questions or need to reschedule, feel free to contact us.
+                        <br/><br/>
+                        Thank you,<br/>
+                    </p>
+                </div>
+            </field>
+        </record>
+
+        <record id="email_template_vaccination_expiry" model="mail.template">
+            <field name="name">Vaccination Expiry</field>
+            <field name="model_id" ref="pragtech_veterinary_app.model_medical_vaccination"/>
+            <field name="email_from">{{ (object.user_id.email_formatted) }}</field>
+            <field name="email_to">{{ object.email_to}}</field>
+            <field name="subject">Vaccination Expiry</field>
+            <field name="description">Vaccination Expiry Remailder</field>
+            <field name="body_html" type="html">
+                <div style="margin: 0px; padding: 0px;">
+                    <p style="margin: 0px; padding: 0px; font-size: 13px;">
+                        Dear <t t-esc="object.name.partner_id.name" />,
+                        <br/><br/>
+                        This is a friendly reminder that your vaccination is now <strong style="color: red;">expired</strong>.
+                        <br/><br/>
+                        <strong>Expired On:</strong> <t t-esc="object.next_dose_date.strftime('%B %d, %Y')" />
+                        <br/><br/>
+                        Please contact us immediately to reschedule and ensure your pet stays protected.
+                        <br/><br/>
+                        If you have any questions or need assistance, feel free to reach out.
+                        <br/><br/>
+                        Thank you,<br/>
+                    </p>
+                </div>
+            </field>
+        </record>
+    </data>
+</odoo>

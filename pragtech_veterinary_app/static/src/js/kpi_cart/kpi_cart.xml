@@ -1,0 +1,15 @@
+<templates xml:space="preserve">
+    <t t-name="kpi_cart.template" owl="1">
+        <div class="col-lg-3 m-0 p-0">
+            <div class="shadow-sm border m-2 p-4 text-center kpi-card" t-attf-style="background-color: #{props.background_color};">
+                <div class="h3 d-flex align-items-center justify-content-center" style="color: #333;">
+                    <!-- Add your icon here -->
+                    <span class="me-2 fa" t-att-class="props.icon" t-attf-style="color: #{color}"></span>
+                    <span t-esc="props.name"/>
+                </div>
+                <div class="h4 fw-bold text-dark"><span t-esc="props.value"/></div>
+                </div>
+            </div>
+        
+    </t>
+</templates>
