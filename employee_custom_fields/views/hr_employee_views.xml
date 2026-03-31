@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_employee_form_inherit_custom_v1" model="ir.ui.view">
+        <field name="name">hr.employee.form.custom</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <!-- Work Tab - Before Department -->
+            <xpath expr="//field[@name='department_id']" position="before">
+                <field name="employment_number"/>
+                <field name="first_name_english"/>
+                <field name="second_name_english"/>
+                <field name="third_name_english"/>
+                <field name="last_name_english"/>
+            </xpath>
+
+            <!-- Work tab - After Manager -->
+            <xpath expr="//field[@name='parent_id']" position="after">
+                <field name="hiring_date"/>
+            </xpath>
+             <!-- Workd tab - Assets in Department Section -->
+            <xpath expr="//field[@name='department_id']" position="after">
+                <field name="assets"/>
+            </xpath>
+
+             <!-- personal tab -Visa & Work Permit -->
+            <xpath expr="//page[@name='personal_information']//field[@name='has_work_permit']" position="after">
+                <field name="qid_number"/>
+                <field name="qid_expiry"/>
+            </xpath>
+            <!--personal tab -citizenship -->
+             <xpath expr="//field[@name='identification_id']" position="after">
+                <field name="driving_license_expiry"/>
+            </xpath>
+
+
+             <!-- Vacation Section -->
+            <xpath expr="//group[@name='hr_document_group']" position="after">
+                <group name="hr_vacation_group" string="Vacation Details">
+                    <field name="vacation_due_on"/>
+                </group>
+            </xpath>
+
+
+            <!-- Personal tab - private contact session -->
+            <xpath expr="//field[@name='private_email']" position="after">
+                <field name="payment_method"/>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>
