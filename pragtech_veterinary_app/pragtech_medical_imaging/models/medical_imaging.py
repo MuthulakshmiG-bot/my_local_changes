@@ -114,19 +114,19 @@ class MedicalImagingTestRequest(models.Model):
             if request.test_price == 0:
                 raise UserError(_('Test price should not be 0.'))
 
-            partner = request.patient_id.partner_id
-
-            if not partner:
+            if not request.patient_id or not request.patient_id.partner_id:
                 raise UserError(_('Patient partner not found'))
 
-            # 🔥 Step 1: Check Appointment Invoice
-            appointment = request.appointment_id  # make sure this field exists
+            if not request.appointment_id:
+                raise UserError(_('Appointment is required to merge invoice'))
 
-            existing_invoice = False
-            if appointment and appointment.invoice_id:
-                existing_invoice = appointment.invoice_id
+            partner = request.patient_id.partner_id
+            appointment = request.appointment_id
 
-            # 🔥 Step 2: Get account
+            # 🔥 Check existing invoice from appointment
+            invoice = appointment.invoice_id
+
+            # 🔥 Get account
             account_id = request.test_id.product_id.property_account_income_id.id \
                          or request.test_id.product_id.categ_id.property_account_income_categ_id.id
 
@@ -141,19 +141,14 @@ class MedicalImagingTestRequest(models.Model):
                 'price_unit': request.test_price
             }
 
-            # 🔥 Step 3: If invoice exists → ADD LINE
-            if existing_invoice:
-                existing_invoice.write({
+            # ✅ CASE 1: Invoice exists → ADD LINE
+            if invoice:
+                invoice.write({
                     'invoice_line_ids': [(0, 0, line_vals)]
                 })
 
-                request.write({
-                    'invoice_id': existing_invoice.id,
-                    'validity_status': 'invoiced'
-                })
-
+            # ✅ CASE 2: No invoice → CREATE + LINK
             else:
-                # 🔥 Step 4: Create new invoice
                 invoice_vals = {
                     'partner_id': partner.id,
                     'move_type': 'out_invoice',
@@ -163,15 +158,14 @@ class MedicalImagingTestRequest(models.Model):
 
                 invoice = invoice_obj.create(invoice_vals)
 
-                request.write({
-                    'invoice_id': invoice.id,
-                    'validity_status': 'invoiced'
-                })
+                # 🔥 Link to appointment
+                appointment.invoice_id = invoice.id
 
-                # OPTIONAL: link to appointment
-                if appointment:
-                    appointment.invoice_id = invoice.id
-    
+            # ✅ COMMON UPDATE
+            request.write({
+                'invoice_id': invoice.id,
+                'validity_status': 'invoiced'
+            })
     def done(self):
         image_result = self.env['medical.imaging.test.result']
         for obj in self:
