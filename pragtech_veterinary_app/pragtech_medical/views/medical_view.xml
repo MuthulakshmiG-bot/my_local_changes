@@ -2712,13 +2712,15 @@
                 <field name="alias" />
             </field>
 
-            <xpath expr="/form/sheet/div[2]/div/div/div[2]" position="after">
+             <xpath expr="/form/sheet/div[2]/div/div/div[2]" position="after">
                 <div class="d-flex align-items-baseline w-md-50" name="studio_div_b99ef3">
                 <label for="whatsapp_same" string="Use Phone for WhatsApp" class="text-nowrap" />
                 <field name="whatsapp_same" class="w-100" placeholder="whatsapp_same"/>
                 <field name="whatsapp_number" class="w-100" widget="phone" placeholder="WhatsApp Number" invisible="whatsapp_same"/>
                 </div>
             </xpath>
+            <xpath expr="/form/sheet/div[2]/div/div/div[2]/field[@name='phone'][2]" position="replace"/>
+
             <xpath expr="//field[@name='category_id']" position="after">
                         <field name="id_number"/>
                         <field name="client_type"/>
