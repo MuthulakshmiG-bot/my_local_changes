@@ -60,6 +60,16 @@ class Partner(models.Model):
 
     date = fields.Date('Partner since', help="Date of activation of the partner or patient")
     alias = fields.Char('alias', size=64)
+    id_number = fields.Char(string="ID No")
+    whatsapp_same = fields.Boolean(string="Same as WhatsApp?")
+    whatsapp_number = fields.Char(string="WhatsApp Number")
+    client_type = fields.Selection([
+        ('excellent', 'Excellent Client'),
+        ('standard', 'Standard Client'),
+        ('complicated', 'Complicated Client'),
+        ('difficult', 'Difficult Client'),
+        ('undesirable', 'Undesirable Client')
+    ], 'Client Classification')
     ref = fields.Char('ID Number')
     is_person = fields.Boolean('Person', help="Check if the partner is a person.")
     is_patient = fields.Boolean('Patient', help="Check if the partner is a patient")
@@ -497,6 +507,32 @@ class MedicalPatient(models.Model):
     primary_care_doctor = fields.Many2one('medical.physician', 'Primary Care Doctor', help="Current primary care / family doctor")
     photo = fields.Binary(string='Picture')
     dob = fields.Date('Date of Birth')
+    species = fields.Char(string='Species')
+    weight = fields.Float(string='Weight')
+    microchip_number = fields.Char(string="Microchip Number")
+    color_markings = fields.Char(string="Color / Markings")
+    allergies = fields.Selection([
+        ('drug ', 'Drug'),
+        ('food ', 'Food'),
+        ('environmental ', 'Environmental'),
+    ], 'Allergies')
+    neuter_status = fields.Selection([
+        ('intact', 'Intact'),
+        ('neutered', 'Neutered'),
+        ('spayed', 'spayed')
+    ], 'Neuter Status')
+    behavior = fields.Selection([
+        ('aggressive', 'Aggressive'),
+        ('calm', 'Calm'),
+        ('nervous', 'Nervous'),
+        ('friendly', 'Friendly')
+    ], 'Behavior')
+    lifestyle = fields.Selection([
+        ('indoor', 'Indoor'),
+        ('outdoor', 'Outdoor'),
+        ('both', 'Both')
+    ], 'Lifestyle')
+    
     age = fields.Char(compute='_patient_age', string='Patient Age',
                       help="It shows the age of the patient in years(y), months(m) and days(d).\nIf the patient has died, the age shown is the age at time of death, the age corresponding to the date on the death certificate. It will show also \"deceased\" on the field")
     sex = fields.Selection([
@@ -1002,16 +1038,44 @@ class MedicalPatientEvaluation(models.Model):
         ('well_child', 'Well Child visit'),
         ('well_woman', 'Well Woman visit'),
         ('well_man', 'Well Man visit')], 'Visit', sort=False)
-    hip = fields.Float('Hip', help="Hip circumference in centimeters, eg 100'")
-    whr = fields.Float('WHR', help="Waist to hip ratio")
+    crt = fields.Float(string="Capillary Refill Time (sec)")
+
+    mucous_membrane = fields.Selection([
+        ('pale', 'Pale'),
+        ('cyanotic', 'Cyanotic'),
+        ('pink', 'Pink')
+    ], 'Mucous Membrane Color')
+
+    body_condition_score = fields.Selection([
+        ('1', '1 - Very Thin'),
+        ('2', '2 - Underweight'),
+        ('3', '3 - Ideal'),
+        ('4', '4 - Overweight'),
+        ('5', '5 - Obese')
+    ], 'Body Condition Score')
+
+    pain_level = fields.Selection([
+        ('none', 'No Pain'),
+        ('mild', 'Mild'),
+        ('moderate', 'Moderate'),
+        ('severe', 'Severe')
+    ], 'Pain Level')
+
+    mental_status = fields.Selection([
+        ('alert', 'Alert'),
+        ('depressed', 'Depressed'),
+        ('aggressive', 'Aggressive')
+    ], 'Temperament / Mental Status')
+    # hip = fields.Float('Hip', help="Hip circumference in centimeters, eg 100'")
+    # whr = fields.Float('WHR', help="Waist to hip ratio")
     glycemia = fields.Float('Glycemia', help="Last blood glucose level. Can be approximative.")
-    hba1c = fields.Float('Glycated Hemoglobin', help="Last Glycated Hb level. Can be approximative.")
-    cholesterol_total = fields.Integer('Last Cholesterol', help="Last cholesterol reading. Can be approximative")
-    hdl = fields.Integer('Last HDL', help="Last HDL Cholesterol reading. Can be approximative")
-    ldl = fields.Integer('Last LDL', help="Last LDL Cholesterol reading. Can be approximative")
-    tag = fields.Integer('Last TAGs', help="Triacylglycerols (triglicerides) level. Can be approximative")
-    systolic = fields.Integer('Systolic Pressure')
-    diastolic = fields.Integer('Diastolic Pressure')
+    # hba1c = fields.Float('Glycated Hemoglobin', help="Last Glycated Hb level. Can be approximative.")
+    # cholesterol_total = fields.Integer('Last Cholesterol', help="Last cholesterol reading. Can be approximative")
+    # hdl = fields.Integer('Last HDL', help="Last HDL Cholesterol reading. Can be approximative")
+    # ldl = fields.Integer('Last LDL', help="Last LDL Cholesterol reading. Can be approximative")
+    # tag = fields.Integer('Last TAGs', help="Triacylglycerols (triglicerides) level. Can be approximative")
+    # systolic = fields.Integer('Systolic Pressure')
+    # diastolic = fields.Integer('Diastolic Pressure')
     bpm = fields.Integer('Heart Rate', help="Heart rate expressed in beats per minute")
     respiratory_rate = fields.Integer('Respiratory Rate', help="Respiratory rate expressed in breaths per minute")
     osat = fields.Integer('Oxygen Saturation', help="Oxygen Saturation (arterial).")
@@ -1022,20 +1086,20 @@ class MedicalPatientEvaluation(models.Model):
     temperature = fields.Float('Temperature (celsius)')
     weight = fields.Float('Weight (kg)')
     height = fields.Float('Height (cm)')
-    bmi = fields.Float('Body Mass Index')
-    head_circumference = fields.Float('Head Circumference', help="Head circumference")
-    abdominal_circ = fields.Float('Abdominal Circumference')
+    # bmi = fields.Float('Body Mass Index')
+    # head_circumference = fields.Float('Head Circumference', help="Head circumference")
+    # abdominal_circ = fields.Float('Abdominal Circumference')
     loc_eyes = fields.Selection([
         ('1', 'Does not Open Eyes'),
         ('2', 'Opens eyes in response to painful stimuli'),
         ('3', 'Opens eyes in response to voice'),
         ('4', 'Opens eyes spontaneously')], 'Glasgow - Eyes', default='4', sort=False)
-    loc_verbal = fields.Selection([
-        ('1', 'Makes no sounds'),
-        ('2', 'Incomprehensible sounds'),
-        ('3', 'Utters inappropriate words'),
-        ('4', 'Confused, disoriented'),
-        ('5', 'Oriented, converses normally')], 'Glasgow - Verbal', default='5', sort=False)
+    # loc_verbal = fields.Selection([
+    #     ('1', 'Makes no sounds'),
+    #     ('2', 'Incomprehensible sounds'),
+    #     ('3', 'Utters inappropriate words'),
+    #     ('4', 'Confused, disoriented'),
+    #     ('5', 'Oriented, converses normally')], 'Glasgow - Verbal', default='5', sort=False)
     loc_motor = fields.Selection([
         ('1', 'Makes no movement'),
         ('2', 'Extension to painful stimuli - decerebrate response -'),
@@ -1056,14 +1120,14 @@ class MedicalPatientEvaluation(models.Model):
         ('d', 'Disgust'),
         ('e', 'Euphoria'),
         ('fl', 'Flat')], 'Mood')
-    orientation = fields.Boolean('Orientation', help="Check this box if the patient is disoriented in time and/or space")
-    memory = fields.Boolean('Memory', help="Check this box if the patient has problems in short or long term memory")
+    # orientation = fields.Boolean('Orientation', help="Check this box if the patient is disoriented in time and/or space")
+    # memory = fields.Boolean('Memory', help="Check this box if the patient has problems in short or long term memory")
     knowledge_current_events = fields.Boolean('Knowledge of Current Events', help="Check this box if the patient can not respond to public notorious events")
-    judgment = fields.Boolean('Jugdment', help="Check this box if the patient can not interpret basic scenario solutions")
-    abstraction = fields.Boolean('Abstraction', help="Check this box if the patient presents abnormalities in abstract reasoning")
-    vocabulary = fields.Boolean('Vocabulary', help="Check this box if the patient lacks basic intelectual capacity, when she/he can not describe elementary objects")
-    calculation_ability = fields.Boolean('Calculation Ability', help="Check this box if the patient can not do simple arithmetic problems")
-    object_recognition = fields.Boolean('Object Recognition', help="Check this box if the patient suffers from any sort of gnosia disorders, such as agnosia, prosopagnosia ...")
+    # judgment = fields.Boolean('Jugdment', help="Check this box if the patient can not interpret basic scenario solutions")
+    # abstraction = fields.Boolean('Abstraction', help="Check this box if the patient presents abnormalities in abstract reasoning")
+    # vocabulary = fields.Boolean('Vocabulary', help="Check this box if the patient lacks basic intelectual capacity, when she/he can not describe elementary objects")
+    # calculation_ability = fields.Boolean('Calculation Ability', help="Check this box if the patient can not do simple arithmetic problems")
+    # object_recognition = fields.Boolean('Object Recognition', help="Check this box if the patient suffers from any sort of gnosia disorders, such as agnosia, prosopagnosia ...")
     praxis = fields.Boolean('Praxis', help="Check this box if the patient is unable to make voluntary movements")
     diagnosis = fields.Many2one('medical.pathology', 'Presumptive Diagnosis', help="Presumptive Diagnosis")
     info_diagnosis = fields.Text('Presumptive Diagnosis: Extra Info')
@@ -1195,20 +1259,27 @@ class MedicalPatientEvaluation(models.Model):
         if self.height and self.weight:
             self.bmi = self.weight / ((self.height / 100) ** 2) or 0.00
 
-    @api.onchange('abdominal_circ', 'hip')
+    # @api.onchange('abdominal_circ', 'hip')
+    # def onchange_with_whr(self):
+    #     if self.abdominal_circ > 0 and self.hip:
+    #         self.whr = self.waist / self.hip or 0.00
+    
+    @api.onchange('abdominal_circ')
     def onchange_with_whr(self):
-        if self.abdominal_circ > 0 and self.hip:
-            self.whr = self.waist / self.hip or 0.00
+        if self.abdominal_circ:
+            self.whr = 0.0 
+    
 
-    @api.onchange('loc_motor', 'loc_eyes', 'loc_verbal')
+    @api.onchange('loc_motor', 'loc_eyes')
     def onchange_loc(self):
         if not self.loc_motor:
             self.loc_motor = 0
         if not self.loc_eyes:
             self.loc_eyes = 0
-        if not self.loc_verbal:
-            self.loc_verbal = 0
-        self.loc = int(self.loc_motor) + int(self.loc_eyes) + int(self.loc_verbal)
+        # if not self.loc_verbal:
+        #     self.loc_verbal = 0
+        # self.loc = int(self.loc_motor) + int(self.loc_eyes) + int(self.loc_verbal)
+        self.loc = int(self.loc_motor) + int(self.loc_eyes)
 
 
 # PATIENT DIRECTIONS (to be used also in surgeries if using standards like ICD10-PCS)
@@ -1389,7 +1460,7 @@ class MedicalVaccination(models.Model):
     name = fields.Many2one("medical.patient", string="Patient Name")
     patient_name=fields.Char(string="Patient ID",help="patient name will automatically came whent patient id select")
     patient_age = fields.Char(string="Patient Age",help="patient age came automatically")
-    doctor_id = fields.Many2one('medical.physician', string='Doctor',help="select the doctor")
+    doctor_id = fields.Many2one('medical.physician', string='Doctor',help="select the doxtor")
     breed_id = fields.Many2one('pet.breed',string="Breed",help="select breed type")
     vaccine = fields.Many2one('product.product', 'Vaccine', domain=[('is_vaccine', '=', "1")],
                               help="Vaccine Name. Make sure that the vaccine (product) has all the proper information at product level. Information such as provider, supplier code, tracking number, etc.. This information must always be present. If available, please copy / scan the vaccine leaflet and attach it to this record")

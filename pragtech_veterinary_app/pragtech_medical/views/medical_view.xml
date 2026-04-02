@@ -1206,13 +1206,16 @@
                             <field name="partner_id"
                                 context="{'default_is_patient': 1, 'search_default_is_patient': 1,'search_default_is_person': 1,'default_is_person': 1}" />
                             <field name="sex" required="1" />
+                            <field name="species" />
                         </group>
                         <group>
                             <field name="patient_id" />
                             <field name="age" />
+                            <field name="weight" />
                         </group>
                         <group>
                             <field name="dob" />
+                            <field name="neuter_status"/>
                             <field name="report_date" invisible="1" />
                         </group>
                         <separator colspan="4" string="Patient Critical Information" />
@@ -1234,13 +1237,17 @@
                                     <group col="3" string="Patient General Information">
                                         <group>
                                             <field name="current_address" />
+                                            <field name="microchip_number"/>
+                                            <field name="allergies"/>
                                         </group>
                                         <group>
                                             <field name="current_insurance" />
+                                            <field name="color_markings"/>
                                             <field name="primary_care_doctor" />
                                         </group>
                                         <group>
                                             <field name="pet_blood_group" />
+                                            <field name="behavior" />
                                         </group>
                                         <field name="ethnic_group" />
                                         <field name="marital_status" required="1" />
@@ -1308,45 +1315,30 @@
                                         <group>
                                             <group>
                                                 <field name="urgency" />
-                                                <field name="hip" />
                                                 <field name="glycemia" />
-                                                <field name="cholesterol_total" />
-                                                <field name="ldl" />
-                                                <field name="systolic" />
+                                                <field name="crt"/>
+                                                <field name="mucous_membrane"/>
                                                 <field name="bpm" />
                                                 <field name="osat" />
                                                 <field name="dehydration" />
                                                 <field name="weight" />
-                                                <field name="bmi" />
-                                                <field name="abdominal_circ" />
-                                                <field name="loc_verbal" />
                                                 <field name="loc" />
                                                 <field name="mood" />
-                                                <field name="memory" />
-                                                <field name="judgment" />
-                                                <field name="vocabulary" />
-                                                <field name="object_recognition" />
                                                 <field name="diagnosis" />
                                             </group>
                                             <group>
                                                 <field name="visit_type" />
-                                                <field name="whr" />
-                                                <field name="hba1c" />
-                                                <field name="hdl" />
-                                                <field name="tag" />
-                                                <field name="diastolic" />
+                                                <field name="body_condition_score"/>
+                                                <field name="pain_level"/>
+                                                <field name="mental_status"/>
                                                 <field name="respiratory_rate" />
                                                 <field name="malnutrition" />
                                                 <field name="temperature" />
                                                 <field name="height" />
-                                                <field name="head_circumference" />
                                                 <field name="loc_eyes" />
                                                 <field name="loc_motor" />
                                                 <field name="violent" />
-                                                <field name="orientation" />
                                                 <field name="knowledge_current_events" />
-                                                <field name="abstraction" />
-                                                <field name="calculation_ability" />
                                                 <field name="praxis" />
                                             </group>
                                         </group>
@@ -2719,6 +2711,22 @@
             <field name="lang" position="before">
                 <field name="alias" />
             </field>
+
+            <xpath expr="/form/sheet/div[2]/div/div/div[2]" position="after">
+                <div class="d-flex align-items-baseline w-md-50" name="studio_div_b99ef3">
+                <label for="whatsapp_same" string="Use Phone for WhatsApp" class="text-nowrap" />
+                <field name="whatsapp_same" class="w-100" placeholder="whatsapp_same"/>
+                <field name="whatsapp_number" class="w-100" widget="phone" placeholder="WhatsApp Number" invisible="whatsapp_same"/>
+                </div>
+            </xpath>
+            <xpath expr="//field[@name='category_id']" position="after">
+                        <field name="id_number"/>
+                        <field name="client_type"/>
+            </xpath>
+
+            <xpath expr="/form/sheet/div[2]/div/div/div[2]/field[@name='phone']" position="after">
+                <field name="phone" class="w-100" widget="phone" placeholder="Phone"/>
+            </xpath>
         </field>
     </record>
 
