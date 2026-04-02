@@ -61,6 +61,7 @@ class Partner(models.Model):
     date = fields.Date('Partner since', help="Date of activation of the partner or patient")
     alias = fields.Char('alias', size=64)
     id_number = fields.Char(string="ID No")
+    
     whatsapp_same = fields.Boolean(string="Same as WhatsApp?")
     whatsapp_number = fields.Char(string="WhatsApp Number")
     client_type = fields.Selection([
