@@ -2719,16 +2719,13 @@
                 <field name="whatsapp_number" class="w-100" widget="phone" placeholder="WhatsApp Number" invisible="whatsapp_same"/>
                 </div>
             </xpath>
-            <xpath expr="/form/sheet/div[2]/div/div/div[2]/field[@name='phone'][2]" position="replace"/>
+            
 
             <xpath expr="//field[@name='category_id']" position="after">
                         <field name="id_number"/>
                         <field name="client_type"/>
             </xpath>
 
-            <xpath expr="/form/sheet/div[2]/div/div/div[2]/field[@name='phone']" position="after">
-                <field name="phone" class="w-100" widget="phone" placeholder="Phone"/>
-            </xpath>
         </field>
     </record>
 
