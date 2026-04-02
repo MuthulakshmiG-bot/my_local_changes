@@ -59,43 +59,118 @@ class MedicalImagingTestRequest(models.Model):
         string='Invoice',
     )
 
+    # def create_invoice(self):
+    #     invoice_obj = self.env['account.move']
+    #     invoice_data = {}
+    #     prods_lines = []
+    #     inv_id_list = []
+    #     for request in self:
+    #         if request.state == 'draft':
+    #             raise UserError(_('The request is in Draft State. First Confirm it.'))
+    #         if request.validity_status == 'invoiced':
+    #             raise UserError(_('Imaging request is already invoiced.'))
+    #         if request.no_invoice:
+    #             raise UserError(_('Imaging request is invoice exempt.'))
+    #         if request.test_price == 0:
+    #             raise UserError(_('Test price should not be 0.'))
+    #         if request.validity_status == 'tobe' and request.patient_id.partner_id.id and not request.no_invoice:
+    #             if request.patient_id.partner_id.property_account_receivable_id.id:
+    #                 invoice_data['partner_id'] = request.patient_id.partner_id.id
+    #                 invoice_data['invoice_types'] = 'imaging'
+    #                 invoice_data['fiscal_position_id'] = request.patient_id.partner_id.property_account_position_id and request.patient_id.partner_id.property_account_position_id.id or False
+    #                 invoice_data['invoice_payment_term_id'] = request.patient_id.partner_id.property_payment_term_id and request.patient_id.partner_id.property_payment_term_id.id or False
+    #                 invoice_data['move_type'] = 'out_invoice'
+    #             else:
+    #                 raise UserError(_('Account is not added for Patient.'))
+    #             account_id = request.test_id.product_id.property_account_income_id.id
+    #             if not account_id:
+    #                 account_id = request.test_id.product_id.categ_id.property_account_income_categ_id.id
+    #             if not account_id:
+    #                 raise UserError(_('Account is not added for set for request.'))
+    #             prods_lines.append((0,None,{'product_id':request.test_id.product_id.id,
+    #                                 'name':request.test_id.product_id.name,
+    #                                 'quantity':1,
+    #                                 'account_id':account_id,
+    #                                 'price_unit':request.test_price}))
+    #             invoice_data['invoice_line_ids'] = prods_lines
+    #             invoice_id = invoice_obj.create(invoice_data)
+    #             inv_id_list.append(invoice_id.id)
+    #             request.write({'invoice_id': invoice_id.id, 'validity_status': 'invoiced'})
+
     def create_invoice(self):
         invoice_obj = self.env['account.move']
-        invoice_data = {}
-        prods_lines = []
-        inv_id_list = []
+
         for request in self:
+
             if request.state == 'draft':
                 raise UserError(_('The request is in Draft State. First Confirm it.'))
+
             if request.validity_status == 'invoiced':
                 raise UserError(_('Imaging request is already invoiced.'))
+
             if request.no_invoice:
                 raise UserError(_('Imaging request is invoice exempt.'))
+
             if request.test_price == 0:
                 raise UserError(_('Test price should not be 0.'))
-            if request.validity_status == 'tobe' and request.patient_id.partner_id.id and not request.no_invoice:
-                if request.patient_id.partner_id.property_account_receivable_id.id:
-                    invoice_data['partner_id'] = request.patient_id.partner_id.id
-                    invoice_data['invoice_types'] = 'imaging'
-                    invoice_data['fiscal_position_id'] = request.patient_id.partner_id.property_account_position_id and request.patient_id.partner_id.property_account_position_id.id or False
-                    invoice_data['invoice_payment_term_id'] = request.patient_id.partner_id.property_payment_term_id and request.patient_id.partner_id.property_payment_term_id.id or False
-                    invoice_data['move_type'] = 'out_invoice'
-                else:
-                    raise UserError(_('Account is not added for Patient.'))
-                account_id = request.test_id.product_id.property_account_income_id.id
-                if not account_id:
-                    account_id = request.test_id.product_id.categ_id.property_account_income_categ_id.id
-                if not account_id:
-                    raise UserError(_('Account is not added for set for request.'))
-                prods_lines.append((0,None,{'product_id':request.test_id.product_id.id,
-                                    'name':request.test_id.product_id.name,
-                                    'quantity':1,
-                                    'account_id':account_id,
-                                    'price_unit':request.test_price}))
-                invoice_data['invoice_line_ids'] = prods_lines
-                invoice_id = invoice_obj.create(invoice_data)
-                inv_id_list.append(invoice_id.id)
-                request.write({'invoice_id': invoice_id.id, 'validity_status': 'invoiced'})
+
+            partner = request.patient_id.partner_id
+
+            if not partner:
+                raise UserError(_('Patient partner not found'))
+
+            # 🔥 Step 1: Check Appointment Invoice
+            appointment = request.appointment_id  # make sure this field exists
+
+            existing_invoice = False
+            if appointment and appointment.invoice_id:
+                existing_invoice = appointment.invoice_id
+
+            # 🔥 Step 2: Get account
+            account_id = request.test_id.product_id.property_account_income_id.id \
+                         or request.test_id.product_id.categ_id.property_account_income_categ_id.id
+
+            if not account_id:
+                raise UserError(_('Account is not set for product.'))
+
+            line_vals = {
+                'product_id': request.test_id.product_id.id,
+                'name': request.test_id.product_id.name,
+                'quantity': 1,
+                'account_id': account_id,
+                'price_unit': request.test_price
+            }
+
+            # 🔥 Step 3: If invoice exists → ADD LINE
+            if existing_invoice:
+                existing_invoice.write({
+                    'invoice_line_ids': [(0, 0, line_vals)]
+                })
+
+                request.write({
+                    'invoice_id': existing_invoice.id,
+                    'validity_status': 'invoiced'
+                })
+
+            else:
+                # 🔥 Step 4: Create new invoice
+                invoice_vals = {
+                    'partner_id': partner.id,
+                    'move_type': 'out_invoice',
+                    'invoice_types': 'imaging',
+                    'invoice_line_ids': [(0, 0, line_vals)],
+                }
+
+                invoice = invoice_obj.create(invoice_vals)
+
+                request.write({
+                    'invoice_id': invoice.id,
+                    'validity_status': 'invoiced'
+                })
+
+                # OPTIONAL: link to appointment
+                if appointment:
+                    appointment.invoice_id = invoice.id
     
     def done(self):
         image_result = self.env['medical.imaging.test.result']

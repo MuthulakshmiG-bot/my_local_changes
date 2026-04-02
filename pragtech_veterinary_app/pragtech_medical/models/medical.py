@@ -1389,7 +1389,7 @@ class MedicalVaccination(models.Model):
     name = fields.Many2one("medical.patient", string="Patient Name")
     patient_name=fields.Char(string="Patient ID",help="patient name will automatically came whent patient id select")
     patient_age = fields.Char(string="Patient Age",help="patient age came automatically")
-    doctor_id = fields.Many2one('medical.physician', string='Doctor',help="select the doxtor")
+    doctor_id = fields.Many2one('medical.physician', string='Doctor',help="select the doctor")
     breed_id = fields.Many2one('pet.breed',string="Breed",help="select breed type")
     vaccine = fields.Many2one('product.product', 'Vaccine', domain=[('is_vaccine', '=', "1")],
                               help="Vaccine Name. Make sure that the vaccine (product) has all the proper information at product level. Information such as provider, supplier code, tracking number, etc.. This information must always be present. If available, please copy / scan the vaccine leaflet and attach it to this record")
