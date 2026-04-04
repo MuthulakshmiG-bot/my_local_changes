@@ -1332,11 +1332,15 @@ class AccountInvoice(models.Model):
     invoice_types = fields.Selection([
         ('prescription', 'Prescription'),
         ('appointment', 'Appointment'),
-        ('appointment_prescription', 'Appointment & Prescription'),
         ('lab', 'Lab'),
         ('imaging', 'Imaging'),
         ('surgery','Surgery'),
-        ('vaccination','Vaccination')
+        ('vaccination','Vaccination'),
+        ('appointment_prescription', 'Appointment & Prescription'),
+        ('appointment_prescription_img', 'Appointment, Prescription & Imaging'),
+        ('appointment_prescription_img_lab', 'Appointment, Prescription, Imaging & Lab'),
+        ('appointment_prescription_img_lab_sur', 'Appointment, Prescription, Imaging, Lab & Surgery'),
+        ('appointment_prescription_img_lab_sur_vac', 'Appointment, Prescription, Imaging, Lab, Surgery & Vaccination'),
     ], string='Category')
 
     vaccination_source = fields.Char("Vaccination Source")
