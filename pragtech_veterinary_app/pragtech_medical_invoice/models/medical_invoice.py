@@ -412,7 +412,7 @@ class PatientPrescriptionOrder (models.Model):
                 invoice_vals = {
                     'partner_id': prescription.name.partner_id.id,
                     'move_type': 'out_invoice',
-                    # 'invoice_types': 'prescription', #not require
+                    # 'invoice_types': 'Appointment & prescription', #not require
                     'doctor': prescription.doctor.name,
                 }
 
