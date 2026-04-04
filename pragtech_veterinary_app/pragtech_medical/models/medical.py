@@ -1332,7 +1332,7 @@ class AccountInvoice(models.Model):
     invoice_types = fields.Selection([
         ('prescription', 'Prescription'),
         ('appointment', 'Appointment'),
-        ('appointment_prescription', 'Appointment &amp; Prescription'),
+        ('appointment_prescription', 'Appointment & Prescription'),
         ('lab', 'Lab'),
         ('imaging', 'Imaging'),
         ('surgery','Surgery'),
