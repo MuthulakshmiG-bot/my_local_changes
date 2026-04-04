@@ -61,6 +61,12 @@ class MedicalImagingTestRequest(models.Model):
     # for get a appointment id list
     appointment_id = fields.Many2one('medical.appointment', 'Appointment')
 
+    @api.onchange('appointment_id')
+    def _onchange_appointment_id(self):
+        if self.appointment_id:
+            self.patient_id = self.appointment_id.patient
+            self.physician_id = self.appointment_id.doctor
+
     def create_invoice(self):
         invoice_obj = self.env['account.move']
         invoice_data = {}
