@@ -105,13 +105,14 @@
                             <field name="name"/>
                             <field name="test_id"/>
                             <field name="no_invoice"/>
-                            <field name="physician_id"/>
+                            <field name="appointment_id"/>
                             <field name="invoice_id" readonly="1"/>
                         </group>
                         <group>
                             <field name="test_date"/>
                             <field name="test_price"/>
                             <field name="patient_id"/>
+                            <field name="physician_id"/>
                             <field name="urgent"/>
                         </group>
                     </group>
