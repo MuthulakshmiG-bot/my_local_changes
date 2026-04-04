@@ -300,64 +300,171 @@ class PatientPrescriptionOrder (models.Model):
         ('tobe', 'To be Invoiced')], 'Invoice Status', default='tobe')
     inv_id = fields.Many2one('account.move', 'Invoice', readonly=True)
 
+    # def create_invoice(self):
+    #     invoice_obj = self.env['account.move']
+    #     invoice_data = {}
+    #     prods_lines = []
+    #     inv_id_list = []
+    #     for prescription in self:
+    #         if prescription.no_invoice:
+    #             raise UserError(_('The Prescription is invoice exempt.'))
+    #         if prescription.invoice_status == 'invoiced':
+    #             raise UserError(_('Appointments is already invoiced.'))
+    #         if prescription.name.partner_id.id:
+    #             if prescription.name.partner_id.property_account_receivable_id.id:
+    #                 invoice_data['partner_id'] = prescription.name.partner_id.id
+    #                 invoice_data['invoice_types'] = 'prescription'
+    #                 invoice_data['doctor'] = prescription.doctor.name
+    #                 invoice_data[
+    #                     'fiscal_position_id'] = prescription.name.partner_id.property_account_position_id and prescription.name.patient.partner_id.property_account_position_id.id or False
+    #                 invoice_data[
+    #                     'invoice_payment_term_id'] = prescription.name.partner_id.property_payment_term_id and prescription.name.patient.partner_id.property_payment_term_id.id or False
+    #                 invoice_data['move_type'] = 'out_invoice'
+    #             else:
+    #                 raise UserError(_('Account is not added for Patient.'))
+    #
+    #         if prescription.prescription_line:
+    #             for pres_line in prescription.prescription_line:
+    #                 account_id = pres_line.medicament.product_medicament_id.product_tmpl_id.property_account_income_id.id
+    #                 if not account_id:
+    #                     account_id = pres_line.medicament.product_medicament_id.categ_id.property_account_income_categ_id.id
+    #                 if not account_id:
+    #                     raise UserError(_('Account is not added for test.'))
+    #                 prods_lines.append((0, 0, {'product_id': pres_line.medicament.product_medicament_id.id,
+    #                                            'name': pres_line.medicament.product_medicament_id.name,
+    #                                            'quantity': pres_line.quantity,
+    #                                            'account_id': account_id,
+    #                                            'price_unit': pres_line.medicament.product_medicament_id.lst_price}))
+    #             invoice_data['invoice_line_ids'] = prods_lines
+    #             invoice_id = invoice_obj.create(invoice_data)
+    #             inv_id_list.append(invoice_id.id)
+    #             prescription.write({'inv_id': invoice_id.id, 'invoice_status': 'invoiced'})
+    #
+    #         else:
+    #             raise UserError(_('You need to have at least one prescription item in your invoice'))
+    #
+    #     imd = self.env['ir.model.data']
+    #     res_id = imd._xmlid_to_res_id('account.view_move_tree')
+    #     res_id_form = imd._xmlid_to_res_id('account.view_move_form')
+    #     result = {
+    #         'name': 'Created invoice',
+    #         'type': 'list',
+    #         'views': [(res_id, 'list'), (res_id_form, 'form')],
+    #         'target': 'current',
+    #         'res_model': 'account.move',
+    #         'type': 'ir.actions.act_window',
+    #     }
+    #     if inv_id_list:
+    #         result['domain'] = "[('id','in',%s)]" % inv_id_list
+    #         result['res_id'] = inv_id_list[0]
+    #     return result
+
+#     Updated invoice logic based on our req..
+
     def create_invoice(self):
         invoice_obj = self.env['account.move']
-        invoice_data = {}
-        prods_lines = []
-        inv_id_list = []
+
+
         for prescription in self:
+
             if prescription.no_invoice:
                 raise UserError(_('The Prescription is invoice exempt.'))
+
             if prescription.invoice_status == 'invoiced':
-                raise UserError(_('Appointments is already invoiced.'))
-            if prescription.name.partner_id.id:
-                if prescription.name.partner_id.property_account_receivable_id.id:
-                    invoice_data['partner_id'] = prescription.name.partner_id.id
-                    invoice_data['invoice_types'] = 'prescription'
-                    invoice_data['doctor'] = prescription.doctor.name
-                    invoice_data[
-                        'fiscal_position_id'] = prescription.name.partner_id.property_account_position_id and prescription.name.patient.partner_id.property_account_position_id.id or False
-                    invoice_data[
-                        'invoice_payment_term_id'] = prescription.name.partner_id.property_payment_term_id and prescription.name.patient.partner_id.property_payment_term_id.id or False
-                    invoice_data['move_type'] = 'out_invoice'
-                else:
-                    raise UserError(_('Account is not added for Patient.'))
+                raise UserError(_('Already invoiced.'))
 
-            if prescription.prescription_line:
-                for pres_line in prescription.prescription_line:
-                    account_id = pres_line.medicament.product_medicament_id.product_tmpl_id.property_account_income_id.id
-                    if not account_id:
-                        account_id = pres_line.medicament.product_medicament_id.categ_id.property_account_income_categ_id.id
-                    if not account_id:
-                        raise UserError(_('Account is not added for test.'))
-                    prods_lines.append((0, 0, {'product_id': pres_line.medicament.product_medicament_id.id,
-                                               'name': pres_line.medicament.product_medicament_id.name,
-                                               'quantity': pres_line.quantity,
-                                               'account_id': account_id,
-                                               'price_unit': pres_line.medicament.product_medicament_id.lst_price}))
-                invoice_data['invoice_line_ids'] = prods_lines
-                invoice_id = invoice_obj.create(invoice_data)
-                inv_id_list.append(invoice_id.id)
-                prescription.write({'inv_id': invoice_id.id, 'invoice_status': 'invoiced'})
+            appointment = prescription.pid1
 
+            if appointment.no_invoice:
+                raise UserError(_('The appointment is invoice exempt.'))
+
+            if not prescription.name.partner_id:
+                raise UserError(_('Customer not found'))
+
+            # -----------------------------------
+            # CASE 1: EXISTING INVOICE
+            # -----------------------------------
+            if appointment and appointment.inv_id:
+                invoice = appointment.inv_id
+
+            # -----------------------------------
+            # CASE 2: NO INVOICE → CREATE NEW
+            # -----------------------------------
             else:
-                raise UserError(_('You need to have at least one prescription item in your invoice'))
+                # -----------------------------------
+                # VALIDATE APPOINTMENT STATE
+                # -----------------------------------
+                if appointment:
+                    if appointment.state != 'confirmed':  # or 'confirmed' based on your system
+                        raise UserError(_('Appointment must be in Confirmed state before invoicing.'))
+                invoice_vals = {
+                    'partner_id': prescription.name.partner_id.id,
+                    'move_type': 'out_invoice',
+                    'invoice_types': 'prescription',
+                    'doctor': prescription.doctor.name,
+                }
 
-        imd = self.env['ir.model.data']
-        res_id = imd._xmlid_to_res_id('account.view_move_tree')
-        res_id_form = imd._xmlid_to_res_id('account.view_move_form')
-        result = {
-            'name': 'Created invoice',
-            'type': 'list',
-            'views': [(res_id, 'list'), (res_id_form, 'form')],
-            'target': 'current',
-            'res_model': 'account.move',
-            'type': 'ir.actions.act_window',
-        }
-        if inv_id_list:
-            result['domain'] = "[('id','in',%s)]" % inv_id_list
-            result['res_id'] = inv_id_list[0]
-        return result
-    
+                line_vals = []
+
+                # ✅ ADD APPOINTMENT CONSULTATION LINE
+                if appointment and appointment.consultations:
+
+                    product = appointment.consultations
+
+                    account_id = product.product_tmpl_id.property_account_income_id.id \
+                                 or product.categ_id.property_account_income_categ_id.id
+
+                    if not account_id:
+                        raise UserError(_('No income account for consultation'))
+
+                    line_vals.append((0, 0, {
+                        'product_id': product.id,
+                        'name': product.name,
+                        'quantity': 1,
+                        'price_unit': product.lst_price,
+                        'account_id': account_id,
+                    }))
+
+                # CREATE INVOICE FIRST
+                invoice_vals['invoice_line_ids'] = line_vals
+                invoice = invoice_obj.create(invoice_vals)
+
+                # LINK TO APPOINTMENT
+                if appointment:
+                    appointment.write({
+                        'inv_id': invoice.id,
+                        'validity_status': 'invoiced'
+                    })
+
+            # -----------------------------------
+            # ADD PRESCRIPTION LINES
+            # -----------------------------------
+            for pres_line in prescription.prescription_line:
+
+                product = pres_line.medicament.product_medicament_id
+
+                account_id = product.product_tmpl_id.property_account_income_id.id \
+                             or product.categ_id.property_account_income_categ_id.id
+
+                if not account_id:
+                    raise UserError(_('No income account defined'))
+
+                invoice.write({
+                    'invoice_line_ids': [(0, 0, {
+                        'product_id': product.id,
+                        'name': product.name,
+                        'quantity': pres_line.quantity,
+                        'price_unit': product.lst_price,
+                        'account_id': account_id,
+                    })]
+                })
+
+            # UPDATE PRESCRIPTION
+            prescription.write({
+                'inv_id': invoice.id,
+                'invoice_status': 'invoiced'
+            })
+
+        return True
     
     
