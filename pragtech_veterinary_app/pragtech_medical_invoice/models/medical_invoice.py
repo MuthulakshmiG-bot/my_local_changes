@@ -62,7 +62,7 @@ class MedicalAppointment (models.Model):
         inv_id_list = []
         for appointment in self:
             if appointment.state == 'draft':
-                raise UserError(_('The appointment is in Draft State. First Confirm it1.'))
+                raise UserError(_('The appointment is in Draft State. First Confirm it.'))
             if appointment.no_invoice:
                 raise UserError(_('The appointment is invoice exempt.'))
             if appointment.validity_status == 'invoiced':
@@ -378,6 +378,24 @@ class PatientPrescriptionOrder (models.Model):
             if appointment.no_invoice:
                 raise UserError(_('The appointment is invoice exempt.'))
 
+            # -----------------------------------
+            # CHECK APPOINTMENT EXIST
+            # -----------------------------------
+            if not appointment:
+                raise UserError(_('No appointment linked to this prescription.'))
+
+            # -----------------------------------
+            # CHECK APPOINTMENT STATE
+            # -----------------------------------
+            if appointment.state != 'confirmed':  # change if your state is different
+                raise UserError(_('Appointment must be in Confirmed state before invoicing.'))
+
+            # -----------------------------------
+            # CHECK CONSULTATION PRODUCT
+            # -----------------------------------
+            if not appointment.consultations:
+                raise UserError(_('No consultation service is connected with the selected appointments'))
+
             if not prescription.name.partner_id:
                 raise UserError(_('Customer not found'))
 
@@ -394,9 +412,9 @@ class PatientPrescriptionOrder (models.Model):
                 # -----------------------------------
                 # VALIDATE APPOINTMENT STATE
                 # -----------------------------------
-                if appointment:
-                    if appointment.state != 'confirmed':  # or 'confirmed' based on your system
-                        raise UserError(_('Appointment must be in Confirmed state before invoicing.'))
+                # if appointment:
+                #     if appointment.state != 'confirmed':  # or 'confirmed' based on your system
+                #         raise UserError(_('Appointment must be in Confirmed state before invoicing.'))
                 invoice_vals = {
                     'partner_id': prescription.name.partner_id.id,
                     'move_type': 'out_invoice',
