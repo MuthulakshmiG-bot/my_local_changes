@@ -409,16 +409,10 @@ class PatientPrescriptionOrder (models.Model):
             # CASE 2: NO INVOICE → CREATE NEW
             # -----------------------------------
             else:
-                # -----------------------------------
-                # VALIDATE APPOINTMENT STATE
-                # -----------------------------------
-                # if appointment:
-                #     if appointment.state != 'confirmed':  # or 'confirmed' based on your system
-                #         raise UserError(_('Appointment must be in Confirmed state before invoicing.'))
                 invoice_vals = {
                     'partner_id': prescription.name.partner_id.id,
                     'move_type': 'out_invoice',
-                    'invoice_types': 'prescription',
+                    # 'invoice_types': 'prescription', #not require
                     'doctor': prescription.doctor.name,
                 }
 
