@@ -228,6 +228,23 @@ class surgery(models.Model):
     inv_id = fields.Many2one('account.move', 'Invoice', readonly=True)
     surgery_product_id = fields.Many2one('product.product', 'Surgery Service', domain=[('type', '=', "service")],
                                     help="Surgery Services")
+    appointment_id = fields.Many2one('medical.appointment', 'Appointment')
+
+    @api.onchange('appointment_id')
+    def _onchange_appointment_id(self):
+        for rec in self:
+            if rec.appointment_id:
+                # Patient
+                rec.patient_id = rec.appointment_id.patient
+                # Surgeon (Doctor)
+                rec.surgeon = rec.appointment_id.doctor
+
+    @api.constrains('appointment_id')
+    def _check_appointment_patient(self):
+        for rec in self:
+            if rec.appointment_id and rec.patient_id:
+                if rec.patient_id != rec.appointment_id.patient:
+                    raise ValidationError("Patient must match Appointment")
     
     @api.model_create_multi    
     def create(self, vals):
