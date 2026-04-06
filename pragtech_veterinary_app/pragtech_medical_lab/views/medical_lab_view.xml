@@ -67,7 +67,7 @@
             <form string="Test Requests">
                 <header>
                     <button name="create_lab_test" string="Create Lab Test" type="object" invisible="state != 'draft'"/>
-                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,done"/>
+<!--                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,done"/>-->
                 </header>
                 <sheet>
                 <group>

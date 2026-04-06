@@ -118,16 +118,16 @@ class MedicalPatientLabTest(models.Model):
     urgent = fields.Boolean('Urgent')
     appointment_id = fields.Many2one('medical.appointment', 'Appointment')
 
-    # @api.onchange('appointment_id')
-    # def _onchange_appointment_id(self):
-    #     for rec in self:
-    #         if rec.appointment_id:
-    #             rec.patient_id = rec.appointment_id.patient
-    #             rec.doctor_id = rec.appointment_id.doctor
-    #
-    #             # (if owner exists)
-    #             if hasattr(rec.appointment_id, 'owner_id'):
-    #                 rec.owner_id = rec.appointment_id.owner_id
+    @api.onchange('appointment_id')
+    def _onchange_appointment_id(self):
+        for rec in self:
+            if rec.appointment_id:
+                rec.patient_id = rec.appointment_id.patient
+                rec.doctor_id = rec.appointment_id.doctor
+
+                # (if owner exists)
+                if hasattr(rec.appointment_id, 'owner_id'):
+                    rec.owner_id = rec.appointment_id.owner_id
 
     @api.model
     def create(self, vals):
