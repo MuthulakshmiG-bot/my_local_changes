@@ -226,11 +226,8 @@ class surgery(models.Model):
         ('tobe', 'To be Invoiced')], 'Status', default='tobe', copy=False, readonly=True)
     
     inv_id = fields.Many2one('account.move', 'Invoice', readonly=True)
-    surgery_product_id = fields.Many2one(
-        'product.product',
-        string="Surgery Service",
-        domain="[('detailed_type', '=', 'service')]"
-    )
+    surgery_product_id = fields.Many2one('product.product', 'Surgery Service', domain=[('type', '=', "service")],
+                                    help="Surgery Services")
     
     @api.model_create_multi    
     def create(self, vals):
