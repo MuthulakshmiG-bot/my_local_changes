@@ -144,7 +144,7 @@ class MedicalPatientLabTest (models.Model):
             # APPOINTMENT VALIDATION
             # -----------------------------------
             if appointment:
-                if appointment.state != 'confirm':  # or 'done'
+                if appointment.state != 'confirmed':
                     raise UserError(_('Appointment must be confirmed before invoicing'))
 
                 if not appointment.consultations:
