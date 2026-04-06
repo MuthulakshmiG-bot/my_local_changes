@@ -73,8 +73,8 @@
                 <group>
                     <group>
                         <field name="request" readonly="1"/>
-                        <field name="date"/>
                         <field name="appointment_id"/>
+                        <field name="date"/>
                         <field name="state"/>
                     </group>
                     <group>
