@@ -226,7 +226,7 @@ class surgery(models.Model):
         ('tobe', 'To be Invoiced')], 'Status', default='tobe', copy=False, readonly=True)
     
     inv_id = fields.Many2one('account.move', 'Invoice', readonly=True)
-    surgery_product_id = fields.Many2one('product.product', 'Surgery Service', domain=[('type', '=', "service")],
+    surgery_product_id = fields.Many2one('product.product', 'Surgery Service', domain=[('type', '=', "is_surgery")],
                                     help="Surgery Services")
     appointment_id = fields.Many2one('medical.appointment', 'Appointment')
 
@@ -312,7 +312,17 @@ class surgery(models.Model):
 
         for surgery in self:
 
+            # -----------------------------------
+            # VALIDATIONS
+            # -----------------------------------
+            if surgery.validity_status == 'invoiced':
+                raise UserError(_('Surgery is already invoiced.'))
 
+            if not surgery.patient_id.partner_id:
+                raise UserError(_('Customer not found'))
+
+            if not surgery.surgery_product_id:
+                raise UserError(_('Please set Surgery Product'))
 
             product = surgery.surgery_product_id
 

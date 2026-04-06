@@ -1516,79 +1516,79 @@ class MedicalVaccination(models.Model):
             order.state = 'confirm'
 
 
-    def create_invoice(self):
-        for record in self:
-            if record.state != 'confirm':
-                raise UserError(_('The vaccination record must be confirmed before invoicing.'))
-
-
-            if not record.vaccine:
-                raise UserError(_('No vaccine selected to invoice.'))
-
-            if not record.name or not record.name.partner_id:
-                raise UserError(_('The patient or related partner is missing.'))
-
-            partner = record.name.partner_id
-            product = record.vaccine
-
-            account_id = product.property_account_income_id.id or product.categ_id.property_account_income_categ_id.id
-            if not account_id:
-                raise UserError(_('Income account is not defined for the selected product or its category.'))
-
-            invoice_vals = {
-                'partner_id': partner.id,
-                'move_type': 'out_invoice',
-                'invoice_types':'vaccination',
-                'vaccination_source':record.sequence_no,
-                'invoice_line_ids': [(0, 0, {
-                    'product_id': product.id,
-                    'name': product.name,
-                    'quantity': 1,
-                    'account_id': account_id,
-                    'price_unit': product.lst_price,
-                })],
-            }
-
-            invoice = self.env['account.move'].create(invoice_vals)
-            record.invoice_id = invoice.id
-            invoice.action_post()
-
-            stock_picking_type = self.env['stock.picking.type'].search([('code', '=', 'outgoing')], limit=1)
-            customer_location = self.env['stock.location'].search([('usage', '=', 'customer')], limit=1)
-
-            if not stock_picking_type or not customer_location:
-                raise UserError(_('Missing picking type or customer location.'))
-
-            delivery_order = self.env['stock.picking'].create({
-                'partner_id': record.name.partner_id.id,
-                'picking_type_id': stock_picking_type.id,
-                'location_dest_id': customer_location.id,
-                'location_id': stock_picking_type.default_location_src_id.id,
-                'origin': record.sequence_no,
-            })
-
-            move = self.env['stock.move'].create({
-                'product_id': record.vaccine.id,
-                'product_uom_qty': 1,  # Fixed quantity
-                'inventory_name': record.vaccine.name,
-                'product_uom': record.vaccine.uom_id.id,
-                'picking_id': delivery_order.id,
-                'location_id': stock_picking_type.default_location_src_id.id,
-                'location_dest_id': customer_location.id,
-            })
-
-            move._action_confirm()
-            move._action_assign()
-            delivery_order.button_validate()
-            record.delivery_id = delivery_order.id
-            record.state = 'done'
-            # return {
-            #     'type': 'ir.actions.act_window',
-            #     'name': _('Invoice'),
-            #     'res_model': 'account.move',
-            #     'view_mode': 'form',
-            #     'res_id': invoice.id,
-            # } 
+    # def create_invoice(self):
+    #     for record in self:
+    #         if record.state != 'confirm':
+    #             raise UserError(_('The vaccination record must be confirmed before invoicing.'))
+    #
+    #
+    #         if not record.vaccine:
+    #             raise UserError(_('No vaccine selected to invoice.'))
+    #
+    #         if not record.name or not record.name.partner_id:
+    #             raise UserError(_('The patient or related partner is missing.'))
+    #
+    #         partner = record.name.partner_id
+    #         product = record.vaccine
+    #
+    #         account_id = product.property_account_income_id.id or product.categ_id.property_account_income_categ_id.id
+    #         if not account_id:
+    #             raise UserError(_('Income account is not defined for the selected product or its category.'))
+    #
+    #         invoice_vals = {
+    #             'partner_id': partner.id,
+    #             'move_type': 'out_invoice',
+    #             'invoice_types':'vaccination',
+    #             'vaccination_source':record.sequence_no,
+    #             'invoice_line_ids': [(0, 0, {
+    #                 'product_id': product.id,
+    #                 'name': product.name,
+    #                 'quantity': 1,
+    #                 'account_id': account_id,
+    #                 'price_unit': product.lst_price,
+    #             })],
+    #         }
+    #
+    #         invoice = self.env['account.move'].create(invoice_vals)
+    #         record.invoice_id = invoice.id
+    #         invoice.action_post()
+    #
+    #         stock_picking_type = self.env['stock.picking.type'].search([('code', '=', 'outgoing')], limit=1)
+    #         customer_location = self.env['stock.location'].search([('usage', '=', 'customer')], limit=1)
+    #
+    #         if not stock_picking_type or not customer_location:
+    #             raise UserError(_('Missing picking type or customer location.'))
+    #
+    #         delivery_order = self.env['stock.picking'].create({
+    #             'partner_id': record.name.partner_id.id,
+    #             'picking_type_id': stock_picking_type.id,
+    #             'location_dest_id': customer_location.id,
+    #             'location_id': stock_picking_type.default_location_src_id.id,
+    #             'origin': record.sequence_no,
+    #         })
+    #
+    #         move = self.env['stock.move'].create({
+    #             'product_id': record.vaccine.id,
+    #             'product_uom_qty': 1,  # Fixed quantity
+    #             'inventory_name': record.vaccine.name,
+    #             'product_uom': record.vaccine.uom_id.id,
+    #             'picking_id': delivery_order.id,
+    #             'location_id': stock_picking_type.default_location_src_id.id,
+    #             'location_dest_id': customer_location.id,
+    #         })
+    #
+    #         move._action_confirm()
+    #         move._action_assign()
+    #         delivery_order.button_validate()
+    #         record.delivery_id = delivery_order.id
+    #         record.state = 'done'
+    #         # return {
+    #         #     'type': 'ir.actions.act_window',
+    #         #     'name': _('Invoice'),
+    #         #     'res_model': 'account.move',
+    #         #     'view_mode': 'form',
+    #         #     'res_id': invoice.id,
+    #         # }
 
 
     def email_send(self):
