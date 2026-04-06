@@ -236,59 +236,155 @@ class surgery(models.Model):
         res.surgery_id = seq
         return res  
     
+    # def create_invoice(self):
+    #     invoice_obj = self.env['account.move']
+    #     invoice_data = {}
+    #     prods_lines = []
+    #     inv_id_list = []
+    #     surgery_product = self.env['product.product'].search([('is_surgery', '=', True)])
+    #     for surgery in self:
+    #         # if surgery.no_invoice:
+    #         #     raise UserError(_('The surgery is invoice exempt.'))
+    #         if surgery.validity_status == 'invoiced':
+    #             raise UserError(_('surgery is already invoiced.'))
+    #         if surgery.patient_id.partner_id.id:
+    #             if surgery.patient_id.partner_id.property_account_receivable_id.id:
+    #                 invoice_data['partner_id'] = surgery.patient_id.partner_id.id
+    #                 invoice_data['doctor'] = surgery.surgeon.name
+    #                 invoice_data['invoice_types'] = 'surgery'
+    #                 invoice_data['fiscal_position_id'] = surgery.patient_id.partner_id.property_account_position_id and surgery.patient_id.name.property_account_position_id.id or False
+    #                 invoice_data['invoice_payment_term_id'] = surgery.patient_id.partner_id.property_payment_term_id and surgery.patient_id.name.property_payment_term_id.id or False
+    #                 invoice_data['move_type'] = 'out_invoice'
+    #             else:
+    #                 raise UserError(_('Account is not added for Patient.'))
+    #
+    #         if surgery_product:
+    #             account_id = surgery_product.product_tmpl_id.property_account_income_id.id
+    #             if not account_id:
+    #                 account_id = surgery_product.categ_id.property_account_income_categ_id.id
+    #             if not account_id:
+    #                 raise UserError(_('Account is not added for set for sugery.'))
+    #             prods_lines.append((0, None, {
+    #                 'product_id': surgery_product.id,
+    #                 'name': surgery_product.name,
+    #                 'quantity': 1,
+    #                 'account_id': account_id,
+    #                 'price_unit': surgery_product.lst_price}))
+    #             invoice_data['invoice_line_ids'] = prods_lines
+    #
+    #             invoice_id = invoice_obj.create(invoice_data)
+    #             inv_id_list.append(invoice_id.id)
+    #             surgery.write({'inv_id': invoice_id.id, 'validity_status': 'invoiced'})
+    #         else:
+    #             raise UserError(_('No admission type service is connected with the selected appointments'))
+    #     result = {
+    #         'name': 'Created invoice',
+    #         'type': 'list',
+    #         'views': [(self.env.ref('account.view_move_tree').id, 'list'), (self.env.ref('account.view_move_form').id, 'form')],
+    #         'target': 'current',
+    #         'res_model': 'account.move',
+    #         'type': 'ir.actions.act_window',
+    #     }
+    #     if inv_id_list:
+    #         result['domain'] = "[('id','in',%s)]" % inv_id_list
+    #         result['res_id'] = inv_id_list[0]
+    #     return result
+
     def create_invoice(self):
         invoice_obj = self.env['account.move']
-        invoice_data = {}
-        prods_lines = []
-        inv_id_list = []
-        surgery_product = self.env['product.product'].search([('is_surgery', '=', True)])
-        for surgery in self:
-            # if surgery.no_invoice:
-            #     raise UserError(_('The surgery is invoice exempt.'))
-            if surgery.validity_status == 'invoiced':
-                raise UserError(_('surgery is already invoiced.'))
-            if surgery.patient_id.partner_id.id:
-                if surgery.patient_id.partner_id.property_account_receivable_id.id:
-                    invoice_data['partner_id'] = surgery.patient_id.partner_id.id
-                    invoice_data['doctor'] = surgery.surgeon.name
-                    invoice_data['invoice_types'] = 'surgery'
-                    invoice_data['fiscal_position_id'] = surgery.patient_id.partner_id.property_account_position_id and surgery.patient_id.name.property_account_position_id.id or False
-                    invoice_data['invoice_payment_term_id'] = surgery.patient_id.partner_id.property_payment_term_id and surgery.patient_id.name.property_payment_term_id.id or False
-                    invoice_data['move_type'] = 'out_invoice'
-                else:
-                    raise UserError(_('Account is not added for Patient.'))
-                
-            if surgery_product:
-                account_id = surgery_product.product_tmpl_id.property_account_income_id.id
-                if not account_id:
-                    account_id = surgery_product.categ_id.property_account_income_categ_id.id
-                if not account_id:
-                    raise UserError(_('Account is not added for set for sugery.'))
-                prods_lines.append((0, None, {
-                    'product_id': surgery_product.id,
-                    'name': surgery_product.name,
-                    'quantity': 1,
-                    'account_id': account_id,
-                    'price_unit': surgery_product.lst_price}))
-                invoice_data['invoice_line_ids'] = prods_lines
 
-                invoice_id = invoice_obj.create(invoice_data)
-                inv_id_list.append(invoice_id.id)
-                surgery.write({'inv_id': invoice_id.id, 'validity_status': 'invoiced'})
+        for surgery in self:
+
+
+
+            product = surgery.surgery_product_id
+
+            # -----------------------------------
+            # FIX ACCOUNT ISSUE
+            # -----------------------------------
+            account_id = product.product_tmpl_id.property_account_income_id.id \
+                         or product.categ_id.property_account_income_categ_id.id
+
+            if not account_id:
+                raise UserError(_('Please configure income account in product or category'))
+
+            # -----------------------------------
+            # GET APPOINTMENT (OPTIONAL LINK)
+            # -----------------------------------
+            appointment = getattr(surgery, 'appointment_id', False)
+
+            # -----------------------------------
+            # APPOINTMENT VALIDATION
+            # -----------------------------------
+            if appointment:
+                if appointment.state != 'confirm':  # or 'done'
+                    raise UserError(_('Appointment must be confirmed before invoicing'))
+
+                if not appointment.consultations:
+                    raise UserError(_('No consultation service is connected with the selected appointments'))
+
+            # -----------------------------------
+            # CHECK EXISTING INVOICE
+            # -----------------------------------
+            if appointment and appointment.inv_id:
+                invoice = appointment.inv_id
+
             else:
-                raise UserError(_('No admission type service is connected with the selected appointments'))
-        result = {
-            'name': 'Created invoice',
-            'type': 'list',
-            'views': [(self.env.ref('account.view_move_tree').id, 'list'), (self.env.ref('account.view_move_form').id, 'form')],
-            'target': 'current',
-            'res_model': 'account.move',
-            'type': 'ir.actions.act_window',
-        }
-        if inv_id_list:
-            result['domain'] = "[('id','in',%s)]" % inv_id_list
-            result['res_id'] = inv_id_list[0]
-        return result           
+                # CREATE NEW INVOICE
+                invoice_vals = {
+                    'partner_id': surgery.patient_id.partner_id.id,
+                    'move_type': 'out_invoice',
+                    'invoice_types': 'surgery',
+                    'doctor': surgery.surgeon.name,
+                }
+
+                line_vals = []
+
+                # ADD CONSULTATION LINE
+                if appointment and appointment.consultations:
+                    consult_product = appointment.consultations
+
+                    consult_account = consult_product.product_tmpl_id.property_account_income_id.id \
+                                      or consult_product.categ_id.property_account_income_categ_id.id
+
+                    line_vals.append((0, 0, {
+                        'product_id': consult_product.id,
+                        'name': consult_product.name,
+                        'quantity': 1,
+                        'price_unit': consult_product.lst_price,
+                        'account_id': consult_account,
+                    }))
+
+                invoice_vals['invoice_line_ids'] = line_vals
+                invoice = invoice_obj.create(invoice_vals)
+
+                # LINK APPOINTMENT
+                if appointment:
+                    appointment.write({
+                        'inv_id': invoice.id,
+                        'validity_status': 'invoiced'
+                    })
+
+            # -----------------------------------
+            # ADD SURGERY LINE
+            # -----------------------------------
+            invoice.write({
+                'invoice_line_ids': [(0, 0, {
+                    'product_id': product.id,
+                    'name': product.name,
+                    'quantity': 1,
+                    'price_unit': product.lst_price,
+                    'account_id': account_id,
+                })]
+            })
+
+            # UPDATE SURGERY
+            surgery.write({
+                'inv_id': invoice.id,
+                'validity_status': 'invoiced'
+            })
+
+        return True
 
     def view_patient_invoice(self):
         result = {
