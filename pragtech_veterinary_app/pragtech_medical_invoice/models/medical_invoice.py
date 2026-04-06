@@ -135,7 +135,20 @@ class MedicalPatientLabTest (models.Model):
 
         for lab in self:
 
+            # -----------------------------------
+            # VALIDATIONS
+            # -----------------------------------
+            if lab.state == 'draft':
+                raise UserError(_('The lab test is in Draft State. First Confirm it.'))
 
+            if lab.no_invoice:
+                raise UserError(_('The lab test is invoice exempt.'))
+
+            if lab.validity_status == 'invoiced':
+                raise UserError(_('Lab test is already invoiced.'))
+
+            if not lab.patient_id.partner_id:
+                raise UserError(_('Customer not found'))
 
             #GET APPOINTMENT (IMPORTANT)
             appointment = lab.appointment_id  # make sure this field exists
@@ -144,7 +157,7 @@ class MedicalPatientLabTest (models.Model):
             # APPOINTMENT VALIDATION
             # -----------------------------------
             if appointment:
-                if appointment.state != 'confirmed':
+                if appointment.state != 'confirmed':  # or 'done'
                     raise UserError(_('Appointment must be confirmed before invoicing'))
 
                 if not appointment.consultations:
