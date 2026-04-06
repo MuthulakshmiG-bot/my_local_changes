@@ -67,6 +67,17 @@ class MedicalImagingTestRequest(models.Model):
             self.patient_id = self.appointment_id.patient
             self.physician_id = self.appointment_id.doctor
 
+    # if user change patient or doctor will cause error
+    @api.constrains('appointment_id', 'patient_id', 'physician_id')
+    def _check_appointment_consistency(self):
+        for rec in self:
+            if rec.appointment_id:
+                if rec.patient_id != rec.appointment_id.patient:
+                    raise ValidationError("Patient must be same as Appointment patient.")
+
+                if rec.physician_id != rec.appointment_id.doctor:
+                    raise ValidationError("Doctor must be same as Appointment doctor.")
+
     # def create_invoice(self):
     #     invoice_obj = self.env['account.move']
     #     invoice_data = {}
@@ -110,7 +121,23 @@ class MedicalImagingTestRequest(models.Model):
 
         for request in self:
 
+            # -----------------------------------
+            # VALIDATIONS
+            # -----------------------------------
+            if request.state == 'draft':
+                raise UserError(_('The request is in Draft State. First Confirm it.'))
 
+            if request.validity_status == 'invoiced':
+                raise UserError(_('Imaging request is already invoiced.'))
+
+            if request.no_invoice:
+                raise UserError(_('Imaging request is invoice exempt.'))
+
+            if request.test_price == 0:
+                raise UserError(_('Test price should not be 0.'))
+
+            if not request.patient_id.partner_id:
+                raise UserError(_('Customer not found'))
 
             appointment = request.appointment_id
 
