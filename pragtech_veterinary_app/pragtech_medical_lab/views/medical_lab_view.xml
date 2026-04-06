@@ -69,6 +69,7 @@
                     <button name="create_lab_test" string="Create Lab Test" type="object" invisible="state != 'draft'"/>
                     <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,done"/>
                 </header>
+                <sheet>
                 <group>
                     <group>
                         <field name="request" readonly="1"/>
@@ -83,6 +84,7 @@
                         <field name="urgent"/>
                     </group>
                 </group>
+                </sheet>
             </form>
         </field>
     </record>
