@@ -1567,12 +1567,9 @@ class MedicalVaccination(models.Model):
                 # -----------------------------------
                 # CHECK INVOICE STATE
                 # -----------------------------------
-                if appointment and appointment.inv_id:
-                    invoice = appointment.inv_id
-
-                    if invoice.state != 'draft':
-                        raise UserError(
-                            _('You cannot modify a non-draft invoice. Please cancel/reset it to draft first.'))
+                if invoice.state != 'draft':
+                    raise UserError(
+                        _('You cannot modify a non-draft invoice. Please cancel/reset it to draft first.'))
 
             else:
                 # CREATE NEW INVOICE

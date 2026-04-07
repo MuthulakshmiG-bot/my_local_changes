@@ -355,7 +355,12 @@ class surgery(models.Model):
             # -----------------------------------
             if appointment and appointment.inv_id:
                 invoice = appointment.inv_id
-
+                # -----------------------------------
+                # CHECK INVOICE STATE
+                # -----------------------------------
+                if invoice.state != 'draft':
+                    raise UserError(
+                        _('You cannot modify a non-draft invoice. Please cancel/reset it to draft first.'))
             else:
                 # CREATE NEW INVOICE
                 invoice_vals = {
