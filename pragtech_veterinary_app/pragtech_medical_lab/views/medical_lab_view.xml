@@ -55,7 +55,7 @@
             </search>
         </field>
     </record>
-    <menuitem action="medical_action_lab_unit" id="medical_labtest_unit" parent="medical_conf_laboratory"/>
+<!--    <menuitem action="medical_action_lab_unit" id="medical_labtest_unit" parent="medical_conf_laboratory"/>-->
 
     <!-- lab requests -->
     <record model="ir.ui.view" id="medical_lab_test_request_form">
@@ -63,7 +63,6 @@
         <field name="model">medical.patient.lab.test</field>
         <field name="type">form</field>
         <field name="arch" type="xml">
-
             <form string="Test Requests">
                 <header>
                     <button name="create_lab_test" string="Create Lab Test" type="object" invisible="state != 'draft'"/>
@@ -357,10 +356,10 @@
         <field name="type">list</field>
         <field name="arch" type="xml">
             <list string='Lab test type'>
-                <field name="name"></field>
-                <field name="test"></field>
-                <field name="patient"></field>
-                <field name="date_analysis"></field>
+                <field name="name"/>
+                <field name="test"/>
+                <field name="patient"/>
+                <field name="date_analysis"/>
             </list>
         </field>
     </record>
