@@ -1520,7 +1520,17 @@ class MedicalVaccination(models.Model):
 
         for record in self:
 
+            # -----------------------------------
+            # VALIDATIONS
+            # -----------------------------------
+            if record.state != 'confirm':
+                raise UserError(_('The vaccination must be confirmed before invoicing.'))
 
+            if not record.vaccine:
+                raise UserError(_('No vaccine selected to invoice.'))
+
+            if not record.name or not record.name.partner_id:
+                raise UserError(_('Patient or partner missing.'))
 
             partner = record.name.partner_id
             product = record.vaccine
@@ -1554,6 +1564,15 @@ class MedicalVaccination(models.Model):
             # -----------------------------------
             if appointment and appointment.inv_id:
                 invoice = appointment.inv_id
+                # -----------------------------------
+                # CHECK INVOICE STATE
+                # -----------------------------------
+                if appointment and appointment.inv_id:
+                    invoice = appointment.inv_id
+
+                    if invoice.state != 'draft':
+                        raise UserError(
+                            _('You cannot modify a non-draft invoice. Please cancel/reset it to draft first.'))
 
             else:
                 # CREATE NEW INVOICE
