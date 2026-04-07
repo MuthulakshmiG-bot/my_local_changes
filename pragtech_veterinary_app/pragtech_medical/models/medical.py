@@ -813,6 +813,7 @@ class MedicalAppointment(models.Model):
                 if vals.get('doctor'):
                     overlapping = self.search([
                         ('doctor', '=', vals['doctor']),
+                        ('state', 'not in', ['done', 'cancel']),  # ignore completed/cancelled
                         ('appointment_sdate', '<', end_date),
                         ('appointment_edate', '>', start_date),
                     ])

@@ -55,6 +55,7 @@
             </search>
         </field>
     </record>
+
     <menuitem action="medical_action_lab_unit" id="medical_labtest_unit" parent="medical_conf_laboratory"/>
 
     <!-- lab requests -->
