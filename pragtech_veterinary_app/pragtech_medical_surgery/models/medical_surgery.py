@@ -339,14 +339,16 @@ class surgery(models.Model):
             # GET APPOINTMENT (OPTIONAL LINK)
             # -----------------------------------
             appointment = getattr(surgery, 'appointment_id', False)
-
             # -----------------------------------
-            # APPOINTMENT VALIDATION
+            # APPOINTMENT STATE VALIDATION
             # -----------------------------------
             if appointment:
+
                 if appointment.state == 'done':
-                    raise UserError(
-                        _('Appointment is closed. Please create a new appointment to proceed with surgery.'))
+                    raise UserError(_('Appointment is completed/closed. Please create a new appointment.'))
+
+                if appointment.state == 'cancel':
+                    raise UserError(_('Appointment is cancelled. Please create a new appointment.'))
 
                 if appointment.state != 'confirmed':
                     raise UserError(_('Appointment must be confirmed before invoicing'))

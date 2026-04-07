@@ -435,11 +435,13 @@ class PatientPrescriptionOrder (models.Model):
             # CHECK APPOINTMENT STATE
             # -----------------------------------
             if appointment.state == 'done':
-                raise UserError(
-                    _('Appointment is closed. Please create a new appointment to proceed with prescription.'))
+                raise UserError(_('Appointment is completed/closed. Please create a new appointment.'))
 
-            if appointment.state != 'confirmed':  # change if your state is different
-                raise UserError(_('Appointment must be in Confirmed state before invoicing.'))
+            if appointment.state == 'cancel':
+                raise UserError(_('Appointment is cancelled. Please create a new appointment.'))
+
+            if appointment.state != 'confirmed':
+                raise UserError(_('Appointment must be confirmed before invoicing'))
 
             # -----------------------------------
             # CHECK CONSULTATION PRODUCT
