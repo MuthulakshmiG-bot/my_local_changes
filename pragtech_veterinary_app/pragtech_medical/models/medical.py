@@ -1553,6 +1553,10 @@ class MedicalVaccination(models.Model):
             # APPOINTMENT VALIDATION
             # -----------------------------------
             if appointment:
+                if appointment.state == 'done':
+                    raise UserError(
+                        _('Appointment is closed. Please create a new appointment to proceed with surgery.'))
+
                 if appointment.state != 'confirmed':
                     raise UserError(_('Appointment must be confirmed before invoicing'))
 

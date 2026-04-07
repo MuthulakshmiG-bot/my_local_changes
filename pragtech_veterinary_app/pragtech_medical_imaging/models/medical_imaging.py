@@ -145,7 +145,11 @@ class MedicalImagingTestRequest(models.Model):
             # APPOINTMENT VALIDATION
             # -----------------------------------
             if appointment:
-                if appointment.state != 'confirmed':  # or 'done'
+                if appointment.state == 'done':
+                    raise UserError(
+                        _('Appointment is closed. Please create a new appointment to proceed with imaging.'))
+
+                if appointment.state != 'confirmed':
                     raise UserError(_('Appointment must be confirmed before invoicing'))
 
                 if not appointment.consultations:
@@ -156,6 +160,12 @@ class MedicalImagingTestRequest(models.Model):
             # -----------------------------------
             if appointment and appointment.inv_id:
                 invoice = appointment.inv_id
+                # -----------------------------------
+                # CHECK INVOICE STATE
+                # -----------------------------------
+                if invoice.state != 'draft':
+                    raise UserError(
+                        _('You cannot modify a non-draft invoice. Please cancel/reset it to draft first.'))
 
             else:
                 # CREATE NEW INVOICE

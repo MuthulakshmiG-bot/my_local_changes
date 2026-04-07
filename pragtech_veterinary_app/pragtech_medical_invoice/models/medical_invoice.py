@@ -412,7 +412,6 @@ class PatientPrescriptionOrder (models.Model):
     def create_invoice(self):
         invoice_obj = self.env['account.move']
 
-
         for prescription in self:
 
             if prescription.no_invoice:
@@ -435,6 +434,10 @@ class PatientPrescriptionOrder (models.Model):
             # -----------------------------------
             # CHECK APPOINTMENT STATE
             # -----------------------------------
+            if appointment.state == 'done':
+                raise UserError(
+                    _('Appointment is closed. Please create a new appointment to proceed with prescription.'))
+
             if appointment.state != 'confirmed':  # change if your state is different
                 raise UserError(_('Appointment must be in Confirmed state before invoicing.'))
 
@@ -452,6 +455,12 @@ class PatientPrescriptionOrder (models.Model):
             # -----------------------------------
             if appointment and appointment.inv_id:
                 invoice = appointment.inv_id
+                # -----------------------------------
+                # CHECK INVOICE STATE
+                # -----------------------------------
+                if invoice.state != 'draft':
+                    raise UserError(
+                        _('You cannot modify a non-draft invoice. Please cancel/reset it to draft first.'))
 
             # -----------------------------------
             # CASE 2: NO INVOICE → CREATE NEW
@@ -466,7 +475,7 @@ class PatientPrescriptionOrder (models.Model):
 
                 line_vals = []
 
-                # ✅ ADD APPOINTMENT CONSULTATION LINE
+                # ADD APPOINTMENT CONSULTATION LINE
                 if appointment and appointment.consultations:
 
                     product = appointment.consultations
