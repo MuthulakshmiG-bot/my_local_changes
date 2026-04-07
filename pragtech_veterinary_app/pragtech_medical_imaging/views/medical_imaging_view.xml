@@ -1,5 +1,6 @@
 <?xml version="1.0" ?>
 <odoo>
+    <data>
     <!--Change as per v14-->
     <menuitem name="Imaging" id="medical_conf_imaging" parent="pragtech_veterinary_app.medical_conf_menu" sequence="3"/>
     <menuitem name="Imaging" id="medical_imaging_menu" parent="pragtech_veterinary_app.medical_menu" sequence="4"/>
@@ -82,7 +83,7 @@
         <field name="view_mode">list,form</field>
     </record>
 
-<!--    <menuitem action="action_medical_imaging_test" id="menu_medical_imaging_test" parent="medical_conf_imaging"/>-->
+    <menuitem action="action_medical_imaging_test" id="menu_medical_imaging_test" parent="medical_conf_imaging"/>
 
     <!-- Imaging requests -->
 
@@ -266,5 +267,5 @@
 
     <menuitem action="action_medical_imaging_test_result" id="menu_medical_imaging_test_result"
               parent="medical_imaging_menu"/>
-
+</data>
 </odoo>
