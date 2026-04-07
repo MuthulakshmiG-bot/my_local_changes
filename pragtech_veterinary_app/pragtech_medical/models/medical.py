@@ -784,17 +784,30 @@ class MedicalAppointment(models.Model):
 
         for vals in vals_list:
 
+            # if vals.get('appointment_sdate') and vals.get('appointment_edate'):
+            #     start_date = Datetime.from_string(vals['appointment_sdate'])
+            #     end_date = Datetime.from_string(vals['appointment_edate'])
+            #
+            #     # Past check (allow current/future)
+            #     if start_date < now:
+            #         raise ValidationError(_('Start time cannot be in the past.'))
+            #
+            #     # Start < End
+            #     if start_date >= end_date:
+            #         raise ValidationError(_('Start time must be before End time.'))
             if vals.get('appointment_sdate') and vals.get('appointment_edate'):
                 start_date = Datetime.from_string(vals['appointment_sdate'])
                 end_date = Datetime.from_string(vals['appointment_edate'])
 
-                # Past check (allow current/future)
-                if start_date < now:
+                now = Datetime.now()
+
+                # Allow current time (with 2 min buffer)
+                if start_date < (now - timedelta(minutes=2)):
                     raise ValidationError(_('Start time cannot be in the past.'))
 
-                # Start < End
-                if start_date >= end_date:
-                    raise ValidationError(_('Start time must be before End time.'))
+                # Ensure end > start
+                if end_date <= start_date:
+                    raise ValidationError(_('End time must be greater than Start time.'))
 
                 # Overlap check
                 if vals.get('doctor'):
