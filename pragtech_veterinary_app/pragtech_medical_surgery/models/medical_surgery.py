@@ -226,7 +226,7 @@ class surgery(models.Model):
         ('tobe', 'To be Invoiced')], 'Status', default='tobe', copy=False, readonly=True)
     
     inv_id = fields.Many2one('account.move', 'Invoice', readonly=True)
-    surgery_product_id = fields.Many2one('product.product', 'Surgery Service', domain=[('type', '=', "is_surgery")],
+    surgery_product_id = fields.Many2one('product.product', 'Surgery Service', domain=[('is_surgery', '=', True)],
                                     help="Surgery Services")
     appointment_id = fields.Many2one('medical.appointment', 'Appointment')
 
@@ -425,9 +425,6 @@ class surgery(models.Model):
         if self.inv_id:
             result['res_id'] = self.inv_id.id
         return result
-
-
-    
 
 
     def done(self):
