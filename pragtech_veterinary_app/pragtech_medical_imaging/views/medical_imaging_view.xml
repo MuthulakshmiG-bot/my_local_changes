@@ -82,7 +82,7 @@
         <field name="view_mode">list,form</field>
     </record>
 
-    <menuitem action="action_medical_imaging_test" id="menu_medical_imaging_test" parent="medical_conf_imaging"/>
+<!--    <menuitem action="action_medical_imaging_test" id="menu_medical_imaging_test" parent="medical_conf_imaging"/>-->
 
     <!-- Imaging requests -->
 
