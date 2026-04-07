@@ -1515,6 +1515,135 @@ class MedicalVaccination(models.Model):
         for order in self:
             order.state = 'confirm'
 
+    def create_invoice(self):
+        invoice_obj = self.env['account.move']
+
+        for record in self:
+
+
+
+            partner = record.name.partner_id
+            product = record.vaccine
+
+            # -----------------------------------
+            # FIX ACCOUNT ISSUE
+            # -----------------------------------
+            account_id = product.property_account_income_id.id \
+                         or product.categ_id.property_account_income_categ_id.id
+
+            if not account_id:
+                raise UserError(_('Please configure income account in product/category'))
+
+            # -----------------------------------
+            # GET APPOINTMENT
+            # -----------------------------------
+            appointment = record.appointment_id
+
+            # -----------------------------------
+            # APPOINTMENT VALIDATION
+            # -----------------------------------
+            if appointment:
+                if appointment.state != 'confirmed':
+                    raise UserError(_('Appointment must be confirmed before invoicing'))
+
+                if not appointment.consultations:
+                    raise UserError(_('No consultation service is connected with the selected appointments'))
+
+            # -----------------------------------
+            # CHECK EXISTING INVOICE
+            # -----------------------------------
+            if appointment and appointment.inv_id:
+                invoice = appointment.inv_id
+
+            else:
+                # CREATE NEW INVOICE
+                invoice_vals = {
+                    'partner_id': partner.id,
+                    'move_type': 'out_invoice',
+                    'invoice_types': 'vaccination',
+                    'vaccination_source': record.sequence_no,
+                }
+
+                line_vals = []
+
+                # ADD CONSULTATION LINE
+                if appointment and appointment.consultations:
+                    consult_product = appointment.consultations
+
+                    consult_account = consult_product.product_tmpl_id.property_account_income_id.id \
+                                      or consult_product.categ_id.property_account_income_categ_id.id
+
+                    line_vals.append((0, 0, {
+                        'product_id': consult_product.id,
+                        'name': consult_product.name,
+                        'quantity': 1,
+                        'price_unit': consult_product.lst_price,
+                        'account_id': consult_account,
+                    }))
+
+                invoice_vals['invoice_line_ids'] = line_vals
+                invoice = invoice_obj.create(invoice_vals)
+
+                # LINK APPOINTMENT
+                if appointment:
+                    appointment.write({
+                        'inv_id': invoice.id,
+                        'validity_status': 'invoiced'
+                    })
+
+            # -----------------------------------
+            # ADD VACCINATION LINE
+            # -----------------------------------
+            invoice.write({
+                'invoice_line_ids': [(0, 0, {
+                    'product_id': product.id,
+                    'name': product.name,
+                    'quantity': 1,
+                    'price_unit': product.lst_price,
+                    'account_id': account_id,
+                })]
+            })
+
+            # UPDATE RECORD
+            record.write({
+                'invoice_id': invoice.id,
+            })
+
+            # -----------------------------------
+            # KEEP YOUR DELIVERY LOGIC (UNCHANGED)
+            # -----------------------------------
+            stock_picking_type = self.env['stock.picking.type'].search([('code', '=', 'outgoing')], limit=1)
+            customer_location = self.env['stock.location'].search([('usage', '=', 'customer')], limit=1)
+
+            if not stock_picking_type or not customer_location:
+                raise UserError(_('Missing picking type or customer location.'))
+
+            delivery_order = self.env['stock.picking'].create({
+                'partner_id': partner.id,
+                'picking_type_id': stock_picking_type.id,
+                'location_dest_id': customer_location.id,
+                'location_id': stock_picking_type.default_location_src_id.id,
+                'origin': record.sequence_no,
+            })
+
+            move = self.env['stock.move'].create({
+                'product_id': product.id,
+                'product_uom_qty': 1,
+                'inventory_name': product.name,
+                'product_uom': product.uom_id.id,
+                'picking_id': delivery_order.id,
+                'location_id': stock_picking_type.default_location_src_id.id,
+                'location_dest_id': customer_location.id,
+            })
+
+            move._action_confirm()
+            move._action_assign()
+            delivery_order.button_validate()
+
+            record.delivery_id = delivery_order.id
+            record.state = 'done'
+
+        return True
 
     # def create_invoice(self):
     #     for record in self:
