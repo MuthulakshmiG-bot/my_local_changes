@@ -10,6 +10,7 @@ import logging
 from odoo.tools import DEFAULT_SERVER_DATETIME_FORMAT
 import hashlib
 import pytz
+from odoo.fields import Datetime
 
 
 class InsurancePlan(models.Model):
@@ -735,43 +736,88 @@ class MedicalAppointment(models.Model):
         return result
 
    
+    # @api.model
+    # def create(self, vals_list):
+    #     results = self.browse()
+    #     now = datetime.now()
+    #
+    #     for vals in vals_list:   # iterate each record being created
+    #         # Validate date
+    #         if vals.get('appointment_sdate') and str(vals['appointment_sdate']) < str(now)[0:19]:
+    #             raise ValidationError(_('Start of Appointment Date is back date.'))
+    #
+    #         # Overlap check
+    #         if vals.get('doctor'):
+    #             for appointmnet in self.search([('doctor', '=', vals['doctor'])]):
+    #                 app_sdate = vals['appointment_sdate']
+    #                 app_edate = vals['appointment_edate']
+    #
+    #                 start_date = datetime.strptime(str(app_sdate), '%Y-%m-%d %H:%M:%S')
+    #                 end_date = datetime.strptime(str(app_edate), '%Y-%m-%d %H:%M:%S')
+    #
+    #                 if appointmnet.appointment_sdate <= start_date <= appointmnet.appointment_edate:
+    #                     raise ValidationError(_('Appointment Overlapping.'))
+    #                 if appointmnet.appointment_sdate <= end_date <= appointmnet.appointment_edate:
+    #                     raise ValidationError(_('Appointment Overlapping.'))
+    #                 if start_date <= appointmnet.appointment_sdate and end_date >= appointmnet.appointment_edate:
+    #                     raise ValidationError(_('Appointment Overlapping.'))
+    #
+    #                 if start_date >= end_date:
+    #                     raise ValidationError(_('Start of Appointment Date is greater than End of Appointment Date.'))
+    #
+    #         # Assign sequence
+    #         if vals.get('name', 'New') == 'New':
+    #             vals['name'] = self.env['ir.sequence'].next_by_code('medical.appointment') or 'New'
+    #
+    #         # Call super for this record
+    #         result = super(MedicalAppointment, self).create([vals])
+    #         # Insert into relation table
+    #         self._cr.execute('INSERT INTO pat_apt_rel(patient, apid) VALUES (%s, %s)', (vals['patient'], result.id))
+    #         results |= result
+    #
+    #     return results
+
     @api.model
     def create(self, vals_list):
         results = self.browse()
-        now = datetime.now()
+        now = Datetime.now()
 
-        for vals in vals_list:   # iterate each record being created
-            # Validate date
-            if vals.get('appointment_sdate') and str(vals['appointment_sdate']) < str(now)[0:19]:
-                raise ValidationError(_('Start of Appointment Date is back date.'))
+        for vals in vals_list:
 
-            # Overlap check
-            if vals.get('doctor'):
-                for appointmnet in self.search([('doctor', '=', vals['doctor'])]):
-                    app_sdate = vals['appointment_sdate']
-                    app_edate = vals['appointment_edate']
+            if vals.get('appointment_sdate') and vals.get('appointment_edate'):
+                start_date = Datetime.from_string(vals['appointment_sdate'])
+                end_date = Datetime.from_string(vals['appointment_edate'])
 
-                    start_date = datetime.strptime(str(app_sdate), '%Y-%m-%d %H:%M:%S')
-                    end_date = datetime.strptime(str(app_edate), '%Y-%m-%d %H:%M:%S')
+                # Past check (allow current/future)
+                if start_date < now:
+                    raise ValidationError(_('Start time cannot be in the past.'))
 
-                    if appointmnet.appointment_sdate <= start_date <= appointmnet.appointment_edate:
+                # Start < End
+                if start_date >= end_date:
+                    raise ValidationError(_('Start time must be before End time.'))
+
+                # Overlap check
+                if vals.get('doctor'):
+                    overlapping = self.search([
+                        ('doctor', '=', vals['doctor']),
+                        ('appointment_sdate', '<', end_date),
+                        ('appointment_edate', '>', start_date),
+                    ])
+
+                    if overlapping:
                         raise ValidationError(_('Appointment Overlapping.'))
-                    if appointmnet.appointment_sdate <= end_date <= appointmnet.appointment_edate:
-                        raise ValidationError(_('Appointment Overlapping.'))
-                    if start_date <= appointmnet.appointment_sdate and end_date >= appointmnet.appointment_edate:
-                        raise ValidationError(_('Appointment Overlapping.'))
 
-                    if start_date >= end_date:
-                        raise ValidationError(_('Start of Appointment Date is greater than End of Appointment Date.'))
-
-            # Assign sequence
+            # Sequence
             if vals.get('name', 'New') == 'New':
                 vals['name'] = self.env['ir.sequence'].next_by_code('medical.appointment') or 'New'
 
-            # Call super for this record
             result = super(MedicalAppointment, self).create([vals])
-            # Insert into relation table
-            self._cr.execute('INSERT INTO pat_apt_rel(patient, apid) VALUES (%s, %s)', (vals['patient'], result.id))
+
+            self._cr.execute(
+                'INSERT INTO pat_apt_rel(patient, apid) VALUES (%s, %s)',
+                (vals['patient'], result.id)
+            )
+
             results |= result
 
         return results
