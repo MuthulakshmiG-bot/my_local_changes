@@ -1571,9 +1571,31 @@ class MedicalVaccination(models.Model):
         record = super(MedicalVaccination, self).create(vals)
         return record
     
+    # def action_confirm(self):
+    #     for order in self:
+    #         order.state = 'confirm'
+
     def action_confirm(self):
-        for order in self:
-            order.state = 'confirm'
+        for record in self:
+            appointment = record.appointment_id
+
+            # -----------------------------------
+            # APPOINTMENT STATE VALIDATION
+            # -----------------------------------
+            if appointment:
+
+                if appointment.state in ['done', 'cancel']:
+                    raise UserError(_(
+                        'Appointment is closed or cancelled. Please create a new appointment.'
+                    ))
+
+                if appointment.state != 'confirmed':
+                    raise UserError(_(
+                        'Appointment must be confirmed before proceeding.'
+                    ))
+
+            # If all good → confirm
+            record.state = 'confirm'
 
     def create_invoice(self):
         invoice_obj = self.env['account.move']
