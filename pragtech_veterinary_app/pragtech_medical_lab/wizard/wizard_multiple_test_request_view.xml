@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<odoo><data>
+<odoo>
+    <data>
     <record model="ir.ui.view" id="multi_request_wizard_form">
         <field name="name">wizard.multiple.test.request.form</field>
         <field name="model">wizard.multiple.test.request</field>
@@ -42,4 +43,5 @@
 
     <menuitem action="multi_request_wizard_act" id="multi_request_wizard_act_form" parent="medical_laboratory_menu"
               sequence="1"/>
-</data></odoo>
+    </data>
+</odoo>

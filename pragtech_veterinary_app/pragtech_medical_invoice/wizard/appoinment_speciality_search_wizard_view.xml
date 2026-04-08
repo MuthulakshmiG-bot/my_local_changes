@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<odoo><data>
+<odoo>
+    <data>
     <record model="ir.ui.view" id="medical_appointment_search_wizard">
         <field name="name">Appointment search wizard</field>
         <field name="model">medical.appointment.wizard</field>
@@ -29,6 +30,7 @@
     </record>
 
     <!-- <menuitem name="Appoinment Evaluation per speciality" id="medical_appointment_search_wizard_menu" parent="pragtech_veterinary_app.medical_reporting_menu" action="action_medical_appointment_search_wizard"/> -->
-</data></odoo>
+    </data>
+</odoo>
     
     

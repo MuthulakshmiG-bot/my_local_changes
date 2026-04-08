@@ -312,4 +312,5 @@
         <field name="view_mode">list,calendar,form</field>
 
     </record>
-</data></odoo>
+    </data>
+</odoo>

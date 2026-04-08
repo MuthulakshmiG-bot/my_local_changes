@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<odoo><data>
+<odoo>
+    <data>
     <record id="view_medical_create_imaging_test_request_wizard" model="ir.ui.view">
         <field name="name">Create Imaging Request</field>
         <field name="model">medical.imaging.test.request.wizard</field>
@@ -32,4 +33,5 @@
     <menuitem action="action_medical_create_imaging_test_request_wizard"
               id="menu_medical_create_imaging_test_request_wizard" parent="pragtech_veterinary_app.medical_imaging_menu"
               sequence="1"/>
-</data></odoo>
+    </data>
+</odoo>

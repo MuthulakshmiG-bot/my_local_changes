@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<odoo><data>
+<odoo>
+    <data>
     <record id="view_lab_make_invoice" model="ir.ui.view">
         <field name="name">Create Lab Invoice</field>
         <field name="model">medical.lab.test.invoice</field>
@@ -25,4 +26,5 @@
                 target="new"
                 id="action_create_lab_invoice"/>
 
-</data></odoo>
+    </data>
+</odoo>
