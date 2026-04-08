@@ -19,12 +19,14 @@
         </field>
     </record>
 
-    <act_window name="Create Lab Invoice"
-                res_model="medical.lab.test.invoice"
-                binding_model="medical.patient.lab.test"
-                view_mode="form"
-                target="new"
-                id="action_create_lab_invoice"/>
+    <record id="action_create_lab_invoice" model="ir.actions.act_window">
+        <field name="name">Create Lab Invoice</field>
+        <field name="res_model">medical.lab.test.invoice</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="model_medical_patient_lab_test"/>
+        <field name="binding_view_types">form</field>
+    </record>
 
     </data>
 </odoo>
