@@ -1,4 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <data>
         <record id="view_bed_transfer_init" model="ir.ui.view">
             <field name="name">Bed Transfer</field>
             <field name="model">medical.bed.transfer.wizard</field>
@@ -24,4 +26,5 @@
                     view_mode="form"
                     target="new"
                     id="action_bed_transfer_init"/>
+    </data>
 </odoo>
