@@ -28,3 +28,18 @@ class ResPartner(models.Model):
 
     id_attachment = fields.Binary("ID Attachment")
     id_attachment_name = fields.Char("File Name")
+
+    def name_get(self):
+        result = []
+        for rec in self:
+            name = rec.name or ''
+            if rec.phone:
+                name = f"{name} - {rec.phone}"
+            result.append((rec.id, name))
+        return result
+
+    @api.model
+    def name_search(self, name='', args=None, operator='ilike', limit=100):
+        args = args or []
+        domain = ['|', ('name', operator, name), ('phone', operator, name)]
+        return self.search(domain + args, limit=limit).name_get()
