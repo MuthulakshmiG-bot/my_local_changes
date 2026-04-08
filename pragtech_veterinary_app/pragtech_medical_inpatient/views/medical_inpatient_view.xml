@@ -1,5 +1,6 @@
 <?xml version="1.0" ?>
 <odoo>
+    <data>
     <!-- Patient hospitalization and bed registration (in-patient registration) -->
     <record model="ir.ui.view" id="medical_inpatient_registration_view">
         <field name="name">Inpatient Registration</field>

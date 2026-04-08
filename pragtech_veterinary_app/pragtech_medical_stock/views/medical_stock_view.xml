@@ -1,5 +1,6 @@
 <?xml version="1.0"?>
 <odoo>
+    <data>
     <!--		<record model="ir.ui.view" id="medical_stock_rounding_form">-->
     <!--			<field name="name">medical.patient.rounding.form</field>-->
     <!--			<field name="model">medical.patient.rounding</field>-->

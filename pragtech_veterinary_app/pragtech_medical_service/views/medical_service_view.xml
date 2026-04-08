@@ -1,5 +1,6 @@
 <?xml version="1.0"?>
 <odoo>
+    <data>
 
     <record model="ir.ui.view" id="view_medical_health_service_form">
         <field name="name">medical.health_service.form</field>
