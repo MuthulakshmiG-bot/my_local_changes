@@ -39,37 +39,22 @@ class pet_blood_group(models.Model):
 
 
 class partner_patient(models.Model):
-    #    _name = "res.partner"
     _inherit = "res.partner"
 
     is_pet = fields.Boolean('Pet', help="Check if the partner is a pet.", default=False)
     is_owner = fields.Boolean('Owner', help="Check if the partner is a owner of pet", default=False)
     owner_name = fields.Many2one('res.partner', 'Owner Name', )
 
+    def name_get(self):
+        result = []
+        show_phone = self.env.context.get('show_phone')
 
-#         'code' : fields.Char ('Code', size=128)
-#         'code' : fields.Char ('Code', size=128)
-#         'code' : fields.Char ('Code', size=128)
-
-
-#     def default_get(self, cr, uid, fields, context=None):
-#          if context is None: context = {}
-#          res = {}
-#
-#          if context.has_key('is_owner'):
-#               move_ids = context.get ('is_owner')
-#               res.update(is_owner=move_ids)
-#               res['is_patient']=False
-#               res['is_pet']=False
-#               res['is_person']=True
-#               res['active']=True
-#
-#          else:
-#              res['is_patient']=True
-#              res['is_person']=True
-#              res['is_pet']=True
-#              res['active']=True
-#          return res
+        for rec in self:
+            name = rec.name or ''
+            if show_phone and rec.phone:
+                name = f"{name} - {rec.phone}"
+            result.append((rec.id, name))
+        return result
 
 
 class patient_data(models.Model):
@@ -103,7 +88,7 @@ class appointment(models.Model):
     _name = "medical.appointment"
     _inherit = "medical.appointment"
 
-    owner_name = fields.Many2one('res.partner', 'Owner Name', required=True)
+    owner_name = fields.Many2one('res.partner', 'Owner Name', required=True, context={'show_phone': True})
 
     _constraints = [(_check_unique_insesitive, 'Please select correct owner', ['owner_name'])]
 
