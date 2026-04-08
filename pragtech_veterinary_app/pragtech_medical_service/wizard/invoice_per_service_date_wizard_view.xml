@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<odoo>
+<odoo><data>
     <record model="ir.ui.view" id="invoice_service_wizard_form">
         <field name="name">invoice.service.wizard.form</field>
         <field name="model">invoice.service.wizard</field>
@@ -30,4 +30,4 @@
     </record>
 
     <!--  <menuitem action="service_start_end_wizard_act" id="appointment_wizard_act11_startend_form" parent="pragtech_veterinary_app.medical_reporting_menu" sequence="1" /> -->
-</odoo>      
+</data></odoo>

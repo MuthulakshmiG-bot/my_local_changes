@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<odoo>
+<odoo><data>
     <template id="patient_medications_document">
         <t t-call="web.external_layout">
             <t t-set="doc" t-value="doc.with_context({'lang':doc.partner_id.lang})"/>
@@ -99,5 +99,5 @@
             </t>
         </t>
     </template>
-</odoo>
+</data></odoo>
 

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<odoo>
+<odoo><data>
     <record id="view_appointmentmake_invoice" model="ir.ui.view">
         <field name="name">Create invoices</field>
         <field name="model">medical.appointment.invoice</field>
@@ -23,4 +23,4 @@
                 view_mode="form"
                 target="new"
                 id="action_create_appointment_invoice"/>
-</odoo>
+</data></odoo>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<odoo>
+<odoo><data>
 
     <record id="product_category_labservices0" model="product.category">
         <field name="name">Lab Services</field>
@@ -1071,4 +1071,4 @@ Postmenopause : &lt; 0.8&quot;&quot;&quot;" name="normal_range"/>
         <field name="upper_limit">6.2</field>
         <field name="units" ref="medical_lab_test_units_miul0"/>
     </record>-->
-</odoo>
+</data></odoo>

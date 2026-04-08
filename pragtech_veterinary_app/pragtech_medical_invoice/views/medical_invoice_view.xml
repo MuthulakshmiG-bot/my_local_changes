@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<odoo>
+<odoo><data>
     <!-- Patient details -->
     <!-- 		<record model="ir.ui.view" id="medical_patient_view_referance_source"> -->
     <!-- 			<field name="name">Patient</field> -->
@@ -137,4 +137,4 @@
     <menuitem action="medical_action_tobeinvoiced_prescription" id="medical_tobeinvoiced_prescription"
               parent="medical_invoice_menu"/>
    
-</odoo>
+</data></odoo>

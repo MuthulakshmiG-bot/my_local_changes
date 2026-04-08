@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<odoo>
+<odoo><data>
     <data noupdate="True">
         <record model="medical.speciality" id="2">
             <field name="name">Anatomy</field>

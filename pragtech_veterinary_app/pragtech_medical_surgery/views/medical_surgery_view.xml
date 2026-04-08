@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<odoo>
+<odoo><data>
 
     <menuitem name="Surgery" id="main_menu_medical_surgery" parent="pragtech_veterinary_app.medical_menu" sequence="5"/>
     <!-- Surgery -->
@@ -230,4 +230,4 @@
         <field name="company_id" eval="False"/>
     </record>
 
-</odoo>
+</data></odoo>

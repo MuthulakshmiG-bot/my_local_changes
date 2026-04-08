@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<odoo>
+<odoo><data>
     <record id="view_lab_make_test" model="ir.ui.view">
         <field name="name">Create Lab Test</field>
         <field name="model">medical.lab.test.create</field>
@@ -19,4 +19,4 @@
                 name="Create Lab Test"
                 res_model="medical.lab.test.create" binding_model="medical.patient.lab.test"
                 view_mode="form" target="new"/>
-</odoo>
+</data></odoo>

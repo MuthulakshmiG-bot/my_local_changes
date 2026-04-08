@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<odoo>
+<odoo><data>
     <record model="ir.ui.view" id="multi_request_wizard_form_inherit">
         <field name="name">wizard.multiple.test.request.form</field>
         <field name="model">wizard.multiple.test.request</field>
@@ -14,4 +14,4 @@
             </field>
         </field>
     </record>
-</odoo>      
+</data></odoo>

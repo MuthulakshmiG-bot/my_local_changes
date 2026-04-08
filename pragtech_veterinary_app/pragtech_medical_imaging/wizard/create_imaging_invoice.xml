@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<odoo>
+<odoo><data>
     <record id="view_imaging_make_invoice" model="ir.ui.view">
         <field name="name">Create Imaging Invoice</field>
         <field name="model">medical.imaging.test.invoice</field>
@@ -24,4 +24,4 @@
                 view_mode="form"
                 target="new"
                 id="action_create_imaging_invoice"/>
-</odoo>
+</data></odoo>

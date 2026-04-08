@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<odoo>
+<odoo><data>
     <template id="medical_view_report_document_lab">
         <t t-call="web.external_layout">
             <div class="page">
@@ -87,4 +87,4 @@
             </t>
         </t>
     </template>
-</odoo>
+</data></odoo>

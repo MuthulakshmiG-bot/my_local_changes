@@ -479,4 +479,4 @@
               sequence="3" action="medical_action_form_inpatient"/>
     <!--		<menuitem name="Bed Transfer" id="medical_inpatient_bed_tranfer" parent="medical_inpatient_menu"-->
     <!--				  sequence="4" action="medical_action_form_bed_tranfer"/>-->
-</odoo>
+</data></odoo>

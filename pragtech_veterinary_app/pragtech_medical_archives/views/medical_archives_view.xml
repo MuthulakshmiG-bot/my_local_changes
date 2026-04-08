@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<odoo>
+<odoo><data>
 
     <!-- <menuitem name="Archive" id="medical_conf_paper_archive" parent="pragtech_veterinary_app.main_menu_medical_surgery"
               sequence="3"/> -->
@@ -56,4 +56,4 @@
 
     <!-- <menuitem action="action_medical_paper_archive_type" id="menu_medical_paper_archive_type"
               parent="medical_conf_paper_archive"/> -->
-</odoo>
+</data></odoo>
