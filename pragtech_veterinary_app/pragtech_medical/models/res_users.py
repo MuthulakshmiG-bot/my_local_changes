@@ -37,3 +37,9 @@ class ResPartner(models.Model):
                 name = f"{name} - {rec.phone}"
             result.append((rec.id, name))
         return result
+
+    display_name = fields.Char(compute="_compute_display_name")
+
+    def _compute_display_name(self):
+        for rec in self:
+            rec.display_name = f"{rec.name} - {rec.phone or ''}"
