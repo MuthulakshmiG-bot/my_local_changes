@@ -56,3 +56,9 @@ class ResPartner(models.Model):
                     rec.display_name = rec.name
             else:
                 rec.display_name = rec.name
+
+    @api.model
+    def name_search(self, name='', args=None, operator='ilike', limit=100):
+        args = args or []
+        domain = ['|', ('name', operator, name), ('phone', operator, name)]
+        return self.search(domain + args, limit=limit).name_get()
