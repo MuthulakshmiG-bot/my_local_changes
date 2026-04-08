@@ -17,12 +17,14 @@
         </field>
     </record>
 
-    <act_window name="Create Invoice"
-                res_model="medical.service.invoice.wizard"
-                binding_model="medical.health_service"
-                view_mode="form"
-                target="new"
-                id="action_create_medical_service_invoice"/>
+    <record id="action_create_medical_service_invoice" model="ir.actions.act_window">
+        <field name="name">Create Invoice</field>
+        <field name="res_model">medical.service.invoice.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="model_medical_health_service"/>
+        <field name="binding_view_types">form</field>
+    </record>
 
     </data>
 </odoo>

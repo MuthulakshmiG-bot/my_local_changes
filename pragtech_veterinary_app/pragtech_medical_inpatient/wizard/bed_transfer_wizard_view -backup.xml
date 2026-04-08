@@ -19,10 +19,12 @@
             </field>
         </record>
 
-        <act_window name="Bed Transfer"
-                    res_model="medical.bed.transfer.wizard"
-                    binding_model="medical.inpatient.registration"
-                    view_mode="form"
-                    target="new"
-                    id="action_bed_transfer_init"/>
+        <record id="action_bed_transfer_init" model="ir.actions.act_window">
+            <field name="name">Bed Transfer</field>
+            <field name="res_model">medical.bed.transfer.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="binding_model_id" ref="model_medical_inpatient_registration"/>
+            <field name="binding_view_types">form</field>
+        </record>
 </odoo>
