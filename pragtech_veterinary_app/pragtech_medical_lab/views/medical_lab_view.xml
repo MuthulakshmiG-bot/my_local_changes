@@ -373,8 +373,14 @@
     <menuitem action="medical_action_tree_lab" id="medical_action_lab_tree" parent="medical_laboratory_menu"
               sequence="2"/>
 
-    <act_window domain="[('patient', '=', active_id)]" id="act_patient_lab_history" name="Lab Reports"
-                res_model="medical.lab" binding_model="medical.patient"/>
+    <record id="act_patient_lab_history" model="ir.actions.act_window">
+        <field name="name">Lab Reports</field>
+        <field name="res_model">medical.lab</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('patient', '=', active_id)]</field>
+        <field name="binding_model_id" ref="model_medical_patient"/>
+        <field name="binding_view_types">form</field>
+    </record>
 
     <record id="view_medical_lab_test_results_filter" model="ir.ui.view">
         <field name="name">Lab Tests Results</field>
