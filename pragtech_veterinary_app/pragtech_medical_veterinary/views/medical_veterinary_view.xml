@@ -224,7 +224,7 @@
             </field>
             <xpath expr="//field[@name='patient_status']" position="after">
                 <field name="owner_name"
-                       context="{'default_is_owner':True,'default_is_person':True,'is_owner':True,'is_person':True,'show_phone': True,}"
+                       context="{'default_is_owner':True,'default_is_person':True,'is_owner':True,'is_person':True,}"
                        domain="[('is_owner', '=', True),]"/>
             </xpath>
         </field>

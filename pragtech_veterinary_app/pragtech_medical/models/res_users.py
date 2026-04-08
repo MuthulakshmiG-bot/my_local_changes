@@ -25,27 +25,34 @@ class ResUsers(models.Model):
 
 class ResPartner(models.Model):
     _inherit = 'res.partner'
+    _rec_name = 'display_name'
 
     id_attachment = fields.Binary("ID Attachment")
     id_attachment_name = fields.Char("File Name")
 
-    def name_get(self):
-        result = []
-        for rec in self:
-            name = rec.name or ''
-
-            # show phone only if context + owner = True
-            if self.env.context.get('show_phone') and rec.is_owner:
-                if rec.phone:
-                    name = f"{name} - {rec.phone}"
-                else:
-                    name = name  # no phone → only name
-
-            result.append((rec.id, name))
-        return result
-
-    # display_name = fields.Char(compute="_compute_display_name")
-    #
-    # def _compute_display_name(self):
+    # def name_get(self):
+    #     result = []
     #     for rec in self:
-    #         rec.display_name = f"{rec.name} - {rec.phone or ''}"
+    #         name = rec.name or ''
+    #
+    #         # show phone only if context + owner = True
+    #         if self.env.context.get('show_phone') and rec.is_owner:
+    #             if rec.phone:
+    #                 name = f"{name} - {rec.phone}"
+    #             else:
+    #                 name = name  # no phone → only name
+    #
+    #         result.append((rec.id, name))
+    #     return result
+
+    display_name = fields.Char(compute="_compute_display_name")
+
+    def _compute_display_name(self):
+        for rec in self:
+            if rec.is_owner:
+                if rec.phone:
+                    rec.display_name = f"{rec.name} - {rec.phone}"
+                else:
+                    rec.display_name = rec.name
+            else:
+                rec.display_name = rec.name
