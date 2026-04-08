@@ -272,10 +272,6 @@
 
 
         <!-- Appointment shortcut from patient form -->
-<!--        <act_window domain="[('patient', '=', active_id)]" id="act_patient_appointments"-->
-<!--                    name="Appointments"-->
-<!--                    res_model="medical.appointment" binding_model="medical.patient"/>-->
-
         <record id="act_patient_appointments" model="ir.actions.act_window">
             <field name="name">Appointments</field>
             <field name="res_model">medical.appointment</field>
@@ -286,9 +282,6 @@
         </record>
 
         <!-- Patient shortcut from appointment form -->
-<!--        <act_window domain="[('id', '=', active_id)]" id="act_appointment_patient" name="Patient"-->
-<!--                    res_model="medical.patient" binding_model="medical.appointment"/>-->
-
         <record id="act_appointment_patient" model="ir.actions.act_window">
             <field name="name">Patient</field>
             <field name="res_model">medical.patient</field>
@@ -2430,10 +2423,20 @@
 
         <!-- Prescription Order Shorctut -->
 
-        <act_window domain="[('name', '=', active_id)]" context="{'name':active_id}"
-                    id="act_prescription_orders"
-                    name="Prescription Orders" res_model="medical.prescription.order"
-                    binding_model="medical.patient"/>
+<!--        <act_window domain="[('name', '=', active_id)]" context="{'name':active_id}"-->
+<!--                    id="act_prescription_orders"-->
+<!--                    name="Prescription Orders" res_model="medical.prescription.order"-->
+<!--                    binding_model="medical.patient"/>-->
+
+        <record id="act_prescription_orders" model="ir.actions.act_window">
+            <field name="name">Prescription Orders</field>
+            <field name="res_model">medical.prescription.order</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('name', '=', active_id)]</field>
+            <field name="context">{'name': active_id}</field>
+            <field name="binding_model_id" ref="model_medical_patient"/>
+            <field name="binding_view_types">form</field>
+        </record>
 
 
         <!-- Vaccinations -->
