@@ -33,13 +33,19 @@ class ResPartner(models.Model):
         result = []
         for rec in self:
             name = rec.name or ''
-            if self.env.context.get('show_phone') and rec.phone:
-                name = f"{name} - {rec.phone}"
+
+            # show phone only if context + owner = True
+            if self.env.context.get('show_phone') and rec.is_owner:
+                if rec.phone:
+                    name = f"{name} - {rec.phone}"
+                else:
+                    name = name  # no phone → only name
+
             result.append((rec.id, name))
         return result
 
-    display_name = fields.Char(compute="_compute_display_name")
-
-    def _compute_display_name(self):
-        for rec in self:
-            rec.display_name = f"{rec.name} - {rec.phone or ''}"
+    # display_name = fields.Char(compute="_compute_display_name")
+    #
+    # def _compute_display_name(self):
+    #     for rec in self:
+    #         rec.display_name = f"{rec.name} - {rec.phone or ''}"
