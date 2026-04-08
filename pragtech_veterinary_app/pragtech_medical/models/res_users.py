@@ -21,3 +21,10 @@ class ResUsers(models.Model):
             })
 
         return user
+
+
+class ResPartner(models.Model):
+    _inherit = 'res.partner'
+
+    id_attachment = fields.Binary("ID Attachment")
+    id_attachment_name = fields.Char("File Name")
