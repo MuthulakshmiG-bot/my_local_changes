@@ -22,7 +22,7 @@ Veterinary Medical Management
         "pragtech_medical/security/medical_security.xml",
         "pragtech_medical/security/ir.model.access.csv",
         "pragtech_medical_pediatrics/security/ir.model.access.csv",
-        'pragtech_medical/views/medical_view.xml',
+        'pragtech_medical/views/medical_view1.xml',
         'pragtech_medical/views/res_users_view.xml',
         'pragtech_medical/wizard/appointment_wizard_view.xml',
         "pragtech_medical/data/medical_sequences.xml",
