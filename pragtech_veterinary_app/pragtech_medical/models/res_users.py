@@ -28,3 +28,12 @@ class ResPartner(models.Model):
 
     id_attachment = fields.Binary("ID Attachment")
     id_attachment_name = fields.Char("File Name")
+
+    def name_get(self):
+        result = []
+        for rec in self:
+            name = rec.name or ''
+            if self.env.context.get('show_phone') and rec.phone:
+                name = f"{name} - {rec.phone}"
+            result.append((rec.id, name))
+        return result

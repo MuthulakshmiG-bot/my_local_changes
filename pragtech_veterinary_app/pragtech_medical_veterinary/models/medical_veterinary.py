@@ -43,17 +43,7 @@ class partner_patient(models.Model):
 
     is_pet = fields.Boolean('Pet', help="Check if the partner is a pet.", default=False)
     is_owner = fields.Boolean('Owner', help="Check if the partner is a owner of pet", default=False)
-    owner_name = fields.Many2one('res.partner', 'Owner Name', )
-
-    @api.depends('name', 'phone')
-    def name_get(self):
-        result = []
-        for rec in self:
-            name = rec.name or ''
-            if self.env.context.get('show_phone') and rec.phone:
-                name = f"{name} - {rec.phone}"
-            result.append((rec.id, name))
-        return result
+    owner_name = fields.Many2one('res.partner', 'Owner Name')
 
 
 class patient_data(models.Model):
