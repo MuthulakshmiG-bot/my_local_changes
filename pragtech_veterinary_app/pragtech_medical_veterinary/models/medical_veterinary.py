@@ -77,7 +77,7 @@ class appointment(models.Model):
     _name = "medical.appointment"
     _inherit = "medical.appointment"
 
-    owner_name = fields.Many2one('res.partner', 'Owner Name', required=True, context={'show_phone': True})
+    owner_name = fields.Many2one('res.partner', 'Owner Name', required=True)
 
     _constraints = [(_check_unique_insesitive, 'Please select correct owner', ['owner_name'])]
 
