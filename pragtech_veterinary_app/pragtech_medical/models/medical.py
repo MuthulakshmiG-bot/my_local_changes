@@ -1841,7 +1841,11 @@ class MedicalVaccination(models.Model):
                 next_dose_date = vaccination.next_dose_date
                 mail = vaccination.email_to
        
-                two_days_before = next_dose_date - timedelta(days=2)
+                # two_days_before = next_dose_date - timedelta(days=2)
+                if next_dose_date:
+                    two_days_before = next_dose_date - timedelta(days=2)
+                else:
+                    return  # or continue
                 one_day_before = next_dose_date - timedelta(days=1)
                 one_day_after = next_dose_date + timedelta(days=1)
                 template = vaccination.env.ref('pragtech_veterinary_app.email_template_vaccination_remainder')
@@ -1906,11 +1910,6 @@ class MedicalVaccination(models.Model):
             #         template.send_mail(rec.id, force_send=True)
             #         rec.message_post(body="Vaccination is expired")
 
-
-
-
-
-    
 
 
     _sql_constraints = [
