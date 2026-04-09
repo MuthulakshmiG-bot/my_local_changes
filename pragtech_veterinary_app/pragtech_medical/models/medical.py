@@ -1427,7 +1427,7 @@ class MedicalPrescriptionOrder(models.Model):
     pharmacy = fields.Many2one('res.partner', 'Pharmacy', domain=[('is_pharmacy', '=', True)])
     prescription_line = fields.One2many('medical.prescription.line', 'name', 'Prescription line')
     notes = fields.Text('Prescription Notes')
-    pid1 = fields.Many2one('medical.appointment', 'Appointment')
+    pid1 = fields.Many2one('medical.appointment', 'Appointment', domain=[('state', '=', 'confirmed')])
     doctor = fields.Many2one('medical.physician', 'Prescribing Doctor', help="Physician's Name", default=_get_default_doctor)
     p_name = fields.Char('Demo', default=False)
     confirmed = fields.Boolean(string="Confirmed", default=False)
