@@ -2439,7 +2439,7 @@
         <record id="medical_prescription_doctor_rule" model="ir.rule">
             <field name="name">Doctor Own Prescriptions</field>
             <field name="model_id" ref="model_medical_prescription_order"/>
-            <field name="domain_force">[('doctor.user_id', '=', user.id)]</field>
+            <field name="domain_force">[('user_id', '=', user.id)]</field>
             <field name="groups" eval="[(4, ref('pragtech_veterinary_app.group_medical_doctor'))]"/>
             <field name="perm_read" eval="1"/>
             <field name="perm_write" eval="1"/>
@@ -2449,7 +2449,6 @@
 
 
         <!-- Menu entry, under Patients -->
-
         <menuitem action="medical_action_prescription" id="medical_conf_prescription"
                   parent="medical_prescription_menu"/>
 
