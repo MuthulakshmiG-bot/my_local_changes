@@ -234,7 +234,7 @@
             <field name="res_model">medical.appointment</field>
             <field name="view_mode">calendar,list,form</field>
             <field name="context">{'apt_id':True}</field>
-            <field name="domain">[('doctor.user_id', '=', uid)]</field>
+<!--            <field name="domain">[('doctor.user_id', '=', uid)]</field>-->
             <field name="view_id" ref="medical_appointment_tree"/>
         </record>
 
@@ -242,9 +242,22 @@
         <record id="medical_appointment_doctor_rule" model="ir.rule">
             <field name="name">Doctor Own Appointments</field>
             <field name="model_id" ref="model_medical_appointment"/>
-            <field name="domain_force">[('doctor.res_partner_physician_id', '=', user.partner_id.id)]</field>
+            <field name="domain_force">[('user_id', '=', user.id)]</field>
             <field name="groups" eval="[(4, ref('pragtech_veterinary_app.group_medical_doctor'))]"/>
+
+            <!-- Allow only read + write -->
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="0"/>
+            <field name="perm_unlink" eval="0"/>
         </record>
+
+<!--        <record id="medical_appointment_doctor_rule" model="ir.rule">-->
+<!--            <field name="name">Doctor Own Appointments</field>-->
+<!--            <field name="model_id" ref="model_medical_appointment"/>-->
+<!--            <field name="domain_force">[('doctor.res_partner_physician_id', '=', user.partner_id.id)]</field>-->
+<!--            <field name="groups" eval="[(4, ref('pragtech_veterinary_app.group_medical_doctor'))]"/>-->
+<!--        </record>-->
 
         <menuitem action="medical_action_form_appointment" id="medical_conf_appointment_add"
                   parent="medical_appointment_menu" sequence="1"/>
