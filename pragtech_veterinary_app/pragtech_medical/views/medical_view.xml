@@ -242,7 +242,7 @@
         <record id="medical_appointment_doctor_rule" model="ir.rule">
             <field name="name">Doctor Own Appointments</field>
             <field name="model_id" ref="model_medical_appointment"/>
-            <field name="domain_force">[('user_id', '=', user.id)]</field>
+            <field name="domain_force">[('doctor.res_partner_physician_id', '=', user.partner_id.id)]</field>
             <field name="groups" eval="[(4, ref('pragtech_veterinary_app.group_medical_doctor'))]"/>
 
             <!-- Allow only read + write -->
