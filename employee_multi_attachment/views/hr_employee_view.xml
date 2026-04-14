@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_employee_form_multi_attachment" model="ir.ui.view">
+        <field name="name">hr.employee.form.multi.attachment</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+
+            <!-- hiding fields -->
+            <xpath expr="//field[@name='has_work_permit']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='id_card']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='driving_license']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <!-- Visa & Work Permit → Documents -->
+            <xpath expr="//field[@name='has_work_permit']" position="replace">
+                <field name="visa_attachment_ids" widget="many2many_binary" string="Visa Documents"/>
+            </xpath>
+            <!-- Documents: ID Card Copy & Driving Licence-->
+            <xpath expr="//field[@name='id_card']" position="replace">
+                <field name="id_card_attachment_ids" widget="many2many_binary" string="ID Card Copy"/>
+            </xpath>
+            <xpath expr="//field[@name='driving_license']" position="replace">
+                <field name="driving_license_attachment_ids" widget="many2many_binary" string="Driving License"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
