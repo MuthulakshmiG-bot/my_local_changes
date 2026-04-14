@@ -16,6 +16,22 @@
                 </xpath>
             </field>
         </record>
+
+        <record id="view_partner_form_inherit_id_attachment" model="ir.ui.view">
+            <field name="name">res.partner.form.id.attachment</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+
+                <!-- Add after ID No field -->
+                <xpath expr="//field[@name='id_number']" position="after">
+                    <field name="id_attachment" filename="id_attachment_name" widget="binary"/>
+                </xpath>
+
+            </field>
+        </record>
+
+
     </data>
 </odoo>
 

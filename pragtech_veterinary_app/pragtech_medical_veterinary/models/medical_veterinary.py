@@ -39,37 +39,11 @@ class pet_blood_group(models.Model):
 
 
 class partner_patient(models.Model):
-    #    _name = "res.partner"
     _inherit = "res.partner"
 
     is_pet = fields.Boolean('Pet', help="Check if the partner is a pet.", default=False)
     is_owner = fields.Boolean('Owner', help="Check if the partner is a owner of pet", default=False)
-    owner_name = fields.Many2one('res.partner', 'Owner Name', )
-
-
-#         'code' : fields.Char ('Code', size=128)
-#         'code' : fields.Char ('Code', size=128)
-#         'code' : fields.Char ('Code', size=128)
-
-
-#     def default_get(self, cr, uid, fields, context=None):
-#          if context is None: context = {}
-#          res = {}
-#
-#          if context.has_key('is_owner'):
-#               move_ids = context.get ('is_owner')
-#               res.update(is_owner=move_ids)
-#               res['is_patient']=False
-#               res['is_pet']=False
-#               res['is_person']=True
-#               res['active']=True
-#
-#          else:
-#              res['is_patient']=True
-#              res['is_person']=True
-#              res['is_pet']=True
-#              res['active']=True
-#          return res
+    owner_name = fields.Many2one('res.partner', 'Owner Name')
 
 
 class patient_data(models.Model):

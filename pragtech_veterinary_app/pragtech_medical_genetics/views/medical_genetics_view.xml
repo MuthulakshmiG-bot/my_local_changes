@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <data>
     <!-- <menuitem name="Genetics" id="medical_conf_genetics" parent="pragtech_veterinary_app.medical_conf_menu"/>-->
     <!-- Genetic Risks -->
 
@@ -140,4 +141,5 @@
             </notebook>
         </field>
     </record>
+    </data>
 </odoo>

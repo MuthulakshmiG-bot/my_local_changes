@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+        <record id="view_bed_transfer_init" model="ir.ui.view">
+            <field name="name">Bed Transfer</field>
+            <field name="model">medical.bed.transfer.wizard</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Bed Transfer" version='7.0'>
+                    <separator colspan="4" string="Please choose the new bed to allocate"/>
+                    <group colspan="4" col="4">
+                        <field name="newbed" domain="[('state', '=', 'free')]"/>
+                        <field name="reason"/>
+                    </group>
+                    <footer>
+                        <button type="object" name="bed_transfer" icon="fa-arrow-right" string="Transfer"/>
+                        <button string="Cancel" class="btn-default" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_bed_transfer_init" model="ir.actions.act_window">
+            <field name="name">Bed Transfer</field>
+            <field name="res_model">medical.bed.transfer.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="binding_model_id" ref="model_medical_inpatient_registration"/>
+            <field name="binding_view_types">form</field>
+        </record>
+</odoo>

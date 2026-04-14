@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <data>
 
     <record id="medical_viewreport" model="ir.actions.report">
         <field name="name">Lab Tests</field>
@@ -21,4 +22,5 @@
         <field name="binding_model_id" ref="pragtech_veterinary_app.model_medical_lab"/>
         <field name="binding_type">report</field>
     </record>
+    </data>
 </odoo>

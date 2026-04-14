@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <data>
     <template id="patient_diseases_document">
         <t t-call="web.external_layout">
             <!--<t t-set="doc"  t-value="doc.with_context({'lang':doc.name.lang})"/>-->
@@ -102,5 +103,6 @@
             </t>
         </t>
     </template>
+    </data>
 </odoo>
 	

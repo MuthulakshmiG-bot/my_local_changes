@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <data>
     <record model="ir.ui.view" id="appointment_wizard_form_medical">
         <field name="name">appointment_wizard.form</field>
         <field name="model">appointment.wizard</field>
@@ -33,4 +34,5 @@
     <menuitem action="appointment_wizard_act" id="appointment_wizard_act_form" parent="medical_appointment_menu"
               sequence="1"/>
 
-</odoo>      
+    </data>
+</odoo>

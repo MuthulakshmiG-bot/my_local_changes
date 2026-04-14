@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <data>
     <record id="report_medical" model="ir.actions.report">
         <field name="name">Appointments Recipts</field>
         <field name="model">medical.appointment</field>
@@ -49,5 +50,5 @@
         <field name="binding_model_id" ref="pragtech_veterinary_app.model_medical_prescription_order"/>
         <field name="binding_type">report</field>
     </record>
-
+</data>
 </odoo>

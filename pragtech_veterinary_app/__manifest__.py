@@ -37,7 +37,7 @@ Veterinary Medical Management
         "pragtech_medical/data/WHO_list_of_essential_medicines.xml",
         "pragtech_medical/data/WHO_medicaments.xml",
         "pragtech_medical/data/medical_specialties.xml",
-        "pragtech_medical/data/medicament_form.xml",
+        # "pragtech_medical/data/medicament_form.xml",
         "pragtech_medical/data/time_data.xml",
         "pragtech_medical/data/vaccination_remainder_cron.xml",
         "pragtech_medical/data/vaccination_remainder_mail.xml",

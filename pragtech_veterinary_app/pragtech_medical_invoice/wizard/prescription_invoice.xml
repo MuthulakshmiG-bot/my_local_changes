@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <data>
     <record id="view_prescription_make_invoice" model="ir.ui.view">
         <field name="name">Create prescription invoices</field>
         <field name="model">medical.prescription.invoice</field>
@@ -18,10 +19,14 @@
         </field>
     </record>
 
-    <act_window name="Create Prescription Invoice"
-                res_model="medical.prescription.invoice"
-                binding_model="medical.prescription.order"
-                view_mode="form"
-                target="new"
-                id="action_create_prescription_invoice"/>
+    <record id="action_create_prescription_invoice" model="ir.actions.act_window">
+        <field name="name">Create Prescription Invoice</field>
+        <field name="res_model">medical.prescription.invoice</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="model_medical_prescription_order"/>
+        <field name="binding_view_types">form</field>
+    </record>
+
+    </data>
 </odoo>

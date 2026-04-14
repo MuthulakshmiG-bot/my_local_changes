@@ -1,5 +1,6 @@
 <odoo>
-    <menuitem name="Veterinary" id="pragtech_veterinary_app.medical_menu" sequence="1"/>
+    <data>
+    <menuitem name="Veterinary" id="pragtech_veterinary_app.medical_menu" sequence="1" web_icon="pragtech_veterinary_app,static/description/icon.png"/>
     <record id="view_pet_breed_form" model="ir.ui.view">
         <field name="name">pet.breed.form</field>
         <field name="model">pet.breed</field>
@@ -294,4 +295,5 @@
         </field>
     </record>
     <!--     <menuitem action="pragtech_veterinary_app.medical_action_ethnicity" id="pragtech_veterinary_app.medical_conf_ethnicity" parent="pragtech_veterinary_app.medical_conf_misc" groups="base.group_erp_manager"/> -->
+    </data>
 </odoo>

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <data>
 
     <!-- Recreational Drugs -->
 
@@ -154,6 +155,9 @@
                                 <field name="diet_info"/>
                             </group>
                             <separator colspan="8" string="Lifestyle Information"/>
+                            <group>
+                                <field name="lifestyle"/>
+                            </group>
                             <field name="lifestyle_info" nolabel="1"/>
                         </page>
 
@@ -274,4 +278,5 @@
             </list>
         </field>
     </record>
+</data>
 </odoo>

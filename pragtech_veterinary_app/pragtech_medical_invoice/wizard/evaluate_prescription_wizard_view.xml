@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <data>
     <record model="ir.ui.view" id="evaluation_prescription_wizard_form">
         <field name="name">appointment_prescription_wizard.form</field>
         <field name="model">appointment.prescription.wizard</field>
@@ -36,4 +37,5 @@
               parent="pragtech_veterinary_app.medical_reporting_menu"
               action="action_medical_appointment_prescription_wizard"/> -->
 
-</odoo>      
+    </data>
+</odoo>

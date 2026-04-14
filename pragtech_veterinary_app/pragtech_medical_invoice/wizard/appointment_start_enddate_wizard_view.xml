@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <data>
     <record model="ir.ui.view" id="appointment_wizard_form">
         <field name="name">appointment_start_enddate_wizard.form</field>
         <field name="model">appointment.start.end.wizard</field>
@@ -33,4 +34,5 @@
     <menuitem action="appointment_start_end_wizard_act" id="appointment_wizard_act_startend_form"
               parent="pragtech_veterinary_app.medical_reporting_menu" sequence="1"/> -->
 
-</odoo>      
+    </data>
+</odoo>

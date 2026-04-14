@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <data>
     <template id="report_appointments_document">
     <t t-call="web.external_layout">
         <div class="page">
@@ -89,6 +90,7 @@
             </t>
         </t>
     </template>
+    </data>
 </odoo>
 		
 		

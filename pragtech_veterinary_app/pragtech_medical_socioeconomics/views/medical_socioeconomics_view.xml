@@ -1,5 +1,6 @@
 <?xml version="1.0" ?>
 <odoo>
+    <data>
 
     <!-- Include the Socioeconomics page into the Patient History -->
 
@@ -69,4 +70,5 @@
             </notebook>
         </field>
     </record>
+    </data>
 </odoo>

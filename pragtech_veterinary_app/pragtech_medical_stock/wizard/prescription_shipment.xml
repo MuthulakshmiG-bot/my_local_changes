@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <data>
     <record id="view_prescription_make_shipment" model="ir.ui.view">
         <field name="name">Create prescription shipment</field>
         <field name="model">medical.prescription.shipment</field>
@@ -18,10 +19,14 @@
         </field>
     </record>
 
-    <act_window name="Create Prescription Shipment"
-                res_model="medical.prescription.shipment"
-                binding_model="medical.prescription.order"
-                view_mode="form"
-                target="new"
-                id="action_create_prescription_shipment"/>
+    <record id="action_create_prescription_shipment" model="ir.actions.act_window">
+        <field name="name">Create Prescription Shipment</field>
+        <field name="res_model">medical.prescription.shipment</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="model_medical_prescription_order"/>
+        <field name="binding_view_types">form</field>
+    </record>
+
+    </data>
 </odoo>

@@ -10,6 +10,7 @@ import logging
 from odoo.tools import DEFAULT_SERVER_DATETIME_FORMAT
 import hashlib
 import pytz
+from odoo.fields import Datetime
 
 
 class InsurancePlan(models.Model):
@@ -60,6 +61,17 @@ class Partner(models.Model):
 
     date = fields.Date('Partner since', help="Date of activation of the partner or patient")
     alias = fields.Char('alias', size=64)
+    id_number = fields.Char(string="ID No")
+    
+    whatsapp_same = fields.Boolean(string="Same as WhatsApp?")
+    whatsapp_number = fields.Char(string="WhatsApp Number")
+    client_type = fields.Selection([
+        ('excellent', 'Excellent Client'),
+        ('standard', 'Standard Client'),
+        ('complicated', 'Complicated Client'),
+        ('difficult', 'Difficult Client'),
+        ('undesirable', 'Undesirable Client')
+    ], 'Client Classification')
     ref = fields.Char('ID Number')
     is_person = fields.Boolean('Person', help="Check if the partner is a person.")
     is_patient = fields.Boolean('Patient', help="Check if the partner is a patient")
@@ -497,6 +509,32 @@ class MedicalPatient(models.Model):
     primary_care_doctor = fields.Many2one('medical.physician', 'Primary Care Doctor', help="Current primary care / family doctor")
     photo = fields.Binary(string='Picture')
     dob = fields.Date('Date of Birth')
+    species = fields.Char(string='Species')
+    weight = fields.Float(string='Weight')
+    microchip_number = fields.Char(string="Microchip Number")
+    color_markings = fields.Char(string="Color / Markings")
+    allergies = fields.Selection([
+        ('drug ', 'Drug'),
+        ('food ', 'Food'),
+        ('environmental ', 'Environmental'),
+    ], 'Allergies')
+    neuter_status = fields.Selection([
+        ('intact', 'Intact'),
+        ('neutered', 'Neutered'),
+        ('spayed', 'spayed')
+    ], 'Neuter Status')
+    behavior = fields.Selection([
+        ('aggressive', 'Aggressive'),
+        ('calm', 'Calm'),
+        ('nervous', 'Nervous'),
+        ('friendly', 'Friendly')
+    ], 'Behavior')
+    lifestyle = fields.Selection([
+        ('indoor', 'Indoor'),
+        ('outdoor', 'Outdoor'),
+        ('both', 'Both')
+    ], 'Lifestyle')
+    
     age = fields.Char(compute='_patient_age', string='Patient Age',
                       help="It shows the age of the patient in years(y), months(m) and days(d).\nIf the patient has died, the age shown is the age at time of death, the age corresponding to the date on the death certificate. It will show also \"deceased\" on the field")
     sex = fields.Selection([
@@ -698,43 +736,102 @@ class MedicalAppointment(models.Model):
         return result
 
    
+    # @api.model
+    # def create(self, vals_list):
+    #     results = self.browse()
+    #     now = datetime.now()
+    #
+    #     for vals in vals_list:   # iterate each record being created
+    #         # Validate date
+    #         if vals.get('appointment_sdate') and str(vals['appointment_sdate']) < str(now)[0:19]:
+    #             raise ValidationError(_('Start of Appointment Date is back date.'))
+    #
+    #         # Overlap check
+    #         if vals.get('doctor'):
+    #             for appointmnet in self.search([('doctor', '=', vals['doctor'])]):
+    #                 app_sdate = vals['appointment_sdate']
+    #                 app_edate = vals['appointment_edate']
+    #
+    #                 start_date = datetime.strptime(str(app_sdate), '%Y-%m-%d %H:%M:%S')
+    #                 end_date = datetime.strptime(str(app_edate), '%Y-%m-%d %H:%M:%S')
+    #
+    #                 if appointmnet.appointment_sdate <= start_date <= appointmnet.appointment_edate:
+    #                     raise ValidationError(_('Appointment Overlapping.'))
+    #                 if appointmnet.appointment_sdate <= end_date <= appointmnet.appointment_edate:
+    #                     raise ValidationError(_('Appointment Overlapping.'))
+    #                 if start_date <= appointmnet.appointment_sdate and end_date >= appointmnet.appointment_edate:
+    #                     raise ValidationError(_('Appointment Overlapping.'))
+    #
+    #                 if start_date >= end_date:
+    #                     raise ValidationError(_('Start of Appointment Date is greater than End of Appointment Date.'))
+    #
+    #         # Assign sequence
+    #         if vals.get('name', 'New') == 'New':
+    #             vals['name'] = self.env['ir.sequence'].next_by_code('medical.appointment') or 'New'
+    #
+    #         # Call super for this record
+    #         result = super(MedicalAppointment, self).create([vals])
+    #         # Insert into relation table
+    #         self._cr.execute('INSERT INTO pat_apt_rel(patient, apid) VALUES (%s, %s)', (vals['patient'], result.id))
+    #         results |= result
+    #
+    #     return results
+
     @api.model
     def create(self, vals_list):
         results = self.browse()
-        now = datetime.now()
+        now = Datetime.now()
 
-        for vals in vals_list:   # iterate each record being created
-            # Validate date
-            if vals.get('appointment_sdate') and str(vals['appointment_sdate']) < str(now)[0:19]:
-                raise ValidationError(_('Start of Appointment Date is back date.'))
+        for vals in vals_list:
 
-            # Overlap check
-            if vals.get('doctor'):
-                for appointmnet in self.search([('doctor', '=', vals['doctor'])]):
-                    app_sdate = vals['appointment_sdate']
-                    app_edate = vals['appointment_edate']
+            # if vals.get('appointment_sdate') and vals.get('appointment_edate'):
+            #     start_date = Datetime.from_string(vals['appointment_sdate'])
+            #     end_date = Datetime.from_string(vals['appointment_edate'])
+            #
+            #     # Past check (allow current/future)
+            #     if start_date < now:
+            #         raise ValidationError(_('Start time cannot be in the past.'))
+            #
+            #     # Start < End
+            #     if start_date >= end_date:
+            #         raise ValidationError(_('Start time must be before End time.'))
+            if vals.get('appointment_sdate') and vals.get('appointment_edate'):
+                start_date = Datetime.from_string(vals['appointment_sdate'])
+                end_date = Datetime.from_string(vals['appointment_edate'])
 
-                    start_date = datetime.strptime(str(app_sdate), '%Y-%m-%d %H:%M:%S')
-                    end_date = datetime.strptime(str(app_edate), '%Y-%m-%d %H:%M:%S')
+                now = Datetime.now()
 
-                    if appointmnet.appointment_sdate <= start_date <= appointmnet.appointment_edate:
+                # Allow current time (with 2 min buffer)
+                if start_date < (now - timedelta(minutes=2)):
+                    raise ValidationError(_('Start time cannot be in the past.'))
+
+                # Ensure end > start
+                if end_date <= start_date:
+                    raise ValidationError(_('End time must be greater than Start time.'))
+
+                # Overlap check
+                if vals.get('doctor'):
+                    overlapping = self.search([
+                        ('doctor', '=', vals['doctor']),
+                        ('state', 'not in', ['done', 'cancel']),  # ignore completed/cancelled
+                        ('appointment_sdate', '<', end_date),
+                        ('appointment_edate', '>', start_date),
+                    ])
+
+                    if overlapping:
                         raise ValidationError(_('Appointment Overlapping.'))
-                    if appointmnet.appointment_sdate <= end_date <= appointmnet.appointment_edate:
-                        raise ValidationError(_('Appointment Overlapping.'))
-                    if start_date <= appointmnet.appointment_sdate and end_date >= appointmnet.appointment_edate:
-                        raise ValidationError(_('Appointment Overlapping.'))
 
-                    if start_date >= end_date:
-                        raise ValidationError(_('Start of Appointment Date is greater than End of Appointment Date.'))
-
-            # Assign sequence
+            # Sequence
             if vals.get('name', 'New') == 'New':
                 vals['name'] = self.env['ir.sequence'].next_by_code('medical.appointment') or 'New'
 
-            # Call super for this record
             result = super(MedicalAppointment, self).create([vals])
-            # Insert into relation table
-            self._cr.execute('INSERT INTO pat_apt_rel(patient, apid) VALUES (%s, %s)', (vals['patient'], result.id))
+
+            self._cr.execute(
+                'INSERT INTO pat_apt_rel(patient, apid) VALUES (%s, %s)',
+                (vals['patient'], result.id)
+            )
+
             results |= result
 
         return results
@@ -1002,16 +1099,44 @@ class MedicalPatientEvaluation(models.Model):
         ('well_child', 'Well Child visit'),
         ('well_woman', 'Well Woman visit'),
         ('well_man', 'Well Man visit')], 'Visit', sort=False)
-    hip = fields.Float('Hip', help="Hip circumference in centimeters, eg 100'")
-    whr = fields.Float('WHR', help="Waist to hip ratio")
+    crt = fields.Float(string="Capillary Refill Time (sec)")
+
+    mucous_membrane = fields.Selection([
+        ('pale', 'Pale'),
+        ('cyanotic', 'Cyanotic'),
+        ('pink', 'Pink')
+    ], 'Mucous Membrane Color')
+
+    body_condition_score = fields.Selection([
+        ('1', '1 - Very Thin'),
+        ('2', '2 - Underweight'),
+        ('3', '3 - Ideal'),
+        ('4', '4 - Overweight'),
+        ('5', '5 - Obese')
+    ], 'Body Condition Score')
+
+    pain_level = fields.Selection([
+        ('none', 'No Pain'),
+        ('mild', 'Mild'),
+        ('moderate', 'Moderate'),
+        ('severe', 'Severe')
+    ], 'Pain Level')
+
+    mental_status = fields.Selection([
+        ('alert', 'Alert'),
+        ('depressed', 'Depressed'),
+        ('aggressive', 'Aggressive')
+    ], 'Temperament / Mental Status')
+    # hip = fields.Float('Hip', help="Hip circumference in centimeters, eg 100'")
+    # whr = fields.Float('WHR', help="Waist to hip ratio")
     glycemia = fields.Float('Glycemia', help="Last blood glucose level. Can be approximative.")
-    hba1c = fields.Float('Glycated Hemoglobin', help="Last Glycated Hb level. Can be approximative.")
-    cholesterol_total = fields.Integer('Last Cholesterol', help="Last cholesterol reading. Can be approximative")
-    hdl = fields.Integer('Last HDL', help="Last HDL Cholesterol reading. Can be approximative")
-    ldl = fields.Integer('Last LDL', help="Last LDL Cholesterol reading. Can be approximative")
-    tag = fields.Integer('Last TAGs', help="Triacylglycerols (triglicerides) level. Can be approximative")
-    systolic = fields.Integer('Systolic Pressure')
-    diastolic = fields.Integer('Diastolic Pressure')
+    # hba1c = fields.Float('Glycated Hemoglobin', help="Last Glycated Hb level. Can be approximative.")
+    # cholesterol_total = fields.Integer('Last Cholesterol', help="Last cholesterol reading. Can be approximative")
+    # hdl = fields.Integer('Last HDL', help="Last HDL Cholesterol reading. Can be approximative")
+    # ldl = fields.Integer('Last LDL', help="Last LDL Cholesterol reading. Can be approximative")
+    # tag = fields.Integer('Last TAGs', help="Triacylglycerols (triglicerides) level. Can be approximative")
+    # systolic = fields.Integer('Systolic Pressure')
+    # diastolic = fields.Integer('Diastolic Pressure')
     bpm = fields.Integer('Heart Rate', help="Heart rate expressed in beats per minute")
     respiratory_rate = fields.Integer('Respiratory Rate', help="Respiratory rate expressed in breaths per minute")
     osat = fields.Integer('Oxygen Saturation', help="Oxygen Saturation (arterial).")
@@ -1022,20 +1147,20 @@ class MedicalPatientEvaluation(models.Model):
     temperature = fields.Float('Temperature (celsius)')
     weight = fields.Float('Weight (kg)')
     height = fields.Float('Height (cm)')
-    bmi = fields.Float('Body Mass Index')
-    head_circumference = fields.Float('Head Circumference', help="Head circumference")
-    abdominal_circ = fields.Float('Abdominal Circumference')
+    # bmi = fields.Float('Body Mass Index')
+    # head_circumference = fields.Float('Head Circumference', help="Head circumference")
+    # abdominal_circ = fields.Float('Abdominal Circumference')
     loc_eyes = fields.Selection([
         ('1', 'Does not Open Eyes'),
         ('2', 'Opens eyes in response to painful stimuli'),
         ('3', 'Opens eyes in response to voice'),
         ('4', 'Opens eyes spontaneously')], 'Glasgow - Eyes', default='4', sort=False)
-    loc_verbal = fields.Selection([
-        ('1', 'Makes no sounds'),
-        ('2', 'Incomprehensible sounds'),
-        ('3', 'Utters inappropriate words'),
-        ('4', 'Confused, disoriented'),
-        ('5', 'Oriented, converses normally')], 'Glasgow - Verbal', default='5', sort=False)
+    # loc_verbal = fields.Selection([
+    #     ('1', 'Makes no sounds'),
+    #     ('2', 'Incomprehensible sounds'),
+    #     ('3', 'Utters inappropriate words'),
+    #     ('4', 'Confused, disoriented'),
+    #     ('5', 'Oriented, converses normally')], 'Glasgow - Verbal', default='5', sort=False)
     loc_motor = fields.Selection([
         ('1', 'Makes no movement'),
         ('2', 'Extension to painful stimuli - decerebrate response -'),
@@ -1056,14 +1181,14 @@ class MedicalPatientEvaluation(models.Model):
         ('d', 'Disgust'),
         ('e', 'Euphoria'),
         ('fl', 'Flat')], 'Mood')
-    orientation = fields.Boolean('Orientation', help="Check this box if the patient is disoriented in time and/or space")
-    memory = fields.Boolean('Memory', help="Check this box if the patient has problems in short or long term memory")
+    # orientation = fields.Boolean('Orientation', help="Check this box if the patient is disoriented in time and/or space")
+    # memory = fields.Boolean('Memory', help="Check this box if the patient has problems in short or long term memory")
     knowledge_current_events = fields.Boolean('Knowledge of Current Events', help="Check this box if the patient can not respond to public notorious events")
-    judgment = fields.Boolean('Jugdment', help="Check this box if the patient can not interpret basic scenario solutions")
-    abstraction = fields.Boolean('Abstraction', help="Check this box if the patient presents abnormalities in abstract reasoning")
-    vocabulary = fields.Boolean('Vocabulary', help="Check this box if the patient lacks basic intelectual capacity, when she/he can not describe elementary objects")
-    calculation_ability = fields.Boolean('Calculation Ability', help="Check this box if the patient can not do simple arithmetic problems")
-    object_recognition = fields.Boolean('Object Recognition', help="Check this box if the patient suffers from any sort of gnosia disorders, such as agnosia, prosopagnosia ...")
+    # judgment = fields.Boolean('Jugdment', help="Check this box if the patient can not interpret basic scenario solutions")
+    # abstraction = fields.Boolean('Abstraction', help="Check this box if the patient presents abnormalities in abstract reasoning")
+    # vocabulary = fields.Boolean('Vocabulary', help="Check this box if the patient lacks basic intelectual capacity, when she/he can not describe elementary objects")
+    # calculation_ability = fields.Boolean('Calculation Ability', help="Check this box if the patient can not do simple arithmetic problems")
+    # object_recognition = fields.Boolean('Object Recognition', help="Check this box if the patient suffers from any sort of gnosia disorders, such as agnosia, prosopagnosia ...")
     praxis = fields.Boolean('Praxis', help="Check this box if the patient is unable to make voluntary movements")
     diagnosis = fields.Many2one('medical.pathology', 'Presumptive Diagnosis', help="Presumptive Diagnosis")
     info_diagnosis = fields.Text('Presumptive Diagnosis: Extra Info')
@@ -1195,20 +1320,27 @@ class MedicalPatientEvaluation(models.Model):
         if self.height and self.weight:
             self.bmi = self.weight / ((self.height / 100) ** 2) or 0.00
 
-    @api.onchange('abdominal_circ', 'hip')
+    # @api.onchange('abdominal_circ', 'hip')
+    # def onchange_with_whr(self):
+    #     if self.abdominal_circ > 0 and self.hip:
+    #         self.whr = self.waist / self.hip or 0.00
+    
+    @api.onchange('abdominal_circ')
     def onchange_with_whr(self):
-        if self.abdominal_circ > 0 and self.hip:
-            self.whr = self.waist / self.hip or 0.00
+        if self.abdominal_circ:
+            self.whr = 0.0 
+    
 
-    @api.onchange('loc_motor', 'loc_eyes', 'loc_verbal')
+    @api.onchange('loc_motor', 'loc_eyes')
     def onchange_loc(self):
         if not self.loc_motor:
             self.loc_motor = 0
         if not self.loc_eyes:
             self.loc_eyes = 0
-        if not self.loc_verbal:
-            self.loc_verbal = 0
-        self.loc = int(self.loc_motor) + int(self.loc_eyes) + int(self.loc_verbal)
+        # if not self.loc_verbal:
+        #     self.loc_verbal = 0
+        # self.loc = int(self.loc_motor) + int(self.loc_eyes) + int(self.loc_verbal)
+        self.loc = int(self.loc_motor) + int(self.loc_eyes)
 
 
 # PATIENT DIRECTIONS (to be used also in surgeries if using standards like ICD10-PCS)
@@ -1263,7 +1395,12 @@ class AccountInvoice(models.Model):
         ('lab', 'Lab'),
         ('imaging', 'Imaging'),
         ('surgery','Surgery'),
-        ('vaccination','Vaccination')
+        ('vaccination','Vaccination'),
+        ('appointment_prescription', 'Appointment & Prescription'),
+        ('appointment_prescription_img', 'Appointment, Prescription & Imaging'),
+        ('appointment_prescription_img_lab', 'Appointment, Prescription, Imaging & Lab'),
+        ('appointment_prescription_img_lab_sur', 'Appointment, Prescription, Imaging, Lab & Surgery'),
+        ('appointment_prescription_img_lab_sur_vac', 'Appointment, Prescription, Imaging, Lab, Surgery & Vaccination'),
     ], string='Category')
 
     vaccination_source = fields.Char("Vaccination Source")
@@ -1290,7 +1427,7 @@ class MedicalPrescriptionOrder(models.Model):
     pharmacy = fields.Many2one('res.partner', 'Pharmacy', domain=[('is_pharmacy', '=', True)])
     prescription_line = fields.One2many('medical.prescription.line', 'name', 'Prescription line')
     notes = fields.Text('Prescription Notes')
-    pid1 = fields.Many2one('medical.appointment', 'Appointment')
+    pid1 = fields.Many2one('medical.appointment', 'Appointment', domain=[('state', '=', 'confirmed')])
     doctor = fields.Many2one('medical.physician', 'Prescribing Doctor', help="Physician's Name", default=_get_default_doctor)
     p_name = fields.Char('Demo', default=False)
     confirmed = fields.Boolean(string="Confirmed", default=False)
@@ -1434,48 +1571,151 @@ class MedicalVaccination(models.Model):
         record = super(MedicalVaccination, self).create(vals)
         return record
     
-    def action_confirm(self):
-        for order in self:
-            order.state = 'confirm'
+    # def action_confirm(self):
+    #     for order in self:
+    #         order.state = 'confirm'
 
+    def action_confirm(self):
+        for record in self:
+            appointment = record.appointment_id
+
+            # -----------------------------------
+            # APPOINTMENT STATE VALIDATION
+            # -----------------------------------
+            if appointment:
+
+                if appointment.state in ['done', 'cancel']:
+                    raise UserError(_(
+                        'Appointment is closed or cancelled. Please create a new appointment.'
+                    ))
+
+                if appointment.state != 'confirmed':
+                    raise UserError(_(
+                        'Appointment must be confirmed before proceeding.'
+                    ))
+
+            # If all good → confirm
+            record.state = 'confirm'
 
     def create_invoice(self):
-        for record in self:
-            if record.state != 'confirm':
-                raise UserError(_('The vaccination record must be confirmed before invoicing.'))
+        invoice_obj = self.env['account.move']
 
+        for record in self:
+
+            # -----------------------------------
+            # VALIDATIONS
+            # -----------------------------------
+            if record.state != 'confirm':
+                raise UserError(_('The vaccination must be confirmed before invoicing.'))
 
             if not record.vaccine:
                 raise UserError(_('No vaccine selected to invoice.'))
 
             if not record.name or not record.name.partner_id:
-                raise UserError(_('The patient or related partner is missing.'))
+                raise UserError(_('Patient or partner missing.'))
 
             partner = record.name.partner_id
             product = record.vaccine
 
-            account_id = product.property_account_income_id.id or product.categ_id.property_account_income_categ_id.id
-            if not account_id:
-                raise UserError(_('Income account is not defined for the selected product or its category.'))
+            # -----------------------------------
+            # FIX ACCOUNT ISSUE
+            # -----------------------------------
+            account_id = product.property_account_income_id.id \
+                         or product.categ_id.property_account_income_categ_id.id
 
-            invoice_vals = {
-                'partner_id': partner.id,
-                'move_type': 'out_invoice',
-                'invoice_types':'vaccination',
-                'vaccination_source':record.sequence_no,
+            if not account_id:
+                raise UserError(_('Please configure income account in product/category'))
+
+            # -----------------------------------
+            # GET APPOINTMENT
+            # -----------------------------------
+            appointment = record.appointment_id
+            # -----------------------------------
+            # APPOINTMENT STATE VALIDATION
+            # -----------------------------------
+            if appointment:
+
+                if appointment.state == 'done':
+                    raise UserError(_('Appointment is completed/closed. Please create a new appointment.'))
+
+                if appointment.state == 'cancel':
+                    raise UserError(_('Appointment is cancelled. Please create a new appointment.'))
+
+                if appointment.state != 'confirmed':
+                    raise UserError(_('Appointment must be confirmed before invoicing'))
+
+                if not appointment.consultations:
+                    raise UserError(_('No consultation service is connected with the selected appointments'))
+
+            # -----------------------------------
+            # CHECK EXISTING INVOICE
+            # -----------------------------------
+            if appointment and appointment.inv_id:
+                invoice = appointment.inv_id
+                # -----------------------------------
+                # CHECK INVOICE STATE
+                # -----------------------------------
+                if invoice.state != 'draft':
+                    raise UserError(
+                        _('You cannot modify a non-draft invoice. Please cancel/reset it to draft first.'))
+
+            else:
+                # CREATE NEW INVOICE
+                invoice_vals = {
+                    'partner_id': partner.id,
+                    'move_type': 'out_invoice',
+                    'invoice_types': 'vaccination',
+                    'vaccination_source': record.sequence_no,
+                }
+
+                line_vals = []
+
+                # ADD CONSULTATION LINE
+                if appointment and appointment.consultations:
+                    consult_product = appointment.consultations
+
+                    consult_account = consult_product.product_tmpl_id.property_account_income_id.id \
+                                      or consult_product.categ_id.property_account_income_categ_id.id
+
+                    line_vals.append((0, 0, {
+                        'product_id': consult_product.id,
+                        'name': consult_product.name,
+                        'quantity': 1,
+                        'price_unit': consult_product.lst_price,
+                        'account_id': consult_account,
+                    }))
+
+                invoice_vals['invoice_line_ids'] = line_vals
+                invoice = invoice_obj.create(invoice_vals)
+
+                # LINK APPOINTMENT
+                if appointment:
+                    appointment.write({
+                        'inv_id': invoice.id,
+                        'validity_status': 'invoiced'
+                    })
+
+            # -----------------------------------
+            # ADD VACCINATION LINE
+            # -----------------------------------
+            invoice.write({
                 'invoice_line_ids': [(0, 0, {
                     'product_id': product.id,
                     'name': product.name,
                     'quantity': 1,
-                    'account_id': account_id,
                     'price_unit': product.lst_price,
-                })],
-            }
+                    'account_id': account_id,
+                })]
+            })
 
-            invoice = self.env['account.move'].create(invoice_vals)
-            record.invoice_id = invoice.id
-            invoice.action_post()
+            # UPDATE RECORD
+            record.write({
+                'invoice_id': invoice.id,
+            })
 
+            # -----------------------------------
+            # KEEP YOUR DELIVERY LOGIC (UNCHANGED)
+            # -----------------------------------
             stock_picking_type = self.env['stock.picking.type'].search([('code', '=', 'outgoing')], limit=1)
             customer_location = self.env['stock.location'].search([('usage', '=', 'customer')], limit=1)
 
@@ -1483,7 +1723,7 @@ class MedicalVaccination(models.Model):
                 raise UserError(_('Missing picking type or customer location.'))
 
             delivery_order = self.env['stock.picking'].create({
-                'partner_id': record.name.partner_id.id,
+                'partner_id': partner.id,
                 'picking_type_id': stock_picking_type.id,
                 'location_dest_id': customer_location.id,
                 'location_id': stock_picking_type.default_location_src_id.id,
@@ -1491,10 +1731,10 @@ class MedicalVaccination(models.Model):
             })
 
             move = self.env['stock.move'].create({
-                'product_id': record.vaccine.id,
-                'product_uom_qty': 1,  # Fixed quantity
-                'inventory_name': record.vaccine.name,
-                'product_uom': record.vaccine.uom_id.id,
+                'product_id': product.id,
+                'product_uom_qty': 1,
+                'inventory_name': product.name,
+                'product_uom': product.uom_id.id,
                 'picking_id': delivery_order.id,
                 'location_id': stock_picking_type.default_location_src_id.id,
                 'location_dest_id': customer_location.id,
@@ -1503,15 +1743,85 @@ class MedicalVaccination(models.Model):
             move._action_confirm()
             move._action_assign()
             delivery_order.button_validate()
+
             record.delivery_id = delivery_order.id
             record.state = 'done'
-            # return {
-            #     'type': 'ir.actions.act_window',
-            #     'name': _('Invoice'),
-            #     'res_model': 'account.move',
-            #     'view_mode': 'form',
-            #     'res_id': invoice.id,
-            # } 
+
+        return True
+
+    # def create_invoice(self):
+    #     for record in self:
+    #         if record.state != 'confirm':
+    #             raise UserError(_('The vaccination record must be confirmed before invoicing.'))
+    #
+    #
+    #         if not record.vaccine:
+    #             raise UserError(_('No vaccine selected to invoice.'))
+    #
+    #         if not record.name or not record.name.partner_id:
+    #             raise UserError(_('The patient or related partner is missing.'))
+    #
+    #         partner = record.name.partner_id
+    #         product = record.vaccine
+    #
+    #         account_id = product.property_account_income_id.id or product.categ_id.property_account_income_categ_id.id
+    #         if not account_id:
+    #             raise UserError(_('Income account is not defined for the selected product or its category.'))
+    #
+    #         invoice_vals = {
+    #             'partner_id': partner.id,
+    #             'move_type': 'out_invoice',
+    #             'invoice_types':'vaccination',
+    #             'vaccination_source':record.sequence_no,
+    #             'invoice_line_ids': [(0, 0, {
+    #                 'product_id': product.id,
+    #                 'name': product.name,
+    #                 'quantity': 1,
+    #                 'account_id': account_id,
+    #                 'price_unit': product.lst_price,
+    #             })],
+    #         }
+    #
+    #         invoice = self.env['account.move'].create(invoice_vals)
+    #         record.invoice_id = invoice.id
+    #         invoice.action_post()
+    #
+    #         stock_picking_type = self.env['stock.picking.type'].search([('code', '=', 'outgoing')], limit=1)
+    #         customer_location = self.env['stock.location'].search([('usage', '=', 'customer')], limit=1)
+    #
+    #         if not stock_picking_type or not customer_location:
+    #             raise UserError(_('Missing picking type or customer location.'))
+    #
+    #         delivery_order = self.env['stock.picking'].create({
+    #             'partner_id': record.name.partner_id.id,
+    #             'picking_type_id': stock_picking_type.id,
+    #             'location_dest_id': customer_location.id,
+    #             'location_id': stock_picking_type.default_location_src_id.id,
+    #             'origin': record.sequence_no,
+    #         })
+    #
+    #         move = self.env['stock.move'].create({
+    #             'product_id': record.vaccine.id,
+    #             'product_uom_qty': 1,  # Fixed quantity
+    #             'inventory_name': record.vaccine.name,
+    #             'product_uom': record.vaccine.uom_id.id,
+    #             'picking_id': delivery_order.id,
+    #             'location_id': stock_picking_type.default_location_src_id.id,
+    #             'location_dest_id': customer_location.id,
+    #         })
+    #
+    #         move._action_confirm()
+    #         move._action_assign()
+    #         delivery_order.button_validate()
+    #         record.delivery_id = delivery_order.id
+    #         record.state = 'done'
+    #         # return {
+    #         #     'type': 'ir.actions.act_window',
+    #         #     'name': _('Invoice'),
+    #         #     'res_model': 'account.move',
+    #         #     'view_mode': 'form',
+    #         #     'res_id': invoice.id,
+    #         # }
 
 
     def email_send(self):
@@ -1531,7 +1841,11 @@ class MedicalVaccination(models.Model):
                 next_dose_date = vaccination.next_dose_date
                 mail = vaccination.email_to
        
-                two_days_before = next_dose_date - timedelta(days=2)
+                # two_days_before = next_dose_date - timedelta(days=2)
+                if next_dose_date:
+                    two_days_before = next_dose_date - timedelta(days=2)
+                else:
+                    return  # or continue
                 one_day_before = next_dose_date - timedelta(days=1)
                 one_day_after = next_dose_date + timedelta(days=1)
                 template = vaccination.env.ref('pragtech_veterinary_app.email_template_vaccination_remainder')
@@ -1596,11 +1910,6 @@ class MedicalVaccination(models.Model):
             #         template.send_mail(rec.id, force_send=True)
             #         rec.message_post(body="Vaccination is expired")
 
-
-
-
-
-    
 
 
     _sql_constraints = [

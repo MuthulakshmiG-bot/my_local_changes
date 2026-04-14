@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <data>
 
 
     <!-- 	<menuitem name="Intensive Care" id="medical_icu_menu" parent="pragtech_veterinary_app.medical_inpatient_menu" sequence="2"/> -->
@@ -466,4 +467,5 @@
     </record>
 
 
+    </data>
 </odoo>

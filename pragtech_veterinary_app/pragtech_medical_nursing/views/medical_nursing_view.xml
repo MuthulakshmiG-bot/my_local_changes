@@ -1,5 +1,6 @@
 <?xml version="1.0" ?>
 <odoo>
+    <data>
 
 
     <!-- <menuitem name="Nursing" id="medical_nursing_menu" parent="pragtech_veterinary_app.medical_inpatient_menu" sequence="4"/> -->
@@ -442,4 +443,5 @@
     </record>
     -->
 
+    </data>
 </odoo>

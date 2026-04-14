@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <data>
 
     <menuitem name="Surgery" id="main_menu_medical_surgery" parent="pragtech_veterinary_app.medical_menu" sequence="5"/>
     <!-- Surgery -->
@@ -58,7 +59,9 @@
                     <group>
                         <group>
                             <field name="surgery_id"/>
+                            <field name="appointment_id"/>
                             <field name="patient_id"/>
+                            <field name="surgery_product_id"/>
                             <field name="description" required="1"/>
                             <field name="classification"/>
                             <field name="surgery_age"/>
@@ -228,4 +231,5 @@
         <field name="company_id" eval="False"/>
     </record>
 
+    </data>
 </odoo>

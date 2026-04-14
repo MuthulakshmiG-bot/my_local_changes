@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <data>
     <record id="view_imaging_make_invoice" model="ir.ui.view">
         <field name="name">Create Imaging Invoice</field>
         <field name="model">medical.imaging.test.invoice</field>
@@ -18,10 +19,13 @@
         </field>
     </record>
 
-    <act_window name="Create Imaging Invoice"
-                res_model="medical.imaging.test.invoice"
-                binding_model="medical.imaging.test.request"
-                view_mode="form"
-                target="new"
-                id="action_create_imaging_invoice"/>
+    <record id="action_create_imaging_invoice" model="ir.actions.act_window">
+        <field name="name">Create Imaging Invoice</field>
+        <field name="res_model">medical.imaging.test.invoice</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="model_medical_imaging_test_request"/>
+    </record>
+
+    </data>
 </odoo>
