@@ -62,7 +62,10 @@
             <xpath expr="//notebook/page[1]" position="after">
                 <page string="Prescription">
                     <field name="pres_id1"
-                           context="{'default_name':patient, 'physician_id':doctor, 'pid1':name, 'prescription_date':appointment_sdate, 'apt_id':True} "></field>
+                           context="{'default_name':patient, 'physician_id':doctor, 'pid1':name, 'prescription_date':appointment_sdate, 'apt_id':True} "/>
+                </page>
+                <page string="Imaging">
+                    <field name="img_ids"/>
                 </page>
             </xpath>
         </field>
