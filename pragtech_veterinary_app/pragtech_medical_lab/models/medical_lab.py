@@ -118,6 +118,25 @@ class MedicalPatientLabTest(models.Model):
     urgent = fields.Boolean('Urgent')
     appointment_id = fields.Many2one('medical.appointment', 'Appointment')
 
+    owner_name = fields.Many2one('res.partner', 'Owner Name', related="patient_id.partner_id", store=True)
+
+
+    def _check_unique_insesitive(self):
+        reg_pat1 = self
+        if reg_pat1[0].patient_id.name.owner_name.name != reg_pat1[0].owner_name.name:
+            return False
+        return True
+
+    _constraints = [(_check_unique_insesitive, 'Please select correct owner', ['owner_name'])]
+
+
+    @api.onchange('patient_id')
+    def onchange_patient(self):
+        v = {}
+        reg_pat1 = self.patient_id
+        v['owner_name'] = reg_pat1.partner_id.owner_name.id
+        return {'value': v}
+
     @api.onchange('appointment_id')
     def _onchange_appointment_id(self):
         for rec in self:

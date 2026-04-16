@@ -223,27 +223,27 @@ class appointment(models.Model):
 #         v['pres_id1'] = my_data
 #         return {'value': v}
 
-class medical_patient_lab_test(models.Model):
-
-    def _check_unique_insesitive(self):
-        reg_pat1 = self
-        if reg_pat1[0].patient_id.name.owner_name.name != reg_pat1[0].owner_name.name:
-            return False
-        return True
-
-    _name = "medical.patient.lab.test"
-    _inherit = "medical.patient.lab.test"
-
-    owner_name = fields.Many2one('res.partner', 'Owner Name', required=True)
-
-    _constraints = [(_check_unique_insesitive, 'Please select correct owner', ['owner_name'])]
-
-    @api.onchange('patient_id')
-    def onchange_patient(self):
-        v = {}
-        reg_pat1 = self.patient_id
-        v['owner_name'] = reg_pat1.partner_id.owner_name.id
-        return {'value': v}
+# class medical_patient_lab_test(models.Model):
+#
+#     def _check_unique_insesitive(self):
+#         reg_pat1 = self
+#         if reg_pat1[0].patient_id.name.owner_name.name != reg_pat1[0].owner_name.name:
+#             return False
+#         return True
+#
+#     _name = "medical.patient.lab.test"
+#     _inherit = "medical.patient.lab.test"
+#
+#     owner_name = fields.Many2one('res.partner', 'Owner Name', required=True)
+#
+#     _constraints = [(_check_unique_insesitive, 'Please select correct owner', ['owner_name'])]
+#
+#     @api.onchange('patient_id')
+#     def onchange_patient(self):
+#         v = {}
+#         reg_pat1 = self.patient_id
+#         v['owner_name'] = reg_pat1.partner_id.owner_name.id
+#         return {'value': v}
 
 
 class patient_prescription_order(models.Model):
