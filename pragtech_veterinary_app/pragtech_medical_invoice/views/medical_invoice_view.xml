@@ -79,12 +79,17 @@
                     </field>
                 </page>
                 <page string="Imaging">
-                    <field name="img_ids">
+                    <field name="img_ids"
+                           context="{
+                                   'default_appointment_id': id,
+                                   'default_patient_id': patient,
+                                   'default_physician_id': doctor
+                               }">
                         <list editable="bottom">
                             <!-- hidden auto fields -->
-                            <field name="appointment_id" invisible="0"/>
-                            <field name="patient_id" invisible="0"/>
-                            <field name="physician_id" invisible="0"/>
+                            <field name="appointment_id"/>
+                            <field name="patient_id"/>
+                            <field name="physician_id"/>
 
                             <field name="test_id"/>
                             <field name="test_price"/>
