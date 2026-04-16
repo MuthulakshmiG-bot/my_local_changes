@@ -16,7 +16,7 @@
     'data': [
         'security/ir.model.access.csv',
         'views/medical_inpatient_views.xml',
-        'wizard/doctor_visit_medicament_wizard_view.xml',
+        # 'wizard/doctor_visit_medicament_wizard_view.xml',
     ],
     'installable': True,
     'auto_install': False,
