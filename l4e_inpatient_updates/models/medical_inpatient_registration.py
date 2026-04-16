@@ -40,7 +40,7 @@ class MedicalDoctorVisitMedicament(models.Model):
     medicament_id = fields.Many2one('medical.medicament', 'Medicament', required=True)
     dose = fields.Float('Dose')
     dose_unit_id = fields.Many2one('medical.dose.unit', 'Dose Unit')
-    frequency = fields.Many2one('medical.medication.frequency', 'Frequency')
+    frequency = fields.Many2one('medical.medication.dosage', 'Frequency')
     frequency_unit = fields.Selection([
         ('seconds', 'Seconds'),
         ('minutes', 'Minutes'),
@@ -59,7 +59,7 @@ class MedicalDoctorVisitMedicamentWizard(models.TransientModel):
     medicament_id = fields.Many2one('medical.medicament', 'Medicament', required=True)
     dose = fields.Float('Dose')
     dose_unit_id = fields.Many2one('medical.dose.unit', 'Dose Unit')
-    frequency = fields.Many2one('medical.medication.frequency', 'Frequency')
+    frequency = fields.Many2one('medical.medication.dosage', 'Frequency')
     frequency_unit = fields.Selection([
         ('seconds', 'Seconds'),
         ('minutes', 'Minutes'),
