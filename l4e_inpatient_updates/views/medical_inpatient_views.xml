@@ -70,10 +70,10 @@
     <record id="view_medical_inpatient_registration_form_doctor_visit" model="ir.ui.view">
         <field name="name">medical.inpatient.registration.form.doctor.visit</field>
         <field name="model">medical.inpatient.registration</field>
-        <field name="inherit_id" ref="oehealth_inpatient.medical_inpatient_registration_form_view"/>
+        <field name="inherit_id" ref="pragtech_veterinary_app.medical_inpatient_registration_view"/>
         <field name="arch" type="xml">
-            <!-- Add Doctor Visit tab after ICU tab -->
-            <xpath expr="//page[@name='icu']" position="after">
+            <!-- Add Doctor Visit tab to the inpatient form notebook -->
+            <xpath expr="//notebook/page[last()]" position="after">
                 <page string="Doctor Visit" name="doctor_visit">
                     <field name="doctor_visit_ids" widget="one2many_list">
                         <list string="Doctor Visits" editable="bottom">
@@ -97,7 +97,7 @@
     <record id="view_medical_appointment_form_admission" model="ir.ui.view">
         <field name="name">medical.appointment.form.admission</field>
         <field name="model">medical.appointment</field>
-        <field name="inherit_id" ref="oehealth.medical_appointment_form_view"/>
+        <field name="inherit_id" ref="pragtech_veterinary_app.medical_appointment_view"/>
         <field name="arch" type="xml">
             <!-- Add checkbox and admission type after patient_status or at top of form -->
             <xpath expr="//field[@name='patient_status']" position="after">
