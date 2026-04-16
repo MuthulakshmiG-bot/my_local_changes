@@ -125,12 +125,17 @@
                             <!-- hidden auto fields -->
                             <field name="appointment_id" readonly="1"/>
                             <field name="patient_id" readonly="1"/>
+                            <field name="owner_name" readonly="1"/>
                             <field name="doctor_id" readonly="1"/>
 
                             <field name="name"/>
                             <field name="urgent"/>
                             <field name="date"/>
                             <field name="state"/>
+                            <button name="confirm" string="Confirm" type="object" invisible="state != 'draft'"/>
+                            <button name="create_lab_invoice" string="Create Invoice" type="object" invisible="validity_status  == 'invoiced'"/>
+                            <button name="create_lab_test" string="Create Lab Test" type="object" invisible="state != 'draft'"/>
+                            <button name="cancel" string="Cancel" type="object" invisible="state != 'draft'"/>
                         </list>
                     </field>
                 </page>

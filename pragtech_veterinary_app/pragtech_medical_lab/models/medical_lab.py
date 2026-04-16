@@ -112,12 +112,10 @@ class MedicalPatientLabTest(models.Model):
     state = fields.Selection([('draft', 'Draft'), ('tested', 'Tested'), ('cancel', 'Cancel')], 'State', readonly=True,
                              default='draft')
     patient_id = fields.Many2one('medical.patient', 'Patient', related='appointment_id.patient', store=True)
-    doctor_id = fields.Many2one('medical.physician', 'Doctor', help="Doctor who Request the lab test.",
-                                default=_get_default_doctor, store=True)
+    doctor_id = fields.Many2one('medical.physician', 'Doctor', help="Doctor who Request the lab test.", related='appointment_id.doctor', store=True)
     request = fields.Char('Request', readonly=True, default=lambda self: _('New'))
     urgent = fields.Boolean('Urgent')
     appointment_id = fields.Many2one('medical.appointment', 'Appointment')
-
     owner_name = fields.Many2one('res.partner', 'Owner Name', related="patient_id.partner_id", store=True)
 
 
@@ -129,6 +127,11 @@ class MedicalPatientLabTest(models.Model):
 
     _constraints = [(_check_unique_insesitive, 'Please select correct owner', ['owner_name'])]
 
+    def confirm(self):
+        self.write({'state': 'confirmed'})
+
+    def cancel(self):
+        self.write({'state': 'cancel'})
 
     @api.onchange('patient_id')
     def onchange_patient(self):
