@@ -273,13 +273,31 @@ class MedicalImagingTestRequest(models.Model):
     def cancel(self):
         self.write({'state': 'cancel'})
             
+    # @api.model
+    # def create(self, vals):
+    #     for val in vals:
+    #         if val.get('name', 'New') == 'New':
+    #             val['name'] = self.env['ir.sequence'].next_by_code('medical.imaging.test.request') or 'New'
+    #     result = super(MedicalImagingTestRequest, self).create(vals)
+    #     self._cr.execute('insert into pat_img_rel(patients,imgid) values (%s,%s)', (val['patient_id'], result.id))
+    #     return result
+
     @api.model
     def create(self, vals):
-        for val in vals:
-            if val.get('name', 'New') == 'New':
-                val['name'] = self.env['ir.sequence'].next_by_code('medical.imaging.test.request') or 'New'
-        result = super(MedicalImagingTestRequest, self).create(vals)
-        self._cr.execute('insert into pat_img_rel(patients,imgid) values (%s,%s)', (val['patient_id'], result.id))
+        # set sequence
+        if vals.get('name', 'New') == 'New':
+            vals['name'] = self.env['ir.sequence'].next_by_code('medical.imaging.test.request') or 'New'
+
+        # create record first
+        result = super().create(vals)
+
+        # NOW related fields are available
+        if result.patient_id:
+            self._cr.execute(
+                'INSERT INTO pat_img_rel(patients, imgid) VALUES (%s, %s)',
+                (result.patient_id.id, result.id)
+            )
+
         return result
 
 
