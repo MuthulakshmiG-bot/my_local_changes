@@ -116,7 +116,7 @@ class MedicalPatientLabTest(models.Model):
     request = fields.Char('Request', readonly=True, default=lambda self: _('New'))
     urgent = fields.Boolean('Urgent')
     appointment_id = fields.Many2one('medical.appointment', 'Appointment')
-    owner_name = fields.Many2one('res.partner', 'Owner Name', related="patient_id.partner_id", store=True)
+    owner_name = fields.Many2one('res.partner', 'Owner Name', related="patient_id.current_address", store=True)
 
 
     def _check_unique_insesitive(self):
