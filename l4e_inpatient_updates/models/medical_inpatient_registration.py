@@ -103,16 +103,16 @@ class MedicalAppointment(models.Model):
     ], 'Admission Type')
 
     def action_confirm(self):
-    res = super(MedicalAppointment, self).action_confirm()
-    for rec in self:
-        if rec.create_admission and rec.admission_type:
-            inpatient_vals = {
-                'patient': rec.patient.id,
-                'admission_type': rec.admission_type,
-                'hospitalization_date': rec.appointment_sdate or fields.Datetime.now(),
-                'discharge_date': rec.appointment_edate or rec.appointment_sdate or fields.Datetime.now(),
-                'diet_vegetarian': 'vegetarian',
-            }
-            inpatient = self.env['medical.inpatient.registration'].create(inpatient_vals)
-            rec.inpatient_registration_code = inpatient.id
-    return res
+        res = super(MedicalAppointment, self).action_confirm()
+        for rec in self:
+            if rec.create_admission and rec.admission_type:
+                inpatient_vals = {
+                    'patient': rec.patient.id,
+                    'admission_type': rec.admission_type,
+                    'hospitalization_date': rec.appointment_sdate or fields.Datetime.now(),
+                    'discharge_date': rec.appointment_edate or rec.appointment_sdate or fields.Datetime.now(),
+                    'diet_vegetarian': 'vegetarian',
+                }
+                inpatient = self.env['medical.inpatient.registration'].create(inpatient_vals)
+                rec.inpatient_registration_code = inpatient.id
+        return res
