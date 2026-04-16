@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_doctor_visit_medicament_wizard_form" model="ir.ui.view">
+        <field name="name">medical.doctor.visit.medicament.wizard.form</field>
+        <field name="model">medical.doctor.visit.medicament.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Add Medicament">
+                <sheet>
+                    <group>
+                        <group string="Medication">
+                            <field name="visit_id" invisible="1"/>
+                            <field name="medicament_id" required="1"/>
+                            <field name="dose"/>
+                            <field name="dose_unit_id"/>
+                        </group>
+                        <group string="Frequency">
+                            <field name="frequency"/>
+                            <field name="frequency_unit"/>
+                        </group>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_confirm"
+                            string="Add Medicament"
+                            type="object"
+                            class="btn-primary"/>
+                    <button string="Cancel"
+                            class="btn-secondary"
+                            special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

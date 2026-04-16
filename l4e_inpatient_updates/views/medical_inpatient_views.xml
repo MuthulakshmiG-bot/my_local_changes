@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Doctor Visit Medicament Wizard -->
+    <record id="view_doctor_visit_medicament_wizard_form" model="ir.ui.view">
+        <field name="name">medical.doctor.visit.medicament.wizard.form</field>
+        <field name="model">medical.doctor.visit.medicament.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Add Medicament">
+                <group>
+                    <group>
+                        <field name="visit_id" invisible="1"/>
+                        <field name="medicament_id" required="1"/>
+                        <field name="dose"/>
+                        <field name="dose_unit_id"/>
+                    </group>
+                    <group>
+                        <field name="frequency"/>
+                        <field name="frequency_unit"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_confirm" string="Add" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Doctor Visit inline form view (used in One2many) -->
+    <record id="view_medical_doctor_visit_form" model="ir.ui.view">
+        <field name="name">medical.doctor.visit.form</field>
+        <field name="model">medical.doctor.visit</field>
+        <field name="arch" type="xml">
+            <form string="Doctor Visit">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="visit_date"/>
+                            <field name="doctor_id"/>
+                        </group>
+                        <group>
+                            <field name="notable_observation"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Medicaments">
+                            <field name="medicament_ids">
+                                <tree editable="bottom">
+                                    <field name="medicament_id"/>
+                                    <field name="dose"/>
+                                    <field name="dose_unit_id"/>
+                                    <field name="frequency"/>
+                                    <field name="frequency_unit"/>
+                                </tree>
+                            </field>
+                            <button name="action_add_medicament"
+                                    string="Add Medicament"
+                                    type="object"
+                                    class="btn-primary"
+                                    icon="fa-plus"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Inherit Inpatient Registration form to add Doctor Visit tab -->
+    <record id="view_medical_inpatient_registration_form_doctor_visit" model="ir.ui.view">
+        <field name="name">medical.inpatient.registration.form.doctor.visit</field>
+        <field name="model">medical.inpatient.registration</field>
+        <field name="inherit_id" ref="oehealth_inpatient.medical_inpatient_registration_form_view"/>
+        <field name="arch" type="xml">
+            <!-- Add Doctor Visit tab after ICU tab -->
+            <xpath expr="//page[@name='icu']" position="after">
+                <page string="Doctor Visit" name="doctor_visit">
+                    <field name="doctor_visit_ids" widget="one2many_list">
+                        <tree string="Doctor Visits" editable="bottom">
+                            <field name="sl_no" string="Sl.No" readonly="1"/>
+                            <field name="visit_date" string="Date &amp; Timing"/>
+                            <field name="doctor_id" string="Doctor Name"/>
+                            <field name="notable_observation" string="Notable Observation"/>
+                            <button name="action_add_medicament"
+                                    string="Medicament"
+                                    type="object"
+                                    icon="fa-pills"
+                                    class="btn-sm btn-primary"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Inherit Appointment form to add admission fields -->
+    <record id="view_medical_appointment_form_admission" model="ir.ui.view">
+        <field name="name">medical.appointment.form.admission</field>
+        <field name="model">medical.appointment</field>
+        <field name="inherit_id" ref="oehealth.medical_appointment_form_view"/>
+        <field name="arch" type="xml">
+            <!-- Add checkbox and admission type after patient_status or at top of form -->
+            <xpath expr="//field[@name='patient_status']" position="after">
+                <field name="create_admission" string="Create Inpatient Admission"/>
+                <field name="admission_type"
+                       string="Admission Type"
+                       invisible="not create_admission"
+                       required="create_admission"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
