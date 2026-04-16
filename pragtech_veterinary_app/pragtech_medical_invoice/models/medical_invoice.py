@@ -26,6 +26,7 @@ class MedicalAppointment (models.Model):
     consultations = fields.Many2one('product.product', 'Consultation Service', domain=[('type', '=', "service")], help="Consultation Services")
     inv_id = fields.Many2one('account.move', 'Invoice', readonly=True)
     pres_id1 = fields.One2many('medical.prescription.order', 'pid1', 'Prescription')
+
     pres_ids = fields.One2many('medical.prescription.line', 'appointment_id', 'Prescription')
     img_ids = fields.One2many('medical.imaging.test.request', 'appointment_id', 'Imaging')
     lab_ids = fields.One2many('medical.patient.lab.test', 'appointment_id', 'Laboratory')

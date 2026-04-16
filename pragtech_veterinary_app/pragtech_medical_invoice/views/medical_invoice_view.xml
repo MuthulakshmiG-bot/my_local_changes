@@ -67,6 +67,9 @@
                 <page string="Prescription - Updated">
                     <field name="pres_ids">
                         <list editable="bottom">
+                            <!-- hidden fields -->
+                            <field name="appointment_id" invisible="1"/>
+                            <field name="name" invisible="1"/>
                             <field name="medicament"/>
                             <field name="quantity"/>
                             <field name="price"/>
@@ -78,6 +81,8 @@
                 <page string="Imaging">
                     <field name="img_ids">
                         <list editable="bottom">
+                            <!-- hidden fields -->
+                            <field name="appointment_id" invisible="1"/>
                             <field name="patient_id" invisible="1"/>
                             <field name="test_id"/>
                             <field name="test_price"/>
