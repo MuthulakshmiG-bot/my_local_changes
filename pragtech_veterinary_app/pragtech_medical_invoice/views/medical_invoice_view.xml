@@ -64,9 +64,37 @@
                     <field name="pres_id1"
                            context="{'default_name':patient, 'physician_id':doctor, 'pid1':name, 'prescription_date':appointment_sdate, 'apt_id':True} "/>
                 </page>
-                <page string="Imaging">
-                    <field name="img_ids"/>
+                <page string="Prescription - Updated">
+                    <field name="pres_ids">
+                        <list editable="bottom">
+                            <field name="medicament"/>
+                            <field name="quantity"/>
+                            <field name="price"/>
+                            <field name="common_dosage"/>
+                            <field name="short_comment"/>
+                        </list>
+                    </field>
                 </page>
+                <page string="Imaging">
+                    <field name="img_ids">
+                        <list editable="bottom">
+                            <field name="test_id"/>
+                            <field name="test_price"/>
+                            <field name="test_date"/>
+                            <field name="urgent"/>
+                            <field name="comments"/>
+                        </list>
+                    </field>
+                </page>
+<!--                <page string="Laboratory">-->
+<!--                    <field name="lab_ids"/>-->
+<!--                </page>-->
+<!--                <page string="Surgery">-->
+<!--                    <field name="sur_ids"/>-->
+<!--                </page>-->
+<!--                <page string="Vaccination">-->
+<!--                    <field name="vacc_ids"/>-->
+<!--                </page>-->
             </xpath>
         </field>
     </record>

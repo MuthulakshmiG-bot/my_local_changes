@@ -106,6 +106,7 @@ class ProductProduct(models.Model):
     is_insurance_plan = fields.Boolean('Insurance Plan', help='Check if the product is an insurance plan')
     is_medical_supply = fields.Boolean('Medical Supply', help='Check if the product is a medical supply')
     is_surgery = fields.Boolean('Sugery', help="Check if the product is a Surgery")
+
 class MedicalProcedure(models.Model):
     _description = "Medical Procedure"
     _name = "medical.procedure"
@@ -1480,7 +1481,7 @@ class MedicalPrescriptionOrder(models.Model):
     #         new_date=datetime.strftime(datetime.strptime(date1,'%Y-%m-%d %H:%M:%S').date(),record.date_format)
     #     return new_date
 
-# PRESCRIPTION LINE
+# PRESCRIPTION LINE-
 class MedicalPrescriptionLine(models.Model):
     _name = "medical.prescription.line"
     _description = "Basic prescription object"
@@ -1494,7 +1495,8 @@ class MedicalPrescriptionLine(models.Model):
     allow_substitution = fields.Boolean('Allow substitution')
     short_comment = fields.Char('Comment', size=128, help='Short comment on the specific drug')
     prnt = fields.Boolean('Print', default=True, help='Check this box to print this line of the prescription.')
-
+    appointment_id = fields.Many2one('medical.appointment', 'Appointment', domain=[('state', '=', 'confirmed')])
+    price = fields.Float(related='medicament.price', string='Price')
 
 # PATIENT VACCINATION INFORMATION
 
