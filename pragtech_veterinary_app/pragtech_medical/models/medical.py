@@ -1488,7 +1488,7 @@ class MedicalPrescriptionLine(models.Model):
     _inherits = {'medical.medication.template': 'template'}
 
     template = fields.Many2one('medical.medication.template', 'Template ID', required=True, index=True, ondelete="cascade")
-    name = fields.Many2one('medical.prescription.order', 'Prescription ID', related='appointment_id.patient')
+    name = fields.Many2one('medical.prescription.order', 'Prescription ID', related='appointment_id.patient', store=True)
     review = fields.Datetime('Review')
     quantity = fields.Integer('Quantity', default=1)
     refills = fields.Integer('Refills')
@@ -1496,7 +1496,7 @@ class MedicalPrescriptionLine(models.Model):
     short_comment = fields.Char('Comment', size=128, help='Short comment on the specific drug')
     prnt = fields.Boolean('Print', default=True, help='Check this box to print this line of the prescription.')
 
-    # patient = fields.Many2one('medical.patient', string='Patient', store=True)
+    patient = fields.Many2one('medical.patient', string='Patient', related='appointment_id.patient', store=True)
     doctor = fields.Many2one('medical.physician', 'Prescribing Doctor', help="Physician's Name", related='appointment_id.doctor', store=True)
     appointment_id = fields.Many2one('medical.appointment', 'Appointment', domain=[('state', '=', 'confirmed')])
     price = fields.Float(related='medicament.price', string='Price')
