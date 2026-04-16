@@ -68,8 +68,8 @@
                     <field name="pres_ids"
                            context="{
                                    'default_appointment_id': id,
-                                   'default_patient_id': patient,
-                                   'default_physician_id': doctor
+                                   'default_patient': patient,
+                                   'default_doctor': doctor
                                }">
                         <list editable="bottom">
                             <!-- hidden fields -->
