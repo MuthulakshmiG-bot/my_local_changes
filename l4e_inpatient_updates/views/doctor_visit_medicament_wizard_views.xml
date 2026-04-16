@@ -8,7 +8,7 @@
             <form string="Add Medicaments">
                 <sheet>
                     <field name="visit_id" invisible="1"/>
-                    <field name="line_ids">
+                    <field name="medicament_ids">
                         <list editable="bottom" string="Medicaments">
                             <field name="medicament_id"/>
                             <field name="dose"/>
@@ -20,7 +20,7 @@
                 </sheet>
                 <footer>
                     <button name="action_confirm"
-                            string="Add"
+                            string="Save"
                             type="object"
                             class="btn-primary"/>
                     <button string="Cancel"

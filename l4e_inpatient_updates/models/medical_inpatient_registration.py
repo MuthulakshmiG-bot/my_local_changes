@@ -59,28 +59,24 @@ class MedicalDoctorVisitMedicamentWizard(models.TransientModel):
     _description = "Add Doctor Visit Medicaments"
 
     visit_id = fields.Many2one('medical.doctor.visit', 'Visit', required=True)
-    line_ids = fields.One2many(
-        'medical.doctor.visit.medicament.wizard.line',
-        'wizard_id',
-        'Medicaments'
+    medicament_ids = fields.One2many(
+        related='visit_id.medicament_ids',
+        string='Medicaments',
+        readonly=False,
     )
 
     def action_confirm(self):
         self.ensure_one()
-        if not self.line_ids:
-            raise ValidationError(_('Please add at least one medicament line.'))
-        vals_list = []
-        for line in self.line_ids:
-            vals_list.append({
-                'visit_id': self.visit_id.id,
-                'medicament_id': line.medicament_id.id,
-                'dose': line.dose,
-                'dose_unit_id': line.dose_unit_id.id,
-                'frequency': line.frequency.id if line.frequency else False,
-                'frequency_unit': line.frequency_unit,
-            })
-        self.env['medical.doctor.visit.medicament'].create(vals_list)
-        return {'type': 'ir.actions.act_window_close'}
+        return {
+            'type': 'ir.actions.client',
+            'tag': 'display_notification',
+            'params': {
+                'type': 'success',
+                'sticky': False,
+                'message': _('Medicaments saved.'),
+                'next': {'type': 'ir.actions.act_window_close'},
+            }
+        }
 
 
 class MedicalDoctorVisitMedicamentWizardLine(models.TransientModel):
