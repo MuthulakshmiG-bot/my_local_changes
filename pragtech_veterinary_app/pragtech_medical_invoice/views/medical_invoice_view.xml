@@ -78,6 +78,7 @@
                 <page string="Imaging">
                     <field name="img_ids">
                         <list editable="bottom">
+                            <field name="patient_id" invisible="1"/>
                             <field name="test_id"/>
                             <field name="test_price"/>
                             <field name="test_date"/>
