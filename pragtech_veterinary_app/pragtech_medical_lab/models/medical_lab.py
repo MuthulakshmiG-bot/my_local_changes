@@ -111,7 +111,7 @@ class MedicalPatientLabTest(models.Model):
     date = fields.Datetime('Date', default=fields.Datetime.now)
     state = fields.Selection([('draft', 'Draft'), ('tested', 'Tested'), ('cancel', 'Cancel')], 'State', readonly=True,
                              default='draft')
-    patient_id = fields.Many2one('medical.patient', 'Patient', required=True, store=True)
+    patient_id = fields.Many2one('medical.patient', 'Patient', related='appointment_id.patient', store=True)
     doctor_id = fields.Many2one('medical.physician', 'Doctor', help="Doctor who Request the lab test.",
                                 default=_get_default_doctor, store=True)
     request = fields.Char('Request', readonly=True, default=lambda self: _('New'))
