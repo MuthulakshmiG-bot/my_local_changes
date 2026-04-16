@@ -106,11 +106,6 @@
                        string="Admission Type"
                        invisible="not create_admission"
                        required="create_admission"/>
-                <field name="admission_bed_id"
-                       string="Hospital Bed"
-                       invisible="not create_admission"
-                       required="create_admission"
-                       domain="[('state','=','free')]"/>
             </xpath>
         </field>
     </record>
