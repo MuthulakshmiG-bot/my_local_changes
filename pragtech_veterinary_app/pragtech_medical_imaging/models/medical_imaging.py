@@ -36,7 +36,7 @@ class MedicalImagingTestRequest(models.Model):
 #                 return doc_ids.id
 #         return doc_ids
 
-    patient_id = fields.Many2one('medical.patient', 'Patient', related='appointment_id.patient_id', store=True, required=True)
+    patient_id = fields.Many2one('medical.patient', 'Patient', required=True)
     test_date = fields.Datetime('Test Date', required=True, default=fields.Datetime.now)
     test_id = fields.Many2one('medical.imaging.test', 'Test', required=True)
     test_price = fields.Integer('Test Price')
