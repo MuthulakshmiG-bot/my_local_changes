@@ -282,23 +282,28 @@ class MedicalImagingTestRequest(models.Model):
     #     self._cr.execute('insert into pat_img_rel(patients,imgid) values (%s,%s)', (val['patient_id'], result.id))
     #     return result
 
-    @api.model
-    def create(self, vals):
-        # set sequence
-        if vals.get('name', 'New') == 'New':
-            vals['name'] = self.env['ir.sequence'].next_by_code('medical.imaging.test.request') or 'New'
+    @api.model_create_multi
+    def create(self, vals_list):
 
-        # create record first
-        result = super().create(vals)
+        for vals in vals_list:
+            # sequence
+            if vals.get('name', 'New') == 'New':
+                vals['name'] = self.env['ir.sequence'].next_by_code(
+                    'medical.imaging.test.request'
+                ) or 'New'
 
-        # NOW related fields are available
-        if result.patient_id:
-            self._cr.execute(
-                'INSERT INTO pat_img_rel(patients, imgid) VALUES (%s, %s)',
-                (result.patient_id.id, result.id)
-            )
+        # create records
+        records = super().create(vals_list)
 
-        return result
+        # after create (related fields available)
+        for rec in records:
+            if rec.patient_id:
+                self._cr.execute(
+                    'INSERT INTO pat_img_rel(patients, imgid) VALUES (%s, %s)',
+                    (rec.patient_id.id, rec.id)
+                )
+
+        return records
 
 
 class MedicalImagingTestResult(models.Model):
