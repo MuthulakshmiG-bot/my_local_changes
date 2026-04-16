@@ -9,13 +9,13 @@
                 <sheet>
                     <field name="visit_id" invisible="1"/>
                     <field name="line_ids">
-                        <tree editable="bottom" string="Medicaments">
+                        <list editable="bottom" string="Medicaments">
                             <field name="medicament_id"/>
                             <field name="dose"/>
                             <field name="dose_unit_id"/>
                             <field name="frequency"/>
                             <field name="frequency_unit"/>
-                        </tree>
+                        </list>
                     </field>
                 </sheet>
                 <footer>
