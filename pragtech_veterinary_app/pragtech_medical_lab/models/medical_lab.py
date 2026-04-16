@@ -127,9 +127,6 @@ class MedicalPatientLabTest(models.Model):
 
     _constraints = [(_check_unique_insesitive, 'Please select correct owner', ['owner_name'])]
 
-    def confirm(self):
-        self.write({'state': 'confirmed'})
-
     def cancel(self):
         self.write({'state': 'cancel'})
 
