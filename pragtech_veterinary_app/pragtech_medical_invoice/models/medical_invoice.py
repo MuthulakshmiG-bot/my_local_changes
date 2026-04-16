@@ -33,6 +33,13 @@ class MedicalAppointment (models.Model):
     sur_ids = fields.One2many('medical.surgery', 'appointment_id', 'Surgery')
     vacc_ids = fields.One2many('medical.vaccination', 'appointment_id', 'Vaccination')
 
+    currency_id = fields.Many2one('res.currency', default=lambda self: self.env.company.currency_id)
+    total_amount = fields.Monetary(compute="_compute_total", currency_field="currency_id")
+
+    @api.depends('pres_ids.subtotal')
+    def _compute_total(self):
+        for rec in self:
+            rec.total_amount = sum(line.subtotal for line in rec.pres_ids)
     
     def view_patient_invoice(self):
         imd = self.env['ir.model.data']
