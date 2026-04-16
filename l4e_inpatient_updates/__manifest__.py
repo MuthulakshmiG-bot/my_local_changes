@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Inpatient Doctor Visit & Appointment Admission',
-    'version': '16.0.1.0.0',
+    'version': '19.0.1.0.0',
     'category': 'Medical',
     'summary': 'Adds Doctor Visit tab to Inpatient and Admission creation from Appointment',
     'description': """
@@ -12,7 +12,7 @@
         - Medicament button opens wizard with medicament, dose, frequency fields
     """,
     'author': 'Custom',
-    'depends': ['pragtech_veterinary_app'],
+    'depends': [],
     'data': [
         'security/ir.model.access.csv',
         'views/medical_inpatient_views.xml',
