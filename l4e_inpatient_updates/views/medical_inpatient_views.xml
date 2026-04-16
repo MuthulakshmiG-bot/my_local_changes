@@ -2,7 +2,7 @@
 <odoo>
 
     <!-- Doctor Visit Medicament Wizard -->
-    <record id="view_doctor_visit_medicament_wizard_form" model="ir.ui.view">
+    <!-- <record id="view_doctor_visit_medicament_wizard_form" model="ir.ui.view">
         <field name="name">medical.doctor.visit.medicament.wizard.form</field>
         <field name="model">medical.doctor.visit.medicament.wizard</field>
         <field name="arch" type="xml">
@@ -25,7 +25,7 @@
                 </footer>
             </form>
         </field>
-    </record>
+    </record> -->
 
     <!-- Doctor Visit inline form view (used in One2many) -->
     <record id="view_medical_doctor_visit_form" model="ir.ui.view">
@@ -38,29 +38,15 @@
                         <group>
                             <field name="visit_date"/>
                             <field name="doctor_id"/>
-                        </group>
-                        <group>
                             <field name="notable_observation"/>
                         </group>
+                        <group>
+                            <field name="medicament_id"/>
+                            <field name="frequency"/>
+                            <field name="frequency_unit"/>
+                            
+                        </group>
                     </group>
-                    <notebook>
-                        <page string="Medicaments">
-                            <field name="medicament_ids">
-                                <list editable="bottom">
-                                    <field name="medicament_id"/>
-                                    <field name="dose"/>
-                                    <field name="dose_unit_id"/>
-                                    <field name="frequency"/>
-                                    <field name="frequency_unit"/>
-                                </list>
-                            </field>
-                            <button name="action_add_medicament"
-                                    string="Add Medicament"
-                                    type="object"
-                                    class="btn-primary"
-                                    icon="fa-plus"/>
-                        </page>
-                    </notebook>
                 </sheet>
             </form>
         </field>
@@ -81,11 +67,9 @@
                             <field name="visit_date" string="Date &amp; Timing"/>
                             <field name="doctor_id" string="Doctor Name"/>
                             <field name="notable_observation" string="Notable Observation"/>
-                            <button name="action_add_medicament"
-                                    string="Medicament"
-                                    type="object"
-                                    icon="fa-pills"
-                                    class="btn-sm btn-primary"/>
+                            <field name="medicament_id" string="Medication" required="1"/>
+                            <field name="frequency" string="Frequency"/>
+                            <field name="frequency_unit" string="Frequency Unit"/>
                         </list>
                     </field>
                 </page>
