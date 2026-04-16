@@ -1,6 +1,6 @@
 {
     'name': 'Odoo Veterinary Medical Management',
-    'version': '19.0.0',
+    'version': '19.0.1.0.0',
     'author': 'Pragmatic TechSoft Pvt Ltd.',
     'category': 'Services',
     "website": "http://pragtech.co.in",
