@@ -1488,7 +1488,7 @@ class MedicalPrescriptionLine(models.Model):
     _inherits = {'medical.medication.template': 'template'}
 
     template = fields.Many2one('medical.medication.template', 'Template ID', required=True, index=True, ondelete="cascade")
-    name = fields.Many2one('medical.prescription.order', 'Prescription ID', related='appointment_id.patient', store=True)
+    name = fields.Many2one('medical.prescription.order', string='Prescription ID')
     review = fields.Datetime('Review')
     quantity = fields.Integer('Quantity', default=1)
     refills = fields.Integer('Refills')
