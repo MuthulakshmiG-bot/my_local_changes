@@ -92,9 +92,9 @@
                     <field name="img_ids"
                            context="{
                                    'default_appointment_id': id,
-                                   'default_patient_id': patient,
-                                   'default_physician_id': doctor
                                }">
+<!--                        'default_patient_id': patient,-->
+<!--                        'default_physician_id': doctor-->
                         <list editable="bottom">
                             <!-- hidden auto fields -->
                             <field name="appointment_id" readonly="1"/>
