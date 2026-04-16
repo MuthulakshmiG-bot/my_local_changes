@@ -12,10 +12,7 @@
         - Medicament button opens wizard with medicament, dose, frequency fields
     """,
     'author': 'Custom',
-    'depends': [
-        'oehealth',
-        'oehealth_inpatient',
-    ],
+    'depends': ['pragtech_veterinary_app'],
     'data': [
         'security/ir.model.access.csv',
         'views/medical_inpatient_views.xml',
