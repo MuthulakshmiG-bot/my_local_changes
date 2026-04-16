@@ -1501,6 +1501,13 @@ class MedicalPrescriptionLine(models.Model):
     appointment_id = fields.Many2one('medical.appointment', 'Appointment', domain=[('state', '=', 'confirmed')])
     price = fields.Float(related='medicament.price', string='Price')
 
+    subtotal = fields.Float(compute="_compute_subtotal", store=True)
+
+    @api.depends('price', 'quantity')
+    def _compute_subtotal(self):
+        for rec in self:
+            rec.subtotal = rec.price * rec.quantity
+
 # PATIENT VACCINATION INFORMATION
 
 class MedicalVaccination(models.Model):

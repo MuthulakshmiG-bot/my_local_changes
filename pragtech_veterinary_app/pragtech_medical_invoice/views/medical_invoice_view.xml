@@ -84,6 +84,9 @@
                             <field name="short_comment"/>
                         </list>
                     </field>
+                    <group class="oe_subtotal_footer oe_right">
+                        <field name="total_amount" widget="monetary"/>
+                    </group>
                 </page>
                 <page string="Imaging">
                     <field name="img_ids"
