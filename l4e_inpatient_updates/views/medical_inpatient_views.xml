@@ -28,7 +28,7 @@
     </record> -->
 
     <!-- Doctor Visit inline form view (used in One2many) -->
-    <record id="view_medical_doctor_visit_form" model="ir.ui.view">
+    <!-- <record id="view_medical_doctor_visit_form" model="ir.ui.view">
         <field name="name">medical.doctor.visit.form</field>
         <field name="model">medical.doctor.visit</field>
         <field name="arch" type="xml">
@@ -50,7 +50,7 @@
                 </sheet>
             </form>
         </field>
-    </record>
+    </record> -->
 
     <!-- Inherit Inpatient Registration form to add Doctor Visit tab -->
     <record id="view_medical_inpatient_registration_form_doctor_visit" model="ir.ui.view">
