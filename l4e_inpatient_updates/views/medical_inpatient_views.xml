@@ -24,13 +24,13 @@
                                     type="object"
                                     class="btn-primary"/>
                             <field name="medicament_ids">
-                                <list editable="bottom">
+                                <tree editable="bottom">
                                     <field name="medicament_id"/>
                                     <field name="dose"/>
                                     <field name="dose_unit_id"/>
                                     <field name="frequency"/>
                                     <field name="frequency_unit"/>
-                                </list>
+                                </tree>
                             </field>
                         </page>
                     </notebook>
@@ -49,7 +49,7 @@
             <xpath expr="//notebook/page[last()]" position="after">
                 <page string="Doctor Visit" name="doctor_visit">
                     <field name="doctor_visit_ids" widget="one2many_list">
-                        <list string="Doctor Visits" editable="bottom">
+                        <tree string="Doctor Visits" editable="bottom">
                             <field name="sl_no" string="Sl.No" readonly="1"/>
                             <field name="visit_date" string="Date &amp; Timing"/>
                             <field name="doctor_id" string="Doctor Name"/>
@@ -58,7 +58,7 @@
                                     string="Medicament"
                                     type="object"
                                     class="btn-sm btn-primary"/>
-                        </list>
+                        </tree>
                     </field>
                 </page>
             </xpath>
