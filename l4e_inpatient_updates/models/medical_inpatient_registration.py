@@ -101,14 +101,29 @@ class MedicalAppointment(models.Model):
         ('urgent', 'Urgent'),
         ('emergency', 'Emergency'),
     ], 'Admission Type')
+    admission_bed_id = fields.Many2one(
+        'medical.hospital.bed',
+        'Hospital Bed',
+        domain=[('state', '=', 'free')],
+        help="Bed to reserve for the inpatient admission created from this appointment"
+    )
+
+    @api.onchange('create_admission')
+    def _onchange_create_admission(self):
+        if not self.create_admission:
+            self.admission_type = False
+            self.admission_bed_id = False
 
     def action_confirm(self):
         res = super(MedicalAppointment, self).action_confirm()
         for rec in self:
             if rec.create_admission and rec.admission_type:
+                if not rec.admission_bed_id:
+                    raise ValidationError(_('Please select a Hospital Bed before creating an inpatient admission.'))
                 inpatient_vals = {
                     'patient': rec.patient.id,
                     'admission_type': rec.admission_type,
+                    'bed': rec.admission_bed_id.id,
                     'hospitalization_date': rec.appointment_sdate or fields.Datetime.now(),
                     'discharge_date': rec.appointment_edate or rec.appointment_sdate or fields.Datetime.now(),
                     'diet_vegetarian': 'vegetarian',
