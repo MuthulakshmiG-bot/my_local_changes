@@ -36,13 +36,13 @@ class MedicalImagingTestRequest(models.Model):
 #                 return doc_ids.id
 #         return doc_ids
 
-    patient_id = fields.Many2one('medical.patient', 'Patient', required=True)
+    patient_id = fields.Many2one('medical.patient', 'Patient', required=True, related='appointment_id.patient')
     test_date = fields.Datetime('Test Date', required=True, default=fields.Datetime.now)
     test_id = fields.Many2one('medical.imaging.test', 'Test', required=True)
     test_price = fields.Integer('Test Price')
     no_invoice = fields.Boolean('Invoice exempt', default=False)
     # physician_id =  fields.Many2one('medical.physician','Physician', required=True,default='_get_default_doctor' )
-    physician_id = fields.Many2one('medical.physician', 'Physician', required=True, related='appointment_id.doctor')
+    physician_id = fields.Many2one('medical.physician', 'Physician', required=True, related='appointment_id.doctor', store=True)
     state = fields.Selection([
         ('draft', 'Draft'),
         ('confirmed', 'Confirmed'),
