@@ -114,8 +114,8 @@ class MedicalAppointment(models.Model):
                 inpatient_vals = {
                     'patient': rec.patient.id,
                     'admission_type': rec.admission_type,
-                    'hospitalization_date': rec.appointment_validity_date or fields.Datetime.now(),
-                    'discharge_date': rec.appointment_validity_date or fields.Datetime.now(),
+                    'hospitalization_date': rec.appointment_date or fields.Datetime.now(),
+                    'discharge_date': rec.appointment_date_end or rec.appointment_date or fields.Datetime.now(),
                     'bed': bed.id,
                     'diet_vegetarian': 'vegetarian',  # default
                 }
