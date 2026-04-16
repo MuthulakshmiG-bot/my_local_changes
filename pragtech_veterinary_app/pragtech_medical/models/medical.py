@@ -1496,8 +1496,8 @@ class MedicalPrescriptionLine(models.Model):
     short_comment = fields.Char('Comment', size=128, help='Short comment on the specific drug')
     prnt = fields.Boolean('Print', default=True, help='Check this box to print this line of the prescription.')
 
-    patient = fields.Many2one('medical.patient', string='Patient')
-    doctor = fields.Many2one('medical.physician', 'Prescribing Doctor', help="Physician's Name")
+    # patient = fields.Many2one('medical.patient', string='Patient', store=True)
+    doctor = fields.Many2one('medical.physician', 'Prescribing Doctor', help="Physician's Name", related='appointment_id.doctor', store=True)
     appointment_id = fields.Many2one('medical.appointment', 'Appointment', domain=[('state', '=', 'confirmed')])
     price = fields.Float(related='medicament.price', string='Price')
 
