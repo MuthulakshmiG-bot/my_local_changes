@@ -5,24 +5,22 @@
         <field name="name">medical.doctor.visit.medicament.wizard.form</field>
         <field name="model">medical.doctor.visit.medicament.wizard</field>
         <field name="arch" type="xml">
-            <form string="Add Medicament">
+            <form string="Add Medicaments">
                 <sheet>
-                    <group>
-                        <group string="Medication">
-                            <field name="visit_id" invisible="1"/>
-                            <field name="medicament_id" required="1"/>
+                    <field name="visit_id" invisible="1"/>
+                    <field name="line_ids">
+                        <list editable="bottom" string="Medicaments">
+                            <field name="medicament_id"/>
                             <field name="dose"/>
                             <field name="dose_unit_id"/>
-                        </group>
-                        <group string="Frequency">
                             <field name="frequency"/>
                             <field name="frequency_unit"/>
-                        </group>
-                    </group>
+                        </list>
+                    </field>
                 </sheet>
                 <footer>
                     <button name="action_confirm"
-                            string="Add Medicament"
+                            string="Add"
                             type="object"
                             class="btn-primary"/>
                     <button string="Cancel"

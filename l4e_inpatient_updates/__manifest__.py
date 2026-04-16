@@ -8,15 +8,15 @@
         Features:
         - Appointment form: checkbox to create inpatient admission, shows admission_type when checked
         - On appointment confirm: auto-creates inpatient registration record
-        - Inpatient form: new 'Doctor Visit' tab with Sl.No, Date & Timing, Doctor Name, Notable Observation, Medicament button
-        - Medicament button opens wizard with medicament, dose, frequency fields
+        - Inpatient form: new 'Doctor Visit' tab with Sl.No, Date & Timing, Doctor Name, Notable Observation
+        - Medicament button opens a wizard to add multiple medicament line items
     """,
     'author': 'Custom',
     'depends': ['pragtech_veterinary_app'],
     'data': [
         'security/ir.model.access.csv',
         'views/medical_inpatient_views.xml',
-        # 'wizard/doctor_visit_medicament_wizard_view.xml',
+        'views/doctor_visit_medicament_wizard_views.xml',
     ],
     'installable': True,
     'auto_install': False,
