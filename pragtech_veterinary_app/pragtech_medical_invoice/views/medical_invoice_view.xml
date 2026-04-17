@@ -62,8 +62,100 @@
             <xpath expr="//notebook/page[1]" position="after">
                 <page string="Prescription">
                     <field name="pres_id1"
-                           context="{'default_name':patient, 'physician_id':doctor, 'pid1':name, 'prescription_date':appointment_sdate, 'apt_id':True} "></field>
+                           context="{'default_name':patient, 'physician_id':doctor, 'pid1':name, 'prescription_date':appointment_sdate, 'apt_id':True} "/>
                 </page>
+                <page string="Prescription - Updated">
+                    <field name="pres_ids"
+                           context="{
+                                   'default_appointment_id': id,
+                                   'default_doctor': doctor
+                               }">
+                        <list editable="bottom">
+                            <field name="appointment_id" readonly="1"/>
+                            <field name="patient" readonly="1"/>
+                            <field name="doctor" readonly="1"/>
+
+                            <field name="medicament"/>
+                            <field name="quantity"/>
+                            <field name="price"/>
+                            <field name="common_dosage"/>
+                            <field name="short_comment"/>
+                        </list>
+                    </field>
+                    <group class="oe_subtotal_footer oe_right">
+                        <field name="total_amount" widget="monetary"/>
+                    </group>
+                </page>
+                <page string="Imaging">
+                    <field name="img_ids"
+                           context="{
+                                   'default_appointment_id': id,
+                               }">
+<!--                        'default_patient_id': patient,-->
+<!--                        'default_physician_id': doctor-->
+                        <list editable="bottom">
+                            <!-- hidden auto fields -->
+                            <field name="appointment_id" readonly="1"/>
+                            <field name="patient_id" readonly="1"/>
+                            <field name="physician_id" readonly="1"/>
+
+                            <field name="test_id"/>
+                            <field name="test_price"/>
+                            <field name="test_date"/>
+                            <field name="urgent"/>
+                            <field name="comments"/>
+
+                            <button name="confirm" string="Confirm" type="object" invisible="state != 'draft'"/>
+                            <button name="create_invoice" string="Create Invoice" type="object" invisible="state != 'confirmed' or invoice_id != False"/>
+                            <button name="done" string="Create Result" type="object" invisible="validity_status != 'invoiced' or state == 'done'"/>
+                            <button name="cancel" string="Cancel" type="object" invisible="state != 'draft'"/>
+                        </list>
+                    </field>
+                </page>
+                <page string="Laboratory">
+                    <field name="lab_ids"
+                           context="{
+                                   'default_appointment_id': id,
+                               }">
+<!--                        'default_patient_id': patient,-->
+<!--                                   'default_doctor_id': doctor-->
+                        <list editable="bottom">
+                            <!-- hidden auto fields -->
+                            <field name="appointment_id" readonly="1"/>
+                            <field name="patient_id" readonly="1"/>
+                            <field name="owner_name" readonly="1"/>
+                            <field name="doctor_id" readonly="1"/>
+
+                            <field name="name"/>
+                            <field name="urgent"/>
+                            <field name="date"/>
+                            <field name="state"/>
+                            <button name="confirm" string="Confirm" type="object" invisible="state != 'draft'"/>
+                            <button name="create_lab_invoice" string="Create Invoice" type="object" invisible="state == 'draft' or state != 'confirmed'"/>
+<!--                            <button name="create_lab_test" string="Create Lab Test" type="object" invisible="state != 'draft'"/>-->
+                            <button name="cancel" string="Cancel" type="object" invisible="state != 'draft'"/>
+                        </list>
+                    </field>
+                </page>
+                <page string="Surgery">
+                    <field name="sur_ids">
+                        <list editable="bottom">
+                            <!-- hidden auto fields -->
+                            <field name="appointment_id" readonly="1"/>
+                            <field name="patient_id" readonly="1"/>
+                            <field name="surgeon" readonly="1"/>
+
+                            <field name="surgery_product_id"/>
+                            <field name="date"/>
+                            <field name="surgery_end_date"/>
+
+
+                        </list>
+                    </field>
+                </page>
+<!--                <page string="Vaccination">-->
+<!--                    <field name="vacc_ids"/>-->
+<!--                </page>-->
             </xpath>
         </field>
     </record>

@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_medical_doctor_visit,medical.doctor.visit,model_medical_doctor_visit,base.group_user,1,1,1,1
+access_medical_doctor_visit_medicament,medical.doctor.visit.medicament,model_medical_doctor_visit_medicament,base.group_user,1,1,1,1
+access_medical_doctor_visit_medicament_wizard,medical.doctor.visit.medicament.wizard,model_medical_doctor_visit_medicament_wizard,base.group_user,1,1,1,1
+access_medical_doctor_visit_medicament_wizard_line,medical.doctor.visit.medicament.wizard.line,model_medical_doctor_visit_medicament_wizard_line,base.group_user,1,1,1,1

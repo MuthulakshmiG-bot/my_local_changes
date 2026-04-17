@@ -115,6 +115,7 @@
                             <field name="patient_id"/>
                             <field name="physician_id"/>
                             <field name="urgent"/>
+                            
                         </group>
                     </group>
                     <group>

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Doctor Visit inline form view (used in One2many) -->
+    <record id="view_medical_doctor_visit_form" model="ir.ui.view">
+        <field name="name">medical.doctor.visit.form</field>
+        <field name="model">medical.doctor.visit</field>
+        <field name="arch" type="xml">
+            <form string="Doctor Visit">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="visit_date"/>
+                            <field name="doctor_id"/>
+                        </group>
+                        <group>
+                            <field name="notable_observation"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Medicaments">
+                            <button name="action_add_medicament"
+                                    string="Medicament"
+                                    type="object"
+                                    class="btn-primary"/>
+                            <field name="medicament_ids">
+                                <list editable="bottom">
+                                    <field name="medicament_id"/>
+                                    <field name="dose"/>
+                                    <field name="dose_unit_id"/>
+                                    <field name="frequency"/>
+                                    
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Inherit Inpatient Registration form to add Doctor Visit tab -->
+    <record id="view_medical_inpatient_registration_form_doctor_visit" model="ir.ui.view">
+        <field name="name">medical.inpatient.registration.form.doctor.visit</field>
+        <field name="model">medical.inpatient.registration</field>
+        <field name="inherit_id" ref="pragtech_veterinary_app.medical_inpatient_registration_view"/>
+        <field name="arch" type="xml">
+            <!-- Add Doctor Visit tab to the inpatient form notebook -->
+            <xpath expr="//notebook/page[last()]" position="after">
+                <page string="Doctor Visit" name="doctor_visit">
+                    <field name="doctor_visit_ids" widget="one2many_list">
+                        <list string="Doctor Visits" editable="bottom">
+                            <field name="sl_no" string="Sl.No" readonly="1"/>
+                            <field name="visit_date" string="Date &amp; Timing"/>
+                            <field name="doctor_id" string="Doctor Name"/>
+                            <field name="notable_observation" string="Notable Observation"/>
+                            <button name="action_add_medicament"
+                                    string="Medicament"
+                                    type="object"
+                                    class="btn-sm btn-primary"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Inherit Appointment form to add admission fields -->
+    <record id="view_medical_appointment_form_admission" model="ir.ui.view">
+        <field name="name">medical.appointment.form.admission</field>
+        <field name="model">medical.appointment</field>
+        <field name="inherit_id" ref="pragtech_veterinary_app.medical_appointment_view"/>
+        <field name="arch" type="xml">
+            <!-- Add checkbox and admission type after patient_status or at top of form -->
+            <xpath expr="//field[@name='patient_status']" position="after">
+                <field name="create_admission" string="Admission Needed"/>
+                <field name="admission_type"
+                       string="Admission Type"
+                       invisible="not create_admission"
+                       required="create_admission"/>
+            </xpath>
+        </field>
+    </record>
+    
+</odoo>

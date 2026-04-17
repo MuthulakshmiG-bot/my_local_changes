@@ -36,13 +36,13 @@ class MedicalImagingTestRequest(models.Model):
 #                 return doc_ids.id
 #         return doc_ids
 
-    patient_id = fields.Many2one('medical.patient', 'Patient', required=True)
+    patient_id = fields.Many2one('medical.patient', 'Patient', related='appointment_id.patient', store=True)
     test_date = fields.Datetime('Test Date', required=True, default=fields.Datetime.now)
     test_id = fields.Many2one('medical.imaging.test', 'Test', required=True)
     test_price = fields.Integer('Test Price')
     no_invoice = fields.Boolean('Invoice exempt', default=False)
     # physician_id =  fields.Many2one('medical.physician','Physician', required=True,default='_get_default_doctor' )
-    physician_id = fields.Many2one('medical.physician', 'Physician', required=True)
+    physician_id = fields.Many2one('medical.physician', 'Physician', related='appointment_id.doctor', store=True)
     state = fields.Selection([
         ('draft', 'Draft'),
         ('confirmed', 'Confirmed'),
@@ -50,6 +50,14 @@ class MedicalImagingTestRequest(models.Model):
         ('cancel', 'Cancel')], 'State', readonly=True, default='draft')
     comments = fields.Text('Comments')
     urgent = fields.Boolean('Urgent')
+    images = fields.Many2many(
+            'ir.attachment',
+            'imaging_request_attachment_rel',
+            'request_id',
+            'attachment_id',
+            string='Files',
+            domain="[('res_model', '=', 'medical.imaging.test.request')]"
+        )
     name = fields.Char('Request', size=128, readonly=True, default=lambda self: _('New'))
     validity_status = fields.Selection([
         ('invoiced', 'Invoiced'),
@@ -133,11 +141,20 @@ class MedicalImagingTestRequest(models.Model):
             if request.no_invoice:
                 raise UserError(_('Imaging request is invoice exempt.'))
 
-            if request.test_price == 0:
-                raise UserError(_('Test price should not be 0.'))
+            if request.test_price <= 0:
+                raise UserError(_('Test price should be greater than 0.'))
 
             if not request.patient_id.partner_id:
                 raise UserError(_('Customer not found'))
+
+            # -----------------------------------
+            # VALIDATE TEST PRODUCT ( IMPORTANT FIX)
+            # -----------------------------------
+            if not request.test_id:
+                raise UserError(_('Please select Test.'))
+
+            if not request.test_id.product_id:
+                raise UserError(_('Please set product in Imaging Test.'))
 
             appointment = request.appointment_id
 
@@ -163,9 +180,7 @@ class MedicalImagingTestRequest(models.Model):
             # -----------------------------------
             if appointment and appointment.inv_id:
                 invoice = appointment.inv_id
-                # -----------------------------------
-                # CHECK INVOICE STATE
-                # -----------------------------------
+
                 if invoice.state != 'draft':
                     raise UserError(
                         _('You cannot modify a non-draft invoice. Please cancel/reset it to draft first.'))
@@ -206,7 +221,7 @@ class MedicalImagingTestRequest(models.Model):
                     })
 
             # -----------------------------------
-            # ADD IMAGING LINE
+            # ADD IMAGING LINE ( FIXED)
             # -----------------------------------
             product = request.test_id.product_id
 
@@ -216,24 +231,29 @@ class MedicalImagingTestRequest(models.Model):
             if not account_id:
                 raise UserError(_('Account is not set for imaging product'))
 
+            #  DEBUG (optional)
+            # _logger.info("TEST: %s | PRODUCT: %s", request.test_id.name, product.name)
+
             invoice.write({
                 'invoice_line_ids': [(0, 0, {
-                    'product_id': product.id,
-                    'name': product.name,
+                    'product_id': request.test_id.product_id.id,
+                    # 'name': product.name,
+                    'name': request.test_id.name,
                     'quantity': 1,
                     'price_unit': request.test_price,
                     'account_id': account_id,
                 })]
             })
 
+            # -----------------------------------
             # UPDATE RECORD
+            # -----------------------------------
             request.write({
                 'invoice_id': invoice.id,
                 'validity_status': 'invoiced'
             })
 
         return True
-
 
 
     def done(self):
@@ -273,14 +293,37 @@ class MedicalImagingTestRequest(models.Model):
     def cancel(self):
         self.write({'state': 'cancel'})
             
-    @api.model
-    def create(self, vals):
-        for val in vals:
-            if val.get('name', 'New') == 'New':
-                val['name'] = self.env['ir.sequence'].next_by_code('medical.imaging.test.request') or 'New'
-        result = super(MedicalImagingTestRequest, self).create(vals)
-        self._cr.execute('insert into pat_img_rel(patients,imgid) values (%s,%s)', (val['patient_id'], result.id))
-        return result
+    # @api.model
+    # def create(self, vals):
+    #     for val in vals:
+    #         if val.get('name', 'New') == 'New':
+    #             val['name'] = self.env['ir.sequence'].next_by_code('medical.imaging.test.request') or 'New'
+    #     result = super(MedicalImagingTestRequest, self).create(vals)
+    #     self._cr.execute('insert into pat_img_rel(patients,imgid) values (%s,%s)', (val['patient_id'], result.id))
+    #     return result
+
+    @api.model_create_multi
+    def create(self, vals_list):
+
+        for vals in vals_list:
+            # sequence
+            if vals.get('name', 'New') == 'New':
+                vals['name'] = self.env['ir.sequence'].next_by_code(
+                    'medical.imaging.test.request'
+                ) or 'New'
+
+        # create records
+        records = super().create(vals_list)
+
+        # after create (related fields available)
+        for rec in records:
+            if rec.patient_id:
+                self._cr.execute(
+                    'INSERT INTO pat_img_rel(patients, imgid) VALUES (%s, %s)',
+                    (rec.patient_id.id, rec.id)
+                )
+
+        return records
 
 
 class MedicalImagingTestResult(models.Model):

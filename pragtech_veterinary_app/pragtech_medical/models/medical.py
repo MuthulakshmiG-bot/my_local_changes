@@ -106,6 +106,7 @@ class ProductProduct(models.Model):
     is_insurance_plan = fields.Boolean('Insurance Plan', help='Check if the product is an insurance plan')
     is_medical_supply = fields.Boolean('Medical Supply', help='Check if the product is a medical supply')
     is_surgery = fields.Boolean('Sugery', help="Check if the product is a Surgery")
+
 class MedicalProcedure(models.Model):
     _description = "Medical Procedure"
     _name = "medical.procedure"
@@ -1480,14 +1481,14 @@ class MedicalPrescriptionOrder(models.Model):
     #         new_date=datetime.strftime(datetime.strptime(date1,'%Y-%m-%d %H:%M:%S').date(),record.date_format)
     #     return new_date
 
-# PRESCRIPTION LINE
+# PRESCRIPTION LINE-
 class MedicalPrescriptionLine(models.Model):
     _name = "medical.prescription.line"
     _description = "Basic prescription object"
     _inherits = {'medical.medication.template': 'template'}
 
     template = fields.Many2one('medical.medication.template', 'Template ID', required=True, index=True, ondelete="cascade")
-    name = fields.Many2one('medical.prescription.order', 'Prescription ID')
+    name = fields.Many2one('medical.prescription.order', string='Prescription ID')
     review = fields.Datetime('Review')
     quantity = fields.Integer('Quantity', default=1)
     refills = fields.Integer('Refills')
@@ -1495,6 +1496,17 @@ class MedicalPrescriptionLine(models.Model):
     short_comment = fields.Char('Comment', size=128, help='Short comment on the specific drug')
     prnt = fields.Boolean('Print', default=True, help='Check this box to print this line of the prescription.')
 
+    patient = fields.Many2one('medical.patient', string='Patient', related='appointment_id.patient', store=True)
+    doctor = fields.Many2one('medical.physician', 'Prescribing Doctor', help="Physician's Name", related='appointment_id.doctor', store=True)
+    appointment_id = fields.Many2one('medical.appointment', 'Appointment', domain=[('state', '=', 'confirmed')])
+    price = fields.Float(related='medicament.price', string='Price')
+
+    subtotal = fields.Float(compute="_compute_subtotal", store=True)
+
+    @api.depends('price', 'quantity')
+    def _compute_subtotal(self):
+        for rec in self:
+            rec.subtotal = rec.price * rec.quantity
 
 # PATIENT VACCINATION INFORMATION
 

@@ -22,13 +22,13 @@ class MedicalInpatientRegistration (models.Model):
         ('maternity', 'Maternity'),
         ('elective', 'Elective'),
         ('urgent', 'Urgent'),
-        ('emergency', 'Emergency')], 'Admission type', required=True)
-    hospitalization_date = fields.Datetime('Hospitalization date', required=True)
-    discharge_date = fields.Datetime('Expected Discharge date', required=True)
+        ('emergency', 'Emergency')], 'Admission type')
+    hospitalization_date = fields.Datetime('Hospitalization date')
+    discharge_date = fields.Datetime('Expected Discharge date')
     attending_physician = fields.Many2one('medical.physician', 'Attending Physician')
     operating_physician = fields.Many2one('medical.physician', 'Operating Physician')
     admission_reason = fields.Many2one('medical.pathology', 'Reason for Admission', help="Reason for Admission")
-    bed = fields.Many2one('medical.hospital.bed', 'Hospital Bed', required=True)
+    bed = fields.Many2one('medical.hospital.bed', 'Hospital Bed')
     nursing_plan = fields.Text('Nursing Plan')
     discharge_plan = fields.Text('Discharge Plan')
     info = fields.Text('Extra Info')
@@ -45,7 +45,7 @@ class MedicalInpatientRegistration (models.Model):
         ('lacto', 'Lacto vegetarian'),
         ('lactoovo', 'Lacto-ovo vegetarian'),
         ('pescetarian', 'Pescetarian'),
-        ('vegan', 'Vegan')], 'Diet Type', required=True)
+        ('vegan', 'Vegan')], 'Diet Type')
     nutrition_notes = fields.Text('Nutrition notes / directions')
     therapeutic_diets = fields.One2many('medical.inpatient.diet', 'name', 'Therapeutic Diets')
     medications = fields.One2many('medical.inpatient.medication', 'name', 'Medications')
