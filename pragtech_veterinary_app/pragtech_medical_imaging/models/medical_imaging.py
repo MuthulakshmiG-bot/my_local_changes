@@ -52,10 +52,11 @@ class MedicalImagingTestRequest(models.Model):
     urgent = fields.Boolean('Urgent')
     images = fields.Many2many(
             'ir.attachment',
-            'imaging_request_attachment_rel',   # relation table name
+            'imaging_request_attachment_rel',
             'request_id',
             'attachment_id',
-            string='Files'
+            string='Files',
+            domain="[('res_model', '=', 'medical.imaging.test.request')]"
         )
     name = fields.Char('Request', size=128, readonly=True, default=lambda self: _('New'))
     validity_status = fields.Selection([
