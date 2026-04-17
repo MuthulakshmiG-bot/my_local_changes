@@ -146,6 +146,7 @@
                             <field name="surgeon" readonly="1"/>
 
                             <field name="surgery_product_id"/>
+                            <field name="description"/>
                             <field name="date"/>
                             <field name="surgery_end_date"/>
 

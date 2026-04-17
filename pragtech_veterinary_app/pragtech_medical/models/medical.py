@@ -1608,7 +1608,7 @@ class MedicalVaccination(models.Model):
 
             # If all good → confirm
             record.state = 'confirm'
-
+    # Vaccination invoice
     def create_invoice(self):
         invoice_obj = self.env['account.move']
 

@@ -62,7 +62,7 @@
                             <field name="appointment_id"/>
                             <field name="patient_id"/>
                             <field name="surgery_product_id"/>
-                            <field name="description" required="1"/>
+                            <field name="description"/>
                             <field name="classification"/>
                             <field name="surgery_age"/>
                             <field name="anesthetist"/>

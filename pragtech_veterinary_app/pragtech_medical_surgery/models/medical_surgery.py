@@ -146,7 +146,7 @@ class surgery(models.Model):
         #     year = compute_age_from_dates(patient_data.patient_id.dob, patient_data.date)
         # self.surgery_age = year
     surgery_id = fields.Char("Surgery Id", readonly=True)
-    patient_id = fields.Many2one('medical.patient', 'Patient', required=True, )
+    patient_id = fields.Many2one('medical.patient', 'Patient', related='appointment_id.patient', store=True)
     name = fields.Char('Code', help="Health Center Unique code")
     pathology = fields.Many2one('medical.pathology', 'Base condition', help="Base Condition / Reason")
     classification = fields.Selection([
@@ -156,7 +156,7 @@ class surgery(models.Model):
         ('e', 'Emergency'),
     ], 'Surgery Classification', index=True)
     surgeon = fields.Many2one('medical.physician', 'Surgeon', help="Surgeon who did the procedure")
-    date = fields.Datetime('Date of the surgery')
+    date = fields.Datetime('Date of the surgery', default=fields.Datetime.now)
     surgery_end_date = fields.Datetime('End of the surgery')
     # start_datetime = fields.Datetime(string='Start time')
     # end_datetime = fields.Datetime(string='End time')

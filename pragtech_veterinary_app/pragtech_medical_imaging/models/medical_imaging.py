@@ -233,6 +233,7 @@ class MedicalImagingTestRequest(models.Model):
 
             invoice.write({
                 'invoice_line_ids': [(0, 0, {
+                    # 'product_id': product.id,
                     'product_id': request.test_id.product_id.id,
                     # 'name': product.name,
                     'name': request.test_id.name,

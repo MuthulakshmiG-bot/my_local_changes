@@ -68,7 +68,8 @@ class MedicalAppointment (models.Model):
             'form': data
         }
         return self.env.ref('pragtech_veterinary_app.prescription_viewreport').report_action(self, data=datas)
-        
+
+    #     Appointment invoice
     def create_invoice(self):
         invoice_obj = self.env['account.move']
         invoice_data = {}
