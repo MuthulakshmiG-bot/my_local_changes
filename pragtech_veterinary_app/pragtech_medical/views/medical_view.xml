@@ -14,13 +14,99 @@
                   sequence="5"/>
         <menuitem name="Operational Areas" id="medical_conf_operational_areas"
                   parent="medical_conf_menu" sequence="6"/>
-        <menuitem name="Physicians" id="medical_conf_physicians" parent="medical_conf_menu" sequence="7"/>
+        <menuitem name="Physicians/Doctors" id="medical_conf_physicians" parent="medical_conf_menu" sequence="7"/>
         <menuitem name="Medicaments" id="medical_conf_medicaments" parent="medical_conf_menu"
                   sequence="8"/>
         <menuitem name="Insurances" id="medical_conf_insurances" parent="medical_conf_menu" sequence="9"/>
         <menuitem name="Misc" id="medical_conf_misc" parent="medical_conf_menu" sequence="10"/>
-        <menuitem name="Reporting" id="medical_reporting_menu" parent="medical_menu"
-    sequence="11"/>
+<!--        <menuitem name="Reporting" id="medical_reporting_menu" parent="medical_menu"-->
+<!--    sequence="11"/>-->
+
+<!--Prescription Line-->
+        <menuitem
+            name="Prescription Lines"
+            id="medical_prescription_line_menu"
+            parent="medical_prescription_menu"
+            action="action_medical_prescription_line"
+            sequence="2"/>
+
+        <!-- List View Prescription Line -->
+        <record id="view_medical_prescription_line_list" model="ir.ui.view">
+            <field name="name">medical.prescription.line.list</field>
+            <field name="model">medical.prescription.line</field>
+            <field name="arch" type="xml">
+
+
+                <list>
+                    <field name="prescription_id"/>
+                    <field name="patient"/>
+                    <field name="doctor"/>
+                    <field name="quantity"/>
+                    <field name="price"/>
+                    <field name="subtotal"/>
+                </list>
+
+            </field>
+        </record>
+
+<!--        Form View for Prescription Line-->
+        <record id="view_medical_prescription_line_form" model="ir.ui.view">
+            <field name="name">medical.prescription.line.form</field>
+            <field name="model">medical.prescription.line</field>
+            <field name="arch" type="xml">
+
+                <!-- Form View -->
+                <form string="Prescription Line">
+                    <sheet>
+
+                        <!-- Basic Info -->
+                        <group>
+                            <field name="prescription_id"/>
+                            <field name="appointment_id"/>
+                            <field name="patient"/>
+                            <field name="doctor"/>
+                        </group>
+
+                        <!-- Medicine Details -->
+                        <group>
+                            <field name="template_id"/>
+                            <field name="quantity"/>
+                            <field name="refills"/>
+                            <field name="allow_substitution"/>
+                        </group>
+
+                        <!-- Pricing -->
+                        <group>
+                            <field name="price"/>
+                            <field name="subtotal"/>
+                        </group>
+
+                        <!-- Extra -->
+                        <group>
+                            <field name="short_comment"/>
+                            <field name="prnt"/>
+                        </group>
+
+                    </sheet>
+                </form>
+
+            </field>
+        </record>
+
+        <record id="action_medical_prescription_line" model="ir.actions.act_window">
+            <field name="name">Prescription Lines</field>
+            <field name="res_model">medical.prescription.line</field>
+            <field name="view_mode">list,form</field>
+            <!-- THIS PART ADDS EMPTY SCREEN MESSAGE -->
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first Prescription Line
+                </p>
+                <p>
+                    Add medicines, quantity, and details for patient prescriptions.
+                </p>
+            </field>
+        </record>
 
         <!-- Insurances plans -->
         <record model="ir.ui.view" id="medical_insurance_plan_view">
@@ -128,9 +214,9 @@
             </field>
         </record>
 
-        <menuitem action="medical_action_insurance" id="medical_conf_edit_insurance"
-                  parent="medical_conf_insurances"
-                  sequence="1"/>
+<!--        <menuitem action="medical_action_insurance" id="medical_conf_edit_insurance"-->
+<!--                  parent="medical_conf_insurances"-->
+<!--                  sequence="1"/>-->
 
         <record id="action_partner_health_insurance_company" model="ir.actions.act_window">
             <field name="name">Insurance Company</field>
@@ -142,9 +228,9 @@
             <field name="domain">[('is_insurance_company','=',1)]</field>
         </record>
 
-        <menuitem action="action_partner_health_insurance_company"
-                  id="menu_health_insurance_company_form"
-                  parent="medical_conf_insurances" sequence="0"/>
+<!--        <menuitem action="action_partner_health_insurance_company"-->
+<!--                  id="menu_health_insurance_company_form"-->
+<!--                  parent="medical_conf_insurances" sequence="0"/>-->
 
         <!-- Appointments -->
 
@@ -491,9 +577,9 @@
             <field name="view_id" ref="medical_medicament_tree"/>
         </record>
 
-        <menuitem action="medical_action_report_medicament" id="medical_list_medicament"
-    parent="medical_reporting_menu"
-              sequence="1"/>
+<!--        <menuitem action="medical_action_report_medicament" id="medical_list_medicament"-->
+<!--    parent="medical_reporting_menu"-->
+<!--              sequence="1"/>-->
 
         <record id="view_medical_medicament_filter" model="ir.ui.view">
             <field name="name">medical.medicament.select</field>
@@ -2449,10 +2535,7 @@
 
 
         <!-- Menu entry, under Patients -->
-        <menuitem name="Prescriptions1" action="medical_action_prescription" id="medical_conf_prescription"
-                  parent="medical_prescription_menu"/>
-
-        <menuitem name="Prescriptions2" action="medical_action_prescription" id="medical_conf_prescription"
+        <menuitem action="medical_action_prescription" id="medical_conf_prescription"
                   parent="medical_prescription_menu"/>
 
 
