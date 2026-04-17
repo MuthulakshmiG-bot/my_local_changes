@@ -155,7 +155,7 @@ class surgery(models.Model):
         ('u', 'Urgent'),
         ('e', 'Emergency'),
     ], 'Surgery Classification', index=True)
-    surgeon = fields.Many2one('medical.physician', 'Surgeon', help="Surgeon who did the procedure")
+    surgeon = fields.Many2one('medical.physician', 'Surgeon', related='appointment_id.doctor', store=True, help="Surgeon who did the procedure")
     date = fields.Datetime('Date of the surgery', default=fields.Datetime.now)
     surgery_end_date = fields.Datetime('End of the surgery')
     # start_datetime = fields.Datetime(string='Start time')
