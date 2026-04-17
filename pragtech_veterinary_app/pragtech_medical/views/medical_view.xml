@@ -491,9 +491,9 @@
             <field name="view_id" ref="medical_medicament_tree"/>
         </record>
 
-        <!-- <menuitem action="medical_action_report_medicament" id="medical_list_medicament"
+        <menuitem action="medical_action_report_medicament" id="medical_list_medicament"
     parent="medical_reporting_menu"
-              sequence="1"/> -->
+              sequence="1"/>
 
         <record id="view_medical_medicament_filter" model="ir.ui.view">
             <field name="name">medical.medicament.select</field>
