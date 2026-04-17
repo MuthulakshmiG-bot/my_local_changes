@@ -113,8 +113,8 @@ class appointment(models.Model):
                 # Check if the appointment is invoice exempt, and stop the invoicing process
                 if self.state == "draft":
                     raise UserError(_('The appointment is in Draft State. First Confirm it.'))
-                if self.no_invoice:
-                    raise UserError(_('The appointment is invoice exempt'))
+                # if self.no_invoice:
+                #     raise UserError(_('The appointment is invoice exempt'))
 
                 if self.validity_status == 'invoiced':
                     if len(apps) > 1:
