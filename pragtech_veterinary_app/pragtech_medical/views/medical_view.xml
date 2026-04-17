@@ -51,17 +51,14 @@
             <field name="name">medical.prescription.line.list</field>
             <field name="model">medical.prescription.line</field>
             <field name="arch" type="xml">
-
-
                 <list>
-                    <field name="prescription_id"/>
+                    <field name="name"/>
                     <field name="patient"/>
                     <field name="doctor"/>
                     <field name="quantity"/>
                     <field name="price"/>
                     <field name="subtotal"/>
                 </list>
-
             </field>
         </record>
 
@@ -70,42 +67,29 @@
             <field name="name">medical.prescription.line.form</field>
             <field name="model">medical.prescription.line</field>
             <field name="arch" type="xml">
-
-                <!-- Form View -->
-                <form string="Prescription Line">
+                <form>
                     <sheet>
-
-                        <!-- Basic Info -->
                         <group>
-                            <field name="prescription_id"/>
+                            <field name="name"/>
                             <field name="appointment_id"/>
                             <field name="patient"/>
                             <field name="doctor"/>
                         </group>
 
-                        <!-- Medicine Details -->
                         <group>
-                            <field name="template_id"/>
                             <field name="quantity"/>
                             <field name="refills"/>
                             <field name="allow_substitution"/>
-                        </group>
-
-                        <!-- Pricing -->
-                        <group>
                             <field name="price"/>
                             <field name="subtotal"/>
                         </group>
 
-                        <!-- Extra -->
                         <group>
                             <field name="short_comment"/>
                             <field name="prnt"/>
                         </group>
-
                     </sheet>
                 </form>
-
             </field>
         </record>
 
