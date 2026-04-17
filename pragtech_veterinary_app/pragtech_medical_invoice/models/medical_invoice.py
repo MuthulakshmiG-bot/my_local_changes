@@ -449,8 +449,8 @@ class PatientPrescriptionOrder (models.Model):
 
             appointment = prescription.pid1
 
-            if appointment.no_invoice:
-                raise UserError(_('The appointment is invoice exempt.'))
+            # if appointment.no_invoice:
+            #     raise UserError(_('The appointment is invoice exempt.'))
 
             # -----------------------------------
             # CHECK APPOINTMENT EXIST

@@ -50,8 +50,8 @@ class make_medical_appointment_invoice(models.TransientModel):
                 appointment = appointment_obj.browse(app_id)
 
                 # Check if the appointment is invoice exempt, and stop the invoicing process
-                # if appointment.no_invoice:
-                #     raise UserError(_('The appointment is invoice exempt'))
+                if appointment.no_invoice:
+                    raise UserError(_('The appointment is invoice exempt'))
                 if appointment.state == 'draft':
                     raise UserError(_('At least one of the selected appointment is in Draft state. First Confirm It.'))
 
