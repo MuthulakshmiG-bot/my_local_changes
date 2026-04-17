@@ -1412,6 +1412,7 @@ class AccountInvoice(models.Model):
 class MedicalPrescriptionOrder(models.Model):
     _name = "medical.prescription.order"
     _description = "prescription order"
+    _order = "prescription_id desc"
 
     @api.model
     def _get_default_doctor(self):

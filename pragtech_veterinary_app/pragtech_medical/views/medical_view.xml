@@ -19,8 +19,8 @@
                   sequence="8"/>
         <menuitem name="Insurances" id="medical_conf_insurances" parent="medical_conf_menu" sequence="9"/>
         <menuitem name="Misc" id="medical_conf_misc" parent="medical_conf_menu" sequence="10"/>
-        <!-- <menuitem name="Reporting" id="medical_reporting_menu" parent="medical_menu"
-    sequence="11"/> -->
+        <menuitem name="Reporting" id="medical_reporting_menu" parent="medical_menu"
+    sequence="11"/>
 
         <!-- Insurances plans -->
         <record model="ir.ui.view" id="medical_insurance_plan_view">
@@ -2449,7 +2449,10 @@
 
 
         <!-- Menu entry, under Patients -->
-        <menuitem action="medical_action_prescription" id="medical_conf_prescription"
+        <menuitem name="Prescriptions1" action="medical_action_prescription" id="medical_conf_prescription"
+                  parent="medical_prescription_menu"/>
+
+        <menuitem name="Prescriptions2" action="medical_action_prescription" id="medical_conf_prescription"
                   parent="medical_prescription_menu"/>
 
 
