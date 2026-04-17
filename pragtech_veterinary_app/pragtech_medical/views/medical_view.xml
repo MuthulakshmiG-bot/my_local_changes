@@ -28,6 +28,11 @@
             <field name="name">Prescription Lines</field>
             <field name="res_model">medical.prescription.line</field>
             <field name="view_mode">list,form</field>
+            <!-- Specify exact views -->
+            <field name="views" eval="[
+                (ref('view_medical_prescription_line_list'), 'list'),
+                (ref('view_medical_prescription_line_form'), 'form')
+            ]"/>
             <!-- THIS PART ADDS EMPTY SCREEN MESSAGE -->
             <field name="help" type="html">
                 <p class="o_view_nocontent_smiling_face">
