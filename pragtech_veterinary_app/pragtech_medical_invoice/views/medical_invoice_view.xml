@@ -138,7 +138,20 @@
                     </field>
                 </page>
                 <page string="Surgery">
-                    <field name="sur_ids"/>
+                    <field name="sur_ids">
+                        <list editable="bottom">
+                            <!-- hidden auto fields -->
+                            <field name="appointment_id" readonly="1"/>
+                            <field name="patient_id" readonly="1"/>
+                            <field name="surgeon" readonly="1"/>
+
+                            <field name="surgery_product_id"/>
+                            <field name="date"/>
+                            <field name="surgery_end_date"/>
+
+
+                        </list>
+                    </field>
                 </page>
 <!--                <page string="Vaccination">-->
 <!--                    <field name="vacc_ids"/>-->

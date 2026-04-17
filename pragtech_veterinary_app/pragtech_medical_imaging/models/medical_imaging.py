@@ -133,11 +133,20 @@ class MedicalImagingTestRequest(models.Model):
             if request.no_invoice:
                 raise UserError(_('Imaging request is invoice exempt.'))
 
-            if request.test_price == 0:
-                raise UserError(_('Test price should not be 0.'))
+            if request.test_price <= 0:
+                raise UserError(_('Test price should be greater than 0.'))
 
             if not request.patient_id.partner_id:
                 raise UserError(_('Customer not found'))
+
+            # -----------------------------------
+            # VALIDATE TEST PRODUCT ( IMPORTANT FIX)
+            # -----------------------------------
+            if not request.test_id:
+                raise UserError(_('Please select Test.'))
+
+            if not request.test_id.product_id:
+                raise UserError(_('Please set product in Imaging Test.'))
 
             appointment = request.appointment_id
 
@@ -163,9 +172,7 @@ class MedicalImagingTestRequest(models.Model):
             # -----------------------------------
             if appointment and appointment.inv_id:
                 invoice = appointment.inv_id
-                # -----------------------------------
-                # CHECK INVOICE STATE
-                # -----------------------------------
+
                 if invoice.state != 'draft':
                     raise UserError(
                         _('You cannot modify a non-draft invoice. Please cancel/reset it to draft first.'))
@@ -206,7 +213,7 @@ class MedicalImagingTestRequest(models.Model):
                     })
 
             # -----------------------------------
-            # ADD IMAGING LINE
+            # ADD IMAGING LINE ( FIXED)
             # -----------------------------------
             product = request.test_id.product_id
 
@@ -215,6 +222,9 @@ class MedicalImagingTestRequest(models.Model):
 
             if not account_id:
                 raise UserError(_('Account is not set for imaging product'))
+
+            #  DEBUG (optional)
+            # _logger.info("TEST: %s | PRODUCT: %s", request.test_id.name, product.name)
 
             invoice.write({
                 'invoice_line_ids': [(0, 0, {
@@ -226,14 +236,15 @@ class MedicalImagingTestRequest(models.Model):
                 })]
             })
 
+            # -----------------------------------
             # UPDATE RECORD
+            # -----------------------------------
             request.write({
                 'invoice_id': invoice.id,
                 'validity_status': 'invoiced'
             })
 
         return True
-
 
 
     def done(self):
