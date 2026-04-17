@@ -23,6 +23,22 @@
 <!--    sequence="11"/>-->
 
 <!--Prescription Line-->
+
+        <record id="action_medical_prescription_line" model="ir.actions.act_window">
+            <field name="name">Prescription Lines</field>
+            <field name="res_model">medical.prescription.line</field>
+            <field name="view_mode">list,form</field>
+            <!-- THIS PART ADDS EMPTY SCREEN MESSAGE -->
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first Prescription Line
+                </p>
+                <p>
+                    Add medicines, quantity, and details for patient prescriptions.
+                </p>
+            </field>
+        </record>
+
         <menuitem
             name="Prescription Lines"
             id="medical_prescription_line_menu"
@@ -93,20 +109,7 @@
             </field>
         </record>
 
-        <record id="action_medical_prescription_line" model="ir.actions.act_window">
-            <field name="name">Prescription Lines</field>
-            <field name="res_model">medical.prescription.line</field>
-            <field name="view_mode">list,form</field>
-            <!-- THIS PART ADDS EMPTY SCREEN MESSAGE -->
-            <field name="help" type="html">
-                <p class="o_view_nocontent_smiling_face">
-                    Create your first Prescription Line
-                </p>
-                <p>
-                    Add medicines, quantity, and details for patient prescriptions.
-                </p>
-            </field>
-        </record>
+
 
         <!-- Insurances plans -->
         <record model="ir.ui.view" id="medical_insurance_plan_view">
@@ -2536,7 +2539,7 @@
 
         <!-- Menu entry, under Patients -->
         <menuitem action="medical_action_prescription" id="medical_conf_prescription"
-                  parent="medical_prescription_menu"/>
+                  parent="medical_prescription_menu" sequence="1"/>
 
 
         <!-- Prescription Order Shorctut -->
