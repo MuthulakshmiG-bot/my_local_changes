@@ -147,7 +147,7 @@ class surgery(models.Model):
         # self.surgery_age = year
     surgery_id = fields.Char("Surgery Id", readonly=True)
     patient_id = fields.Many2one('medical.patient', 'Patient', required=True, )
-    name = fields.Char('Code', required=True, help="Health Center Unique code")
+    name = fields.Char('Code', help="Health Center Unique code")
     pathology = fields.Many2one('medical.pathology', 'Base condition', help="Base Condition / Reason")
     classification = fields.Selection([
         ('o', 'Optional'),
