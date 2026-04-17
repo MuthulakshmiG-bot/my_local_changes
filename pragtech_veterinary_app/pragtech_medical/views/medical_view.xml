@@ -297,7 +297,7 @@
         <record id="act_patient_appointments" model="ir.actions.act_window">
             <field name="name">Appointments</field>
             <field name="res_model">medical.appointment</field>
-            <field name="view_mode">tree,form</field>
+            <field name="view_mode">list,form</field>
             <field name="domain">[('patient', '=', active_id)]</field>
             <field name="binding_model_id" ref="model_medical_patient"/>
             <field name="binding_view_types">form</field>
@@ -2463,7 +2463,7 @@
         <record id="act_prescription_orders" model="ir.actions.act_window">
             <field name="name">Prescription Orders</field>
             <field name="res_model">medical.prescription.order</field>
-            <field name="view_mode">tree,form</field>
+            <field name="view_mode">list,form</field>
             <field name="domain">[('name', '=', active_id)]</field>
             <field name="context">{'name': active_id}</field>
             <field name="binding_model_id" ref="model_medical_patient"/>
