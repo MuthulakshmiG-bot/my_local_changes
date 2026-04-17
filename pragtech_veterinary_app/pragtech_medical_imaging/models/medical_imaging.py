@@ -50,6 +50,13 @@ class MedicalImagingTestRequest(models.Model):
         ('cancel', 'Cancel')], 'State', readonly=True, default='draft')
     comments = fields.Text('Comments')
     urgent = fields.Boolean('Urgent')
+    images = fields.Many2many(
+            'ir.attachment',
+            'imaging_request_attachment_rel',   # relation table name
+            'request_id',
+            'attachment_id',
+            string='Files'
+        )
     name = fields.Char('Request', size=128, readonly=True, default=lambda self: _('New'))
     validity_status = fields.Selection([
         ('invoiced', 'Invoiced'),
