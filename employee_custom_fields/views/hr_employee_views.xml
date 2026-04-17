@@ -41,12 +41,47 @@
                 </group>
             </xpath>
 
-
             <!-- Personal tab - private contact session -->
             <xpath expr="//field[@name='private_email']" position="after">
                 <field name="payment_method"/>
             </xpath>
 
+            <!-- Personal tab - Citizenship -->
+            <xpath expr="//field[@name='country_id']" position="after">
+                <field name="resident_id"/>
+            </xpath>
+            <xpath expr="//field[@name='sex']" position="after">
+                <field name="religion"/>
+            </xpath>
+            <!-- Work tab - Work -->
+            <xpath expr="//field[@name='hiring_date']" position="after">
+                <field name="end_of_probation_date"/>
+            </xpath>
+            <xpath expr = "//field[@name='department_id']" position="after">
+                <field name="section"/>
+            </xpath>
+            <xpath expr="//field[@name='section']" position="after">
+                <field name="main_project"/>
+            </xpath>
+            <xpath expr = "//field[@name='main_project']/.." position="after">
+                <group col="2">
+                    <field name="professional_data_start_date" class="oe_inline"/>
+                    <field name="professional_data_expiry_date" class="oe_inline"/>
+                </group>
+            </xpath> 
+            
+            <xpath expr="//field[@name='main_project']" position="after">
+                <field name="hierarchy_group"/>
+            </xpath>
+            <xpath expr="//field[@name='professional_data_expiry_date']" position="after">
+                <field name="work_type"/>
+            </xpath>
+            <xpath expr="//field[@name='parent_id']" position="after">
+                <field name="supervisor"/>
+            </xpath>
+            <xpath expr="//field[@name='work_type']" position="after">
+                <field name="employee_status"/>
+            </xpath>
         </field>
     </record>
 
