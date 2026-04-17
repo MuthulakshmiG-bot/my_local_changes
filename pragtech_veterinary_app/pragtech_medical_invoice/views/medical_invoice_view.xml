@@ -137,9 +137,9 @@
                         </list>
                     </field>
                 </page>
-<!--                <page string="Surgery">-->
-<!--                    <field name="sur_ids"/>-->
-<!--                </page>-->
+                <page string="Surgery">
+                    <field name="sur_ids"/>
+                </page>
 <!--                <page string="Vaccination">-->
 <!--                    <field name="vacc_ids"/>-->
 <!--                </page>-->
