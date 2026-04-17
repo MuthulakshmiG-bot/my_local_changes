@@ -52,9 +52,6 @@ class MedicalImagingTestRequest(models.Model):
     urgent = fields.Boolean('Urgent')
     images = fields.Many2many(
             'ir.attachment',
-            'imaging_request_attachment_rel',
-            'request_id',
-            'attachment_id',
             string='Files',
             domain="[('res_model', '=', 'medical.imaging.test.request')]"
         )
