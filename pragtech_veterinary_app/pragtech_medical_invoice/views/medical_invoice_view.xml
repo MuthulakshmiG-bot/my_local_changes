@@ -149,15 +149,15 @@
                             <field name="description"/>
                             <field name="date"/>
                             <field name="surgery_end_date"/>
-                            <field name="state"/>
+<!--                            <field name="state"/>-->
                             <button name="create_invoice" string="Create Invoice" type="object" invisible="validity_status == 'invoiced'"/>
                             <button name="view_patient_invoice" string="View Invoice" type="object" invisible="validity_status != 'invoiced'"/>
                         </list>
                     </field>
                 </page>
-<!--                <page string="Vaccination">-->
-<!--                    <field name="vacc_ids"/>-->
-<!--                </page>-->
+                <page string="Vaccination">
+                    <field name="vacc_ids"/>
+                </page>
             </xpath>
         </field>
     </record>
