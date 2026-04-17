@@ -115,8 +115,7 @@
                             <field name="patient_id"/>
                             <field name="physician_id"/>
                             <field name="urgent"/>
-                            <field name="urgent_attachment" filename="urgent_attachment_filename"/>
-                            <field name="urgent_attachment_filename" invisible="1"/>
+                            
                         </group>
                     </group>
                     <group>
@@ -144,7 +143,6 @@
                 <field name="patient_id"/>
                 <field name="physician_id"/>
                 <field name="urgent"/>
-                <field name="urgent_attachment" filename="urgent_attachment_filename"/>
                 <field name="state"/>
             </list>
         </field>
