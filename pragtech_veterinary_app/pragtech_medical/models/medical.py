@@ -1535,8 +1535,8 @@ class MedicalVaccination(models.Model):
     sequence_no = fields.Char(default=lambda self: ('New'),copy=False, readonly=True, tracking=True)
     appointment_id=fields.Many2one("medical.appointment",string="Appointment ID",help="Select the appointment id")
     name = fields.Many2one("medical.patient", string="Patient Name")
-    patient_name=fields.Char(string="Patient ID",help="patient name will automatically came whent patient id select")
-    patient_age = fields.Char(string="Patient Age",help="patient age came automatically")
+    patient_name=fields.Char(string="Patient ID", related='name.patient_id', store=True, help="patient name will automatically came whent patient id select")
+    patient_age = fields.Char(string="Patient Age", related='name.age', store=True, help="patient age came automatically")
     doctor_id = fields.Many2one('medical.physician', string='Doctor', related='appointment_id.doctor', store=True, help="select the doctor")
     breed_id = fields.Many2one('pet.breed',string="Breed",help="select breed type", related='name.breed_id', store=True)
     vaccine = fields.Many2one('product.product', 'Vaccine', domain=[('is_vaccine', '=', "1")],
