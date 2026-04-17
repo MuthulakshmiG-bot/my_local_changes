@@ -156,7 +156,22 @@
                     </field>
                 </page>
                 <page string="Vaccination">
-                    <field name="vacc_ids"/>
+                    <field name="vacc_ids">
+                        <list editable="bottom">
+                            <!-- hidden auto fields -->
+                            <field name="appointment_id" readonly="1"/>
+                            <field name="name"/>
+                            <field name="breed_id"/>
+                            <field name="owner_name" readonly="1"/>
+                            <field name="doctor_id" readonly="1"/>
+
+                            <field name="vaccine"/>
+                            <field name="date"/>
+                            <field name="email_to"/>
+                            <field name="next_dose_date"/>
+
+                        </list>
+                    </field>
                 </page>
             </xpath>
         </field>

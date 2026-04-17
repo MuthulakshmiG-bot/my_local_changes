@@ -1532,20 +1532,19 @@ class MedicalVaccination(models.Model):
     _inherit = ['mail.thread']
 
 
-    sequence_no = fields.Char(default=lambda self: ('New'),
-       copy=False, readonly=True, tracking=True)
+    sequence_no = fields.Char(default=lambda self: ('New'),copy=False, readonly=True, tracking=True)
     appointment_id=fields.Many2one("medical.appointment",string="Appointment ID",help="Select the appointment id")
     name = fields.Many2one("medical.patient", string="Patient Name")
     patient_name=fields.Char(string="Patient ID",help="patient name will automatically came whent patient id select")
     patient_age = fields.Char(string="Patient Age",help="patient age came automatically")
-    doctor_id = fields.Many2one('medical.physician', string='Doctor',help="select the doxtor")
-    breed_id = fields.Many2one('pet.breed',string="Breed",help="select breed type")
+    doctor_id = fields.Many2one('medical.physician', string='Doctor', related='appointment_id.doctor', store=True, help="select the doctor")
+    breed_id = fields.Many2one('pet.breed',string="Breed",help="select breed type", related='name.breed_id', store=True)
     vaccine = fields.Many2one('product.product', 'Vaccine', domain=[('is_vaccine', '=', "1")],
                               help="Vaccine Name. Make sure that the vaccine (product) has all the proper information at product level. Information such as provider, supplier code, tracking number, etc.. This information must always be present. If available, please copy / scan the vaccine leaflet and attach it to this record")
     # vaccine_expiration_date = fields.Datetime('Expiration date')
     user_id = fields.Many2one("res.users", string="Responsible User", default=lambda self: self.env.uid,readonly=True)
     email_to = fields.Char(string="Email",help="enter the email")
-    owner_name = fields.Many2one('res.partner', 'Owner Name', required=True)
+    owner_name = fields.Many2one('res.partner', 'Owner Name', related='name.current_address', store=True)
     # vaccine_lot = fields.Char('Lot Number', size=128,
     #                           help="Please check on the vaccine (product) production lot number and tracking number when available !")
     # institution = fields.Many2one('res.partner', 'Institution', domain=[('is_institution', '=', "1")],
