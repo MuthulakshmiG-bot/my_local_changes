@@ -78,8 +78,8 @@ class MedicalAppointment (models.Model):
         for appointment in self:
             if appointment.state == 'draft':
                 raise UserError(_('The appointment is in Draft State. First Confirm it.'))
-            if appointment.no_invoice:
-                raise UserError(_('The appointment is invoice exempt.'))
+            # if appointment.no_invoice:
+            #     raise UserError(_('The appointment is invoice exempt.'))
             if appointment.validity_status == 'invoiced':
                 raise UserError(_('Appointments is already invoiced.'))
             if appointment.patient.partner_id.id:
