@@ -69,64 +69,175 @@ class MedicalAppointment (models.Model):
         }
         return self.env.ref('pragtech_veterinary_app.prescription_viewreport').report_action(self, data=datas)
 
-    #     Appointment invoice
+    # #     Appointment invoice
+    # def create_invoice(self):
+    #     invoice_obj = self.env['account.move']
+    #     invoice_data = {}
+    #     prods_lines = []
+    #     inv_id_list = []
+    #     for appointment in self:
+    #         if appointment.state == 'draft':
+    #             raise UserError(_('The appointment is in Draft State. First Confirm it.'))
+    #         # if appointment.no_invoice:
+    #         #     raise UserError(_('The appointment is invoice exempt.'))
+    #         if appointment.validity_status == 'invoiced':
+    #             raise UserError(_('Appointments is already invoiced.'))
+    #         if appointment.patient.partner_id.id:
+    #             if appointment.patient.partner_id.property_account_receivable_id.id:
+    #                 invoice_data['partner_id'] = appointment.patient.partner_id.id
+    #                 invoice_data['doctor'] = appointment.doctor.name.name
+    #                 invoice_data['fiscal_position_id'] = appointment.patient.partner_id.property_account_position_id and appointment.patient.partner_id.property_account_position_id.id or False
+    #                 invoice_data['invoice_payment_term_id'] = appointment.patient.partner_id.property_payment_term_id and appointment.patient.partner_id.property_payment_term_id.id or False
+    #                 invoice_data['move_type'] = 'out_invoice'
+    #             else:
+    #                 raise UserError(_('Account is not added for Patient.'))
+    #         if appointment.consultations:
+    #                 account_id = appointment.consultations.product_tmpl_id.property_account_income_id.id
+    #                 if not account_id:
+    #                     account_id = appointment.consultations.categ_id.property_account_income_categ_id.id
+    #                 if not account_id:
+    #                     raise UserError(_('Account is not added for set for Consultation.'))
+    #                 prods_lines.append((0, None, {
+    #                     'product_id': appointment.consultations.id,
+    #                     'name': appointment.consultations.name,
+    #                     'quantity': 1,
+    #                     # 'account_id':account_id,
+    #                     'price_unit': appointment.consultations.lst_price
+    #                 }))
+    #                 invoice_data['invoice_line_ids'] = prods_lines
+    #                 invoice_id = invoice_obj.create(invoice_data)
+    #                 inv_id_list.append(invoice_id.id)
+    #                 appointment.write({'inv_id': invoice_id.id, 'validity_status': 'invoiced'})
+    #
+    #         else:
+    #             raise UserError(_('No consultation service is connected with the selected appointments'))
+    #
+    #     imd = self.env['ir.model.data']
+    #     res_id = imd._xmlid_to_res_id('account.view_move_tree')
+    #     res_id_form = imd._xmlid_to_res_id('account.view_move_form')
+    #     result = {
+    #         'name': 'Created invoice',
+    #         'type': 'list',
+    #         'views': [(res_id, 'list'),(res_id_form, 'form')],
+    #         'target': 'current',
+    #         'res_model': 'account.move',
+    #         'type': 'ir.actions.act_window',
+    #     }
+    #     if inv_id_list:
+    #         result['domain'] = "[('id','in',%s)]" % inv_id_list
+    #         result['res_id'] = inv_id_list[0]
+    #     return result
+    # old invoice method commented - new logic below
+
     def create_invoice(self):
         invoice_obj = self.env['account.move']
-        invoice_data = {}
-        prods_lines = []
-        inv_id_list = []
+        inv_ids = []
+
         for appointment in self:
+
             if appointment.state == 'draft':
                 raise UserError(_('The appointment is in Draft State. First Confirm it.'))
-            # if appointment.no_invoice:
-            #     raise UserError(_('The appointment is invoice exempt.'))
+
             if appointment.validity_status == 'invoiced':
-                raise UserError(_('Appointments is already invoiced.'))
-            if appointment.patient.partner_id.id:
-                if appointment.patient.partner_id.property_account_receivable_id.id:
-                    invoice_data['partner_id'] = appointment.patient.partner_id.id
-                    invoice_data['doctor'] = appointment.doctor.name.name
-                    invoice_data['fiscal_position_id'] = appointment.patient.partner_id.property_account_position_id and appointment.patient.partner_id.property_account_position_id.id or False
-                    invoice_data['invoice_payment_term_id'] = appointment.patient.partner_id.property_payment_term_id and appointment.patient.partner_id.property_payment_term_id.id or False
-                    invoice_data['move_type'] = 'out_invoice'
-                else:
-                    raise UserError(_('Account is not added for Patient.'))
-            if appointment.consultations:
-                    account_id = appointment.consultations.product_tmpl_id.property_account_income_id.id
-                    if not account_id:
-                        account_id = appointment.consultations.categ_id.property_account_income_categ_id.id
-                    if not account_id:
-                        raise UserError(_('Account is not added for set for Consultation.'))
-                    prods_lines.append((0, None, {
-                        'product_id': appointment.consultations.id,
-                        'name': appointment.consultations.name,
-                        'quantity': 1,
-                        # 'account_id':account_id,
-                        'price_unit': appointment.consultations.lst_price
-                    }))
-                    invoice_data['invoice_line_ids'] = prods_lines
-                    invoice_id = invoice_obj.create(invoice_data)
-                    inv_id_list.append(invoice_id.id)
-                    appointment.write({'inv_id': invoice_id.id, 'validity_status': 'invoiced'})
-                        
-            else:
-                raise UserError(_('No consultation service is connected with the selected appointments'))
-            
-        imd = self.env['ir.model.data']
-        res_id = imd._xmlid_to_res_id('account.view_move_tree')
-        res_id_form = imd._xmlid_to_res_id('account.view_move_form')
-        result = {
-            'name': 'Created invoice',
-            'type': 'list',
-            'views': [(res_id, 'list'),(res_id_form, 'form')],
-            'target': 'current',
-            'res_model': 'account.move',
+                raise UserError(_('Appointment already invoiced.'))
+
+            partner = appointment.patient.partner_id
+            if not partner:
+                raise UserError(_('Customer not found'))
+
+            if not partner.property_account_receivable_id:
+                raise UserError(_('Account is not set for Patient.'))
+
+            if not appointment.consultations:
+                raise UserError(_('No consultation service is connected'))
+
+            # -----------------------------------
+            # CREATE INVOICE
+            # -----------------------------------
+            invoice = invoice_obj.create({
+                'partner_id': partner.id,
+                'move_type': 'out_invoice',
+                'doctor': appointment.doctor.name.name,
+                'invoice_payment_term_id': partner.property_payment_term_id.id if partner.property_payment_term_id else False,
+                'fiscal_position_id': partner.property_account_position_id.id if partner.property_account_position_id else False,
+            })
+
+            line_vals = []
+
+            # -----------------------------------
+            # ADD CONSULTATION (ONLY ONCE)
+            # -----------------------------------
+            product = appointment.consultations
+
+            account_id = product.property_account_income_id.id or \
+                         product.categ_id.property_account_income_categ_id.id
+
+            if not account_id:
+                raise UserError(_('Account is not set for Consultation'))
+
+            line_vals.append((0, 0, {
+                'product_id': product.id,
+                'name': product.name,
+                'quantity': 1,
+                'price_unit': product.lst_price,
+                'account_id': account_id,
+            }))
+
+            # -----------------------------------
+            # ADD PRESCRIPTION LINES
+            # -----------------------------------
+            pres_lines = self.env['medical.prescription.line'].search([
+                ('appointment_id', '=', appointment.id)
+            ])
+
+            for line in pres_lines:
+                product = line.medicament.product_medicament_id
+
+                if not product:
+                    continue
+
+                account_id = product.property_account_income_id.id or \
+                             product.categ_id.property_account_income_categ_id.id
+
+                if not account_id:
+                    raise UserError(_('No income account for %s') % product.name)
+
+                line_vals.append((0, 0, {
+                    'product_id': product.id,
+                    'name': product.name,
+                    'quantity': line.quantity,
+                    'price_unit': product.lst_price,
+                    'account_id': account_id,
+                }))
+
+            # -----------------------------------
+            # WRITE ALL LINES AT ONCE
+            # -----------------------------------
+            invoice.write({
+                'invoice_line_ids': line_vals
+            })
+
+            # -----------------------------------
+            # UPDATE APPOINTMENT
+            # -----------------------------------
+            appointment.write({
+                'inv_id': invoice.id,
+                'validity_status': 'invoiced'
+            })
+
+            inv_ids.append(invoice.id)
+
+        # -----------------------------------
+        # RETURN ACTION
+        # -----------------------------------
+        return {
             'type': 'ir.actions.act_window',
+            'name': 'Invoices',
+            'res_model': 'account.move',
+            'view_mode': 'tree,form',
+            'domain': [('id', 'in', inv_ids)],
+            'res_id': inv_ids[0] if inv_ids else False,
         }
-        if inv_id_list:
-            result['domain'] = "[('id','in',%s)]" % inv_id_list
-            result['res_id'] = inv_id_list[0]
-        return result    
              
     def action_cancel(self):
         if self.validity_status == 'invoiced':
