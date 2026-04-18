@@ -307,13 +307,11 @@ class MedicalImagingTestRequest(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
-
         for vals in vals_list:
-            # sequence
             if vals.get('name', 'New') == 'New':
                 vals['name'] = self.env['ir.sequence'].next_by_code(
-                    'medical.imaging.test.request'
-                ) or 'New'
+                    'medical.imaging.test.result') or 'New'
+        return super().create(vals_list)
 
         # create records
         records = super().create(vals_list)
