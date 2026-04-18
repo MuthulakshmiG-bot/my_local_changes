@@ -32,6 +32,20 @@
         </record>
 
 
+        <record id="view_partner_form_fix_ref" model="ir.ui.view">
+            <field name="name">res.partner.form.fix.ref</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='ref']" position="attributes">
+                <attribute name="required">0</attribute>
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+        </field>
+</record>
+
     </data>
 </odoo>
 
