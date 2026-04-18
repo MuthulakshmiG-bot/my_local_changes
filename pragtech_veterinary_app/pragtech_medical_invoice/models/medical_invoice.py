@@ -5,6 +5,7 @@ from odoo import api, fields, models, tools, _
 from datetime import datetime
 from dateutil.relativedelta import relativedelta
 from odoo.exceptions import UserError, RedirectWarning, ValidationError
+from odoo.exceptions import UserError
 
 # class MedicalPatient(models.Model):
 #     _name = "medical.patient"
@@ -129,10 +130,11 @@ class MedicalAppointment (models.Model):
     #     return result
     # old invoice method commented - new logic below
 
+
     def create_invoice(self):
-        # IMPORTANT: save everything (one2many + inherits)
+
+        # ensure all UI data saved
         self.env.flush_all()
-        self.env.invalidate_all()
 
         invoice_obj = self.env['account.move']
         inv_ids = []
@@ -140,17 +142,17 @@ class MedicalAppointment (models.Model):
         for appointment in self:
 
             # -----------------------------------
-            # VALIDATIONS
+            # VALIDATION
             # -----------------------------------
             if appointment.state == 'draft':
-                raise UserError('Confirm the appointment first')
+                raise UserError('Confirm appointment first')
 
             if appointment.validity_status == 'invoiced':
                 raise UserError('Already invoiced')
 
             partner = appointment.patient.partner_id
             if not partner:
-                raise UserError('Customer not found')
+                raise UserError('Customer missing')
 
             if not appointment.consultations:
                 raise UserError('Consultation missing')
@@ -160,64 +162,52 @@ class MedicalAppointment (models.Model):
             # -----------------------------------
             # CONSULTATION LINE
             # -----------------------------------
-            consult_product = appointment.consultations
+            consult = appointment.consultations
 
-            account_id = consult_product.property_account_income_id.id or \
-                         consult_product.categ_id.property_account_income_categ_id.id
+            acc_id = consult.property_account_income_id.id or \
+                     consult.categ_id.property_account_income_categ_id.id
 
             line_vals.append((0, 0, {
-                'product_id': consult_product.id,
-                'name': consult_product.name,
+                'product_id': consult.id,
+                'name': consult.name,
                 'quantity': 1,
-                'price_unit': consult_product.lst_price,
-                'account_id': account_id,
+                'price_unit': consult.lst_price,
+                'account_id': acc_id,
             }))
 
             # -----------------------------------
-            # PRESCRIPTION LINES (FINAL SAFE LOGIC)
+            # PRESCRIPTION LINES (KEY LOGIC)
             # -----------------------------------
-            for line in appointment.pres_ids:
+            pres_lines = appointment.pres_ids
 
-                print("==== DEBUG LINE ====")
-                print("LINE ID:", line.id)
+            if pres_lines:
+                for line in pres_lines:
 
-                # ALWAYS use template (safe for _inherits)
-                template = line.template
+                    product = False
 
-                if not template:
-                    print(" TEMPLATE MISSING")
-                    continue
+                    # TRY DIRECT
+                    if line.medicament:
+                        product = line.medicament.product_medicament_id
 
-                medicament = template.medicament
+                    # FALLBACK (_inherits safe)
+                    elif line.template and line.template.medicament:
+                        product = line.template.medicament.product_medicament_id
 
-                if not medicament:
-                    print(" MEDICAMENT MISSING")
-                    continue
+                    # ❌ FINAL CHECK
+                    if not product:
+                        print("❌ Skipping line:", line.id)
+                        continue
 
-                product = medicament.product_medicament_id
-
-                if not product:
-                    print(" PRODUCT MISSING")
-                    continue
-
-                print("✔ PRODUCT FOUND:", product.name)
-
-                account_id = product.property_account_income_id.id or \
+                    acc_id = product.property_account_income_id.id or \
                              product.categ_id.property_account_income_categ_id.id
 
-                line_vals.append((0, 0, {
-                    'product_id': product.id,
-                    'name': product.name,
-                    'quantity': line.quantity,
-                    'price_unit': product.lst_price,
-                    'account_id': account_id,
-                }))
-
-            # -----------------------------------
-            # FINAL CHECK
-            # -----------------------------------
-            if len(line_vals) == 1:
-                raise UserError("No prescription products found")
+                    line_vals.append((0, 0, {
+                        'product_id': product.id,
+                        'name': product.name,
+                        'quantity': line.quantity,
+                        'price_unit': product.lst_price,
+                        'account_id': acc_id,
+                    }))
 
             # -----------------------------------
             # CREATE INVOICE
@@ -225,7 +215,7 @@ class MedicalAppointment (models.Model):
             invoice = invoice_obj.create({
                 'partner_id': partner.id,
                 'move_type': 'out_invoice',
-                'invoice_line_ids': line_vals,
+                'invoice_line_ids': line_vals
             })
 
             appointment.write({
@@ -239,7 +229,7 @@ class MedicalAppointment (models.Model):
             'type': 'ir.actions.act_window',
             'res_model': 'account.move',
             'view_mode': 'form',
-            'res_id': inv_ids[0]
+            'res_id': inv_ids[0] if inv_ids else False,
         }
              
     def action_cancel(self):
