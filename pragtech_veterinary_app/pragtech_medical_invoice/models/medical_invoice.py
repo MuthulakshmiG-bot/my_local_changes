@@ -130,6 +130,9 @@ class MedicalAppointment (models.Model):
     # old invoice method commented - new logic below
 
     def create_invoice(self):
+        # VERY IMPORTANT → ensures unsaved one2many lines are saved
+        self.flush()
+
         invoice_obj = self.env['account.move']
         inv_ids = []
 
@@ -155,11 +158,11 @@ class MedicalAppointment (models.Model):
                 raise UserError(_('No consultation service is connected'))
 
             # -----------------------------------
-            # PREPARE ALL LINES FIRST
+            # PREPARE ALL LINES
             # -----------------------------------
             line_vals = []
 
-            # CONSULTATION
+            # CONSULTATION LINE
             consultation_product = appointment.consultations
 
             account_id = consultation_product.property_account_income_id.id or \
@@ -177,15 +180,14 @@ class MedicalAppointment (models.Model):
             }))
 
             # -----------------------------------
-            # PRESCRIPTION LINES (FIXED HERE)
+            # PRESCRIPTION LINES (MAIN FIX)
             # -----------------------------------
-            pres_lines = appointment.pres_ids  # IMPORTANT FIX
+            pres_lines = appointment.pres_ids  # use one2many
 
             if not pres_lines:
                 raise UserError(_('No prescription lines found'))
 
             for line in pres_lines:
-
                 product = line.medicament.product_medicament_id
 
                 if not product:
@@ -206,7 +208,7 @@ class MedicalAppointment (models.Model):
                 }))
 
             # -----------------------------------
-            # CREATE INVOICE (ONLY ONCE)
+            # CREATE INVOICE
             # -----------------------------------
             invoice = invoice_obj.create({
                 'partner_id': partner.id,
@@ -232,10 +234,9 @@ class MedicalAppointment (models.Model):
         # -----------------------------------
         return {
             'type': 'ir.actions.act_window',
-            'name': 'Invoices',
+            'name': 'Invoice',
             'res_model': 'account.move',
-            'view_mode': 'tree,form',
-            'domain': [('id', 'in', inv_ids)],
+            'view_mode': 'form',
             'res_id': inv_ids[0] if inv_ids else False,
         }
              

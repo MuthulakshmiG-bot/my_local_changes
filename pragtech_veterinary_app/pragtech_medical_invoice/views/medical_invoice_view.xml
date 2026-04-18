@@ -42,14 +42,19 @@
         <field name="inherit_id" ref="pragtech_veterinary_app.medical_appointment_view"/>
         <field name="arch" type="xml">
             <xpath expr="//button[@name='action_cancel']" position="before">
-                <button name="print_prescription" string="Print Prescription" type="object"
+                <button name="print_prescription"
+                        string="Print Prescription"
+                        type="object"
                         invisible="1"/>
-                <button name="view_patient_invoice" string="View Invoice" type="object"
-                        invisible="validity_status  == 'tobe'"
-                        />
-                <button name="create_invoice" string="Create Invoice" type="object"
+                <button name="view_patient_invoice"
+                        string="View Invoice"
+                        type="object"
+                        invisible="validity_status  == 'tobe'"/>
+                <button name="create_invoice"
+                        string="Create Invoice"
+                        type="object"
                         invisible="validity_status  == 'invoiced' or state == 'draft'"
-                        />
+                        context="{'save_before_action': True}"/>
             </xpath>
             <xpath expr="//field[@name='speciality']" position="after">
                 <newline/>
