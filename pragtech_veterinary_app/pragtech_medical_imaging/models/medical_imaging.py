@@ -50,8 +50,8 @@ class MedicalImagingTestRequest(models.Model):
         ('cancel', 'Cancel')], 'State', readonly=True, default='draft')
     comments = fields.Text('Comments')
     urgent = fields.Boolean('Urgent')
-    image_file = fields.Binary('Image', attachment=True)
-    image_filename = fields.Char('Image Filename')
+    
+   
     # images = fields.Many2many(
     #         'ir.attachment',
     #         string='Files',

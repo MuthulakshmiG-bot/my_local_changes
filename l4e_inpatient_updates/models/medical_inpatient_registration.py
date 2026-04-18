@@ -149,3 +149,9 @@ class MedicalAppointment(models.Model):
                 inpatient = self.env['medical.inpatient.registration'].create(inpatient_vals)
                 rec.inpatient_registration_code = inpatient.id
         return res
+
+class MedicalImagingTestRequest(models.Model):
+    _inherit = "medical.imaging.test.request"
+
+    report_file = fields.Binary('Report File', attachment=True)
+    report_filename = fields.Char('Report Filename')

@@ -81,5 +81,30 @@
             </xpath>
         </field>
     </record>
+    <record id="view_medical_appointment_form_imaging_binary" model="ir.ui.view">
+        <field name="name">medical.appointment.form.imaging.binary</field>
+        <field name="model">medical.appointment</field>
+        <field name="inherit_id" ref="pragtech_veterinary_app.medical_invoice_appointment_view_invoice"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@string='Imaging']//field[@name='img_ids']/list/field[@name='test_date']" position="after">
+                <field name="report_filename" column_invisible="1"/>
+                <field name="report_file" filename="report_filename" widget="binary"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_medical_imaging_test_request_form_binary" model="ir.ui.view">
+        <field name="name">medical.imaging.test.request.form.binary</field>
+        <field name="model">medical.imaging.test.request</field>
+        <field name="inherit_id" ref="pragtech_veterinary_app.medical_imaging_test_request_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='test_date']" position="after">
+                <field name="report_file" filename="report_filename" widget="binary"/>
+                <field name="report_filename" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+   
     
 </odoo>
