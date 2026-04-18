@@ -174,12 +174,13 @@ class MedicalAppointment (models.Model):
             # PRESCRIPTION LINES (FINAL SAFE LOGIC)
             # -----------------------------------
             pres_lines = appointment.pres_ids
-
+            print("haiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii")
+            print(pres_lines)
             if pres_lines:
-
+                pres_lines('Product line', pres_lines)
                 for line in pres_lines:
                     product = line.medicament.product_medicament_id
-
+                    print('Product',product)
                     account_id = product.product_tmpl_id.property_account_income_id.id \
                                  or product.categ_id.property_account_income_categ_id.id
 
