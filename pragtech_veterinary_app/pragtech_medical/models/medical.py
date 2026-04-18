@@ -1500,7 +1500,7 @@ class MedicalPrescriptionLine(models.Model):
 
     patient = fields.Many2one('medical.patient', string='Patient', related='appointment_id.patient', store=True)
     doctor = fields.Many2one('medical.physician', 'Prescribing Doctor', help="Physician's Name", related='appointment_id.doctor', store=True)
-    appointment_id = fields.Many2one('medical.appointment', 'Appointment', domain=[('state', '=', 'confirmed')])
+    appointment_id = fields.Many2one('medical.appointment', 'Appointment', domain=[('state', '=', 'confirmed')], store=True)
     price = fields.Float(related='medicament.price', string='Price')
 
     subtotal = fields.Float(compute="_compute_subtotal", store=True)

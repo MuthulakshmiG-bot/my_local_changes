@@ -135,6 +135,9 @@ class MedicalAppointment (models.Model):
 
         for appointment in self:
 
+            # -----------------------------------
+            # VALIDATIONS
+            # -----------------------------------
             if appointment.state == 'draft':
                 raise UserError(_('The appointment is in Draft State. First Confirm it.'))
 
@@ -152,45 +155,37 @@ class MedicalAppointment (models.Model):
                 raise UserError(_('No consultation service is connected'))
 
             # -----------------------------------
-            # CREATE INVOICE
+            # PREPARE ALL LINES FIRST
             # -----------------------------------
-            invoice = invoice_obj.create({
-                'partner_id': partner.id,
-                'move_type': 'out_invoice',
-                'doctor': appointment.doctor.name.name,
-                'invoice_payment_term_id': partner.property_payment_term_id.id if partner.property_payment_term_id else False,
-                'fiscal_position_id': partner.property_account_position_id.id if partner.property_account_position_id else False,
-            })
-
             line_vals = []
 
-            # -----------------------------------
-            # ADD CONSULTATION (ONLY ONCE)
-            # -----------------------------------
-            product = appointment.consultations
+            # CONSULTATION
+            consultation_product = appointment.consultations
 
-            account_id = product.property_account_income_id.id or \
-                         product.categ_id.property_account_income_categ_id.id
+            account_id = consultation_product.property_account_income_id.id or \
+                         consultation_product.categ_id.property_account_income_categ_id.id
 
             if not account_id:
                 raise UserError(_('Account is not set for Consultation'))
 
             line_vals.append((0, 0, {
-                'product_id': product.id,
-                'name': product.name,
+                'product_id': consultation_product.id,
+                'name': consultation_product.name,
                 'quantity': 1,
-                'price_unit': product.lst_price,
+                'price_unit': consultation_product.lst_price,
                 'account_id': account_id,
             }))
 
             # -----------------------------------
-            # ADD PRESCRIPTION LINES
+            # PRESCRIPTION LINES (FIXED HERE)
             # -----------------------------------
-            pres_lines = self.env['medical.prescription.line'].search([
-                ('appointment_id', '=', appointment.id)
-            ])
+            pres_lines = appointment.pres_ids  # IMPORTANT FIX
+
+            if not pres_lines:
+                raise UserError(_('No prescription lines found'))
 
             for line in pres_lines:
+
                 product = line.medicament.product_medicament_id
 
                 if not product:
@@ -211,9 +206,14 @@ class MedicalAppointment (models.Model):
                 }))
 
             # -----------------------------------
-            # WRITE ALL LINES AT ONCE
+            # CREATE INVOICE (ONLY ONCE)
             # -----------------------------------
-            invoice.write({
+            invoice = invoice_obj.create({
+                'partner_id': partner.id,
+                'move_type': 'out_invoice',
+                'doctor': appointment.doctor.name.name,
+                'invoice_payment_term_id': partner.property_payment_term_id.id if partner.property_payment_term_id else False,
+                'fiscal_position_id': partner.property_account_position_id.id if partner.property_account_position_id else False,
                 'invoice_line_ids': line_vals
             })
 
