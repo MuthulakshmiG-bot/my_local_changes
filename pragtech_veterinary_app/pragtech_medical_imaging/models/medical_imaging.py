@@ -59,8 +59,8 @@ class MedicalImagingTestRequest(models.Model):
     #     )
     name = fields.Char('Request', size=128, readonly=True, default=lambda self: _('New'))
     validity_status = fields.Selection([
-        ('invoiced', 'Invoiced'),
-        ('tobe', 'To be Invoiced')], 'Status', default='tobe', copy=False)
+        ('tobe', 'To be Invoiced'),
+        ('invoiced', 'Invoiced'),], 'Status', default='tobe', copy=False)
     invoice_id = fields.Many2one(
         'account.move',
         string='Invoice',
