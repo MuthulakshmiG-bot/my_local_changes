@@ -133,7 +133,7 @@ class MedicalAppointment (models.Model):
 
     def create_invoice(self):
 
-        # ensure all UI data saved
+        # VERY IMPORTANT (save UI + inherits data)
         self.env.flush_all()
 
         invoice_obj = self.env['account.move']
@@ -167,6 +167,9 @@ class MedicalAppointment (models.Model):
             acc_id = consult.property_account_income_id.id or \
                      consult.categ_id.property_account_income_categ_id.id
 
+            if not acc_id:
+                raise UserError('Income account missing for consultation')
+
             line_vals.append((0, 0, {
                 'product_id': consult.id,
                 'name': consult.name,
@@ -176,35 +179,38 @@ class MedicalAppointment (models.Model):
             }))
 
             # -----------------------------------
-            # PRESCRIPTION LINES (KEY LOGIC)
+            # PRESCRIPTION LINES (FINAL SAFE LOGIC)
             # -----------------------------------
             pres_lines = appointment.pres_ids
 
             if pres_lines:
+
                 for line in pres_lines:
 
                     product = False
 
-                    # TRY DIRECT
-                    if line.medicament:
-                        product = line.medicament.product_medicament_id
-
-                    # FALLBACK (_inherits safe)
-                    elif line.template and line.template.medicament:
+                    # ALWAYS USE TEMPLATE (correct for _inherits)
+                    if line.template and line.template.medicament:
                         product = line.template.medicament.product_medicament_id
 
-                    # ❌ FINAL CHECK
+                    # fallback (rare case)
+                    elif hasattr(line, 'medicament') and line.medicament:
+                        product = line.medicament.product_medicament_id
+
                     if not product:
-                        print("❌ Skipping line:", line.id)
+                        # skip only invalid lines
                         continue
 
                     acc_id = product.property_account_income_id.id or \
                              product.categ_id.property_account_income_categ_id.id
 
+                    if not acc_id:
+                        raise UserError(f'Income account missing for {product.name}')
+
                     line_vals.append((0, 0, {
                         'product_id': product.id,
                         'name': product.name,
-                        'quantity': line.quantity,
+                        'quantity': line.quantity or 1,
                         'price_unit': product.lst_price,
                         'account_id': acc_id,
                     }))
@@ -215,9 +221,12 @@ class MedicalAppointment (models.Model):
             invoice = invoice_obj.create({
                 'partner_id': partner.id,
                 'move_type': 'out_invoice',
-                'invoice_line_ids': line_vals
+                'invoice_line_ids': line_vals,
             })
 
+            # -----------------------------------
+            # UPDATE APPOINTMENT
+            # -----------------------------------
             appointment.write({
                 'inv_id': invoice.id,
                 'validity_status': 'invoiced'
