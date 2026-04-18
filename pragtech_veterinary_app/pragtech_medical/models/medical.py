@@ -1539,7 +1539,6 @@ class MedicalPrescriptionLine(models.Model):
         return super().create(vals_list)
 
 # PATIENT VACCINATION INFORMATION
-
 class MedicalVaccination(models.Model):
 
     # @api.constrains('vaccine_expiration_date')
