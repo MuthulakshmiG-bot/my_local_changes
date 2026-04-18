@@ -30,7 +30,6 @@
                                     <field name="dose"/>
                                     <field name="dose_unit_id"/>
                                     <field name="frequency"/>
-                                    
                                 </list>
                             </field>
                         </page>
@@ -99,7 +98,7 @@
         <field name="model">medical.imaging.test.request</field>
         <field name="inherit_id" ref="pragtech_veterinary_app.medical_imaging_test_request_form"/>
         <field name="arch" type="xml">
-            <xpath expr="//field[@name='urgent']" position="after">
+            <xpath expr="//field[@name='physician_id']" position="after">
                 <field name="report_file" filename="report_filename" widget="binary"/>
                 <field name="report_filename" invisible="1"/>
             </xpath>
