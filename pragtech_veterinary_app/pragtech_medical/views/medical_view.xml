@@ -73,6 +73,9 @@
             <field name="model">medical.prescription.line</field>
             <field name="arch" type="xml">
                 <form>
+                    <header>
+                        <button name="action_create_invoice" type="object" string="Create Invoice" class="btn-primary"/>
+                    </header>
                     <sheet>
                         <group>
                             <field name="name"/>

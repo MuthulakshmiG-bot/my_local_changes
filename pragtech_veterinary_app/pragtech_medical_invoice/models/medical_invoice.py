@@ -566,3 +566,124 @@ class PatientPrescriptionOrder (models.Model):
         return True
     
     
+
+class MedicalPrescriptionLine(models.Model):
+    _name = "medical.prescription.line"
+    _inherit = "medical.prescription.line"
+
+    is_invoiced = fields.Boolean(default=False)
+
+    def action_create_invoice(self):
+        self.ensure_one()
+
+        appointment = self.appointment_id
+
+        # -----------------------------------
+        # VALIDATIONS
+        # -----------------------------------
+        if not appointment:
+            raise UserError(_('No appointment linked to this prescription.'))
+
+        if appointment.state == 'done':
+            raise UserError(_('Appointment is completed/closed.'))
+
+        if appointment.state == 'cancel':
+            raise UserError(_('Appointment is cancelled.'))
+
+        if appointment.state != 'confirmed':
+            raise UserError(_('Appointment must be confirmed before invoicing'))
+
+        if not appointment.consultations:
+            raise UserError(_('No consultation product found'))
+
+        if not self.patient.partner_id:
+            raise UserError(_('Customer not found'))
+
+        invoice_obj = self.env['account.move']
+
+        # -----------------------------------
+        # EXISTING OR NEW INVOICE
+        # -----------------------------------
+        if appointment.inv_id:
+            invoice = appointment.inv_id
+
+            if invoice.state != 'draft':
+                raise UserError(_('Invoice not in draft'))
+
+        else:
+            invoice = invoice_obj.create({
+                'partner_id': self.patient.partner_id.id,
+                'move_type': 'out_invoice',
+            })
+
+            appointment.write({'inv_id': invoice.id})
+
+        # -----------------------------------
+        # ADD APPOINTMENT LINE (ONLY ONCE)
+        # -----------------------------------
+        product = appointment.consultations
+
+        already_added = invoice.invoice_line_ids.filtered(
+            lambda l: l.product_id == product
+        )
+
+        if not already_added:
+            account_id = product.property_account_income_id.id or \
+                         product.categ_id.property_account_income_categ_id.id
+
+            if not account_id:
+                raise UserError(_('No income account for consultation'))
+
+            invoice.write({
+                'invoice_line_ids': [(0, 0, {
+                    'product_id': product.id,
+                    'name': product.name,
+                    'quantity': 1,
+                    'price_unit': product.lst_price,
+                    'account_id': account_id,
+                })]
+            })
+
+        # -----------------------------------
+        # GET ALL LINES USING prescription_id
+        # -----------------------------------
+        lines = self.search([
+            ('prescription_id', '=', self.prescription_id)
+        ])
+
+        # -----------------------------------
+        # ADD PRESCRIPTION LINES
+        # -----------------------------------
+        for line in lines:
+
+            product = line.medicament.product_medicament_id
+
+            if not product:
+                continue
+
+            account_id = product.property_account_income_id.id or \
+                         product.categ_id.property_account_income_categ_id.id
+
+            if not account_id:
+                raise UserError(_('No income account for %s') % product.name)
+
+            invoice.write({
+                'invoice_line_ids': [(0, 0, {
+                    'product_id': product.id,
+                    'name': product.name,
+                    'quantity': line.quantity,
+                    'price_unit': product.lst_price,
+                    'account_id': account_id,
+                })]
+            })
+
+        # -----------------------------------
+        # OPEN INVOICE
+        # -----------------------------------
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Invoice',
+            'res_model': 'account.move',
+            'view_mode': 'form',
+            'res_id': invoice.id,
+        }

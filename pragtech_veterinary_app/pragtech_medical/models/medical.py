@@ -1488,6 +1488,7 @@ class MedicalPrescriptionLine(models.Model):
     _description = "Basic prescription object"
     _inherits = {'medical.medication.template': 'template'}
 
+    prescription_id = fields.Char('Prescription ID', default='New', help='Type in the ID of this prescription')
     template = fields.Many2one('medical.medication.template', 'Template ID', required=True, index=True, ondelete="cascade")
     name = fields.Many2one('medical.prescription.order', string='Prescription ID')
     review = fields.Datetime('Review')
@@ -1508,6 +1509,21 @@ class MedicalPrescriptionLine(models.Model):
     def _compute_subtotal(self):
         for rec in self:
             rec.subtotal = rec.price * rec.quantity
+
+    @api.model
+    def create(self, vals):
+        if vals.get('prescription_id', 'New') == 'New':
+            vals['prescription_id'] = self.env['ir.sequence'].next_by_code('medical.prescription') or 'New'
+
+        if vals.get('appointment_id'):
+            existing = self.search([
+                ('appointment_id', '=', vals.get('appointment_id'))
+            ], limit=1)
+
+            if existing:
+                raise ValidationError(_('This appointment already has a prescription!'))
+
+        return super().create(vals)
 
 # PATIENT VACCINATION INFORMATION
 
