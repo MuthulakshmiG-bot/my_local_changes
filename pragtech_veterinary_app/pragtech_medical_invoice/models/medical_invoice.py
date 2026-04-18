@@ -130,17 +130,14 @@ class MedicalAppointment (models.Model):
     # old invoice method commented - new logic below
 
     def create_invoice(self):
-        # VERY IMPORTANT → ensures unsaved one2many lines are saved
-        self.flush()
+        # FIX → flush ALL models (important for _inherits)
+        self.env.flush_all()
 
         invoice_obj = self.env['account.move']
         inv_ids = []
 
         for appointment in self:
 
-            # -----------------------------------
-            # VALIDATIONS
-            # -----------------------------------
             if appointment.state == 'draft':
                 raise UserError(_('The appointment is in Draft State. First Confirm it.'))
 
@@ -151,43 +148,30 @@ class MedicalAppointment (models.Model):
             if not partner:
                 raise UserError(_('Customer not found'))
 
-            if not partner.property_account_receivable_id:
-                raise UserError(_('Account is not set for Patient.'))
-
             if not appointment.consultations:
                 raise UserError(_('No consultation service is connected'))
 
-            # -----------------------------------
-            # PREPARE ALL LINES
-            # -----------------------------------
             line_vals = []
 
-            # CONSULTATION LINE
-            consultation_product = appointment.consultations
-
-            account_id = consultation_product.property_account_income_id.id or \
-                         consultation_product.categ_id.property_account_income_categ_id.id
-
-            if not account_id:
-                raise UserError(_('Account is not set for Consultation'))
+            # CONSULTATION
+            product = appointment.consultations
+            account_id = product.property_account_income_id.id or \
+                         product.categ_id.property_account_income_categ_id.id
 
             line_vals.append((0, 0, {
-                'product_id': consultation_product.id,
-                'name': consultation_product.name,
+                'product_id': product.id,
+                'name': product.name,
                 'quantity': 1,
-                'price_unit': consultation_product.lst_price,
+                'price_unit': product.lst_price,
                 'account_id': account_id,
             }))
 
-            # -----------------------------------
-            # PRESCRIPTION LINES (MAIN FIX)
-            # -----------------------------------
-            pres_lines = appointment.pres_ids  # use one2many
+            # PRESCRIPTION LINES (NOW WILL WORK)
+            for line in appointment.pres_ids:
 
-            if not pres_lines:
-                raise UserError(_('No prescription lines found'))
+                # DEBUG (optional)
+                # print("LINE:", line, "MED:", line.medicament)
 
-            for line in pres_lines:
                 product = line.medicament.product_medicament_id
 
                 if not product:
@@ -195,9 +179,6 @@ class MedicalAppointment (models.Model):
 
                 account_id = product.property_account_income_id.id or \
                              product.categ_id.property_account_income_categ_id.id
-
-                if not account_id:
-                    raise UserError(_('No income account for %s') % product.name)
 
                 line_vals.append((0, 0, {
                     'product_id': product.id,
@@ -207,21 +188,12 @@ class MedicalAppointment (models.Model):
                     'account_id': account_id,
                 }))
 
-            # -----------------------------------
-            # CREATE INVOICE
-            # -----------------------------------
             invoice = invoice_obj.create({
                 'partner_id': partner.id,
                 'move_type': 'out_invoice',
-                'doctor': appointment.doctor.name.name,
-                'invoice_payment_term_id': partner.property_payment_term_id.id if partner.property_payment_term_id else False,
-                'fiscal_position_id': partner.property_account_position_id.id if partner.property_account_position_id else False,
                 'invoice_line_ids': line_vals
             })
 
-            # -----------------------------------
-            # UPDATE APPOINTMENT
-            # -----------------------------------
             appointment.write({
                 'inv_id': invoice.id,
                 'validity_status': 'invoiced'
@@ -229,15 +201,11 @@ class MedicalAppointment (models.Model):
 
             inv_ids.append(invoice.id)
 
-        # -----------------------------------
-        # RETURN ACTION
-        # -----------------------------------
         return {
             'type': 'ir.actions.act_window',
-            'name': 'Invoice',
             'res_model': 'account.move',
             'view_mode': 'form',
-            'res_id': inv_ids[0] if inv_ids else False,
+            'res_id': inv_ids[0]
         }
              
     def action_cancel(self):
