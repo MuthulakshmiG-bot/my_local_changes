@@ -204,8 +204,8 @@ class MedicalAppointment (models.Model):
 
                     line_vals.append((0, 0, {
                         'product_id': product.id,
-                        # 'name': product.name,
-                        'name': appointment.medicament.name,
+                        'name': product.name,
+                        # 'name': appointment.medicament.name,
                         'quantity': line.quantity or 1,
                         'price_unit': product.lst_price,
                         'account_id': acc_id,
