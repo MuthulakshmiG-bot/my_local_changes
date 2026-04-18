@@ -177,7 +177,7 @@ class MedicalAppointment (models.Model):
             print("haiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii")
             print(pres_lines)
             if pres_lines:
-                pres_lines('Product line', pres_lines)
+                # pres_lines('Product line', pres_lines)
                 for line in pres_lines:
                     product = line.medicament.product_medicament_id
                     print('Product',product)
