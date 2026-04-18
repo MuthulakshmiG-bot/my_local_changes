@@ -1511,19 +1511,32 @@ class MedicalPrescriptionLine(models.Model):
             rec.subtotal = rec.price * rec.quantity
 
     @api.model
-    def create(self, vals):
-        if vals.get('prescription_id', 'New') == 'New':
-            vals['prescription_id'] = self.env['ir.sequence'].next_by_code('medical.prescription') or 'New'
+    def create(self, vals_list):
 
-        if vals.get('appointment_id'):
-            existing = self.search([
-                ('appointment_id', '=', vals.get('appointment_id'))
-            ], limit=1)
+        # Ensure always list
+        if isinstance(vals_list, dict):
+            vals_list = [vals_list]
 
-            if existing:
-                raise ValidationError(_('This appointment already has a prescription!'))
+        for vals in vals_list:
 
-        return super().create(vals)
+            # -----------------------------------
+            # SEQUENCE
+            # -----------------------------------
+            if vals.get('prescription_id', 'New') == 'New':
+                vals['prescription_id'] = self.env['ir.sequence'].next_by_code('medical.prescription') or 'New'
+
+            # -----------------------------------
+            # ONE PRESCRIPTION PER APPOINTMENT
+            # -----------------------------------
+            if vals.get('appointment_id'):
+                existing = self.search([
+                    ('appointment_id', '=', vals.get('appointment_id'))
+                ], limit=1)
+
+                if existing:
+                    raise ValidationError(_('This appointment already has a prescription!'))
+
+        return super().create(vals_list)
 
 # PATIENT VACCINATION INFORMATION
 

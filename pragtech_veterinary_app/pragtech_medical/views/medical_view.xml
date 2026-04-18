@@ -57,7 +57,8 @@
             <field name="model">medical.prescription.line</field>
             <field name="arch" type="xml">
                 <list>
-                    <field name="name"/>
+                    <field name="prescription_id"/>
+<!--                    <field name="name"/>-->
                     <field name="patient"/>
                     <field name="doctor"/>
                     <field name="quantity"/>
@@ -78,7 +79,8 @@
                     </header>
                     <sheet>
                         <group>
-                            <field name="name"/>
+                            <field name="prescription_id"/>
+<!--                            <field name="name"/>-->
                             <field name="appointment_id"/>
                             <field name="patient"/>
                             <field name="doctor"/>
@@ -2297,91 +2299,91 @@
 
 
         <!-- Prescription line -->
-        <record model="ir.ui.view" id="medical_prescription_line_view">
-            <field name="name">Prescription Line</field>
-            <field name="model">medical.prescription.line</field>
-            <field name="type">form</field>
-            <field name="arch" type="xml">
-                <form string="Prescription">
-                    <sheet>
-                        <group>
-                            <group>
-                                <field name="medicament" required="1"
-                                       domain="[('qty_available', '>=', 1)]"/>
-                                <field name="allow_substitution"/>
-                                <field name="form"/>
-                                <field name="start_treatment"/>
-                            </group>
-                            <group>
-                                <field name="indication"/>
-                                <field name="prnt"/>
-                                <field name="route"/>
-                                <field name="end_treatment"/>
-                            </group>
-                        </group>
-                        <group col="3" string="Dosage">
-                            <group>
-                                <field name="dose"/>
-                            </group>
-                            <group>
-                                <field name="dose_unit"/>
-                            </group>
-                            <group>
-                                <field name="qty"/>
-                            </group>
-                        </group>
-                        <separator string="Common Dosage"/>
-                        <group>
-                            <group>
-                                <field name="common_dosage"/>
-                            </group>
-                            <group>
-                                <field name="admin_times"/>
-                            </group>
-                        </group>
-                        <separator string="Specific Dosage"/>
-                        <group>
-                            <group>
-                                <field name="frequency"/>
+<!--        <record model="ir.ui.view" id="medical_prescription_line_view">-->
+<!--            <field name="name">Prescription Line</field>-->
+<!--            <field name="model">medical.prescription.line</field>-->
+<!--            <field name="type">form</field>-->
+<!--            <field name="arch" type="xml">-->
+<!--                <form string="Prescription">-->
+<!--                    <sheet>-->
+<!--                        <group>-->
+<!--                            <group>-->
+<!--                                <field name="medicament" required="1"-->
+<!--                                       domain="[('qty_available', '>=', 1)]"/>-->
+<!--                                <field name="allow_substitution"/>-->
+<!--                                <field name="form"/>-->
+<!--                                <field name="start_treatment"/>-->
+<!--                            </group>-->
+<!--                            <group>-->
+<!--                                <field name="indication"/>-->
+<!--                                <field name="prnt"/>-->
+<!--                                <field name="route"/>-->
+<!--                                <field name="end_treatment"/>-->
+<!--                            </group>-->
+<!--                        </group>-->
+<!--                        <group col="3" string="Dosage">-->
+<!--                            <group>-->
+<!--                                <field name="dose"/>-->
+<!--                            </group>-->
+<!--                            <group>-->
+<!--                                <field name="dose_unit"/>-->
+<!--                            </group>-->
+<!--                            <group>-->
+<!--                                <field name="qty"/>-->
+<!--                            </group>-->
+<!--                        </group>-->
+<!--                        <separator string="Common Dosage"/>-->
+<!--                        <group>-->
+<!--                            <group>-->
+<!--                                <field name="common_dosage"/>-->
+<!--                            </group>-->
+<!--                            <group>-->
+<!--                                <field name="admin_times"/>-->
+<!--                            </group>-->
+<!--                        </group>-->
+<!--                        <separator string="Specific Dosage"/>-->
+<!--                        <group>-->
+<!--                            <group>-->
+<!--                                <field name="frequency"/>-->
 
-                                <field name="duration"/>
-                                <field name="review"/>
-                                <field name="refills"/>
-                            </group>
-                            <group>
-                                <field name="frequency_unit"/>
+<!--                                <field name="duration"/>-->
+<!--                                <field name="review"/>-->
+<!--                                <field name="refills"/>-->
+<!--                            </group>-->
+<!--                            <group>-->
+<!--                                <field name="frequency_unit"/>-->
 
-                                <field name="duration_period"/>
-                                <field name="quantity"/>
-                                <field name="short_comment"/>
-                            </group>
-                        </group>
-                    </sheet>
-                </form>
-            </field>
-        </record>
+<!--                                <field name="duration_period"/>-->
+<!--                                <field name="quantity"/>-->
+<!--                                <field name="short_comment"/>-->
+<!--                            </group>-->
+<!--                        </group>-->
+<!--                    </sheet>-->
+<!--                </form>-->
+<!--            </field>-->
+<!--        </record>-->
 
-        <record model="ir.ui.view" id="medical_prescription_line_tree">
-            <field name="name">Prescription Line</field>
-            <field name="model">medical.prescription.line</field>
-            <field name="type">list</field>
-            <field name="arch" type="xml">
-                <list string='Prescription lines'>
-                    <field name="prnt"/>
-                    <field name="medicament"/>
-                    <field name="indication"/>
-                    <field name="dose"/>
-                    <field name="dose_unit"/>
-                    <field name="form"/>
-                    <field name="common_dosage"/>
-                    <field name="quantity"/>
-                    <field name="duration"/>
-                    <field name="duration_period"/>
-                    <field name="allow_substitution"/>
-                    <field name="short_comment"/>
-                </list>
-            </field>
-        </record>
+<!--        <record model="ir.ui.view" id="medical_prescription_line_tree">-->
+<!--            <field name="name">Prescription Line</field>-->
+<!--            <field name="model">medical.prescription.line</field>-->
+<!--            <field name="type">list</field>-->
+<!--            <field name="arch" type="xml">-->
+<!--                <list string='Prescription lines'>-->
+<!--                    <field name="prnt"/>-->
+<!--                    <field name="medicament"/>-->
+<!--                    <field name="indication"/>-->
+<!--                    <field name="dose"/>-->
+<!--                    <field name="dose_unit"/>-->
+<!--                    <field name="form"/>-->
+<!--                    <field name="common_dosage"/>-->
+<!--                    <field name="quantity"/>-->
+<!--                    <field name="duration"/>-->
+<!--                    <field name="duration_period"/>-->
+<!--                    <field name="allow_substitution"/>-->
+<!--                    <field name="short_comment"/>-->
+<!--                </list>-->
+<!--            </field>-->
+<!--        </record>-->
 
 
         <record id="account_invoice_type_form" model="ir.ui.view">
