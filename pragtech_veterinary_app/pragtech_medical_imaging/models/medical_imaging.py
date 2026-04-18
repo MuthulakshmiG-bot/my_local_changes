@@ -51,6 +51,9 @@ class MedicalImagingTestRequest(models.Model):
     comments = fields.Text('Comments')
     urgent = fields.Boolean('Urgent')
     images = fields.One2many('ir.attachment', 'imaging_request_id', 'Images')
+    # ✅ Simple binary field — no ir.attachment needed
+    image_file = fields.Binary('Image', attachment=True)
+    image_filename = fields.Char('Image Filename')
     name = fields.Char('Request', size=128, readonly=True, default=lambda self: _('New'))
     validity_status = fields.Selection([
         ('invoiced', 'Invoiced'),
