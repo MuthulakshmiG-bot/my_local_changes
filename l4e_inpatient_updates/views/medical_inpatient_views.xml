@@ -86,7 +86,7 @@
         <field name="model">medical.appointment</field>
         <field name="inherit_id" ref="pragtech_veterinary_app.medical_invoice_appointment_view_invoice"/>
         <field name="arch" type="xml">
-            <xpath expr="//page[@string='Imaging']//field[@name='img_ids']/list/field[@name='test_date']" position="after">
+            <xpath expr="//field[@name='img_ids']/list/field[@name='test_date']" position="after">
                 <field name="report_filename" column_invisible="1"/>
                 <field name="report_file" filename="report_filename" widget="binary"/>
             </xpath>
