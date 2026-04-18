@@ -131,14 +131,14 @@ class MedicalImagingTestRequest(models.Model):
             # -----------------------------------
             # VALIDATIONS
             # -----------------------------------
-            if request.state == 'draft':
-                raise UserError(_('The request is in Draft State. First Confirm it.'))
+            # if request.state == 'draft':
+            #     raise UserError(_('The request is in Draft State. First Confirm it.'))
 
             if request.validity_status == 'invoiced':
                 raise UserError(_('Imaging request is already invoiced.'))
 
-            if request.no_invoice:
-                raise UserError(_('Imaging request is invoice exempt.'))
+            # if request.no_invoice:
+            #     raise UserError(_('Imaging request is invoice exempt.'))
 
             if request.test_price <= 0:
                 raise UserError(_('Test price should be greater than 0.'))
@@ -162,14 +162,14 @@ class MedicalImagingTestRequest(models.Model):
             # -----------------------------------
             if appointment:
 
-                if appointment.state == 'done':
-                    raise UserError(_('Appointment is completed/closed. Please create a new appointment.'))
+                # if appointment.state == 'done':
+                #     raise UserError(_('Appointment is completed/closed. Please create a new appointment.'))
 
-                if appointment.state == 'cancel':
-                    raise UserError(_('Appointment is cancelled. Please create a new appointment.'))
+                # if appointment.state == 'cancel':
+                #     raise UserError(_('Appointment is cancelled. Please create a new appointment.'))
 
-                if appointment.state != 'confirmed':
-                    raise UserError(_('Appointment must be confirmed before invoicing'))
+                # if appointment.state != 'confirmed':
+                #     raise UserError(_('Appointment must be confirmed before invoicing'))
 
                 if not appointment.consultations:
                     raise UserError(_('No consultation service is connected with the selected appointments'))
@@ -256,42 +256,42 @@ class MedicalImagingTestRequest(models.Model):
         return True
 
 
-    def done(self):
-        image_result = self.env['medical.imaging.test.result']
-        for obj in self:
-            test_id_list = []
-            vals = {
-                'patient_id': self.patient_id.id,
-                'test_date': self.test_date,
-                'physician_id': self.physician_id.id,
-                'test_id': self.test_id.id,
-                'comments': self.comments,
-                'request_id': self.id
-                }
-            test_id = image_result.create(vals)
-            test_id_list.append(test_id.id)
+    # def done(self):
+    #     image_result = self.env['medical.imaging.test.result']
+    #     for obj in self:
+    #         test_id_list = []
+    #         vals = {
+    #             'patient_id': self.patient_id.id,
+    #             'test_date': self.test_date,
+    #             'physician_id': self.physician_id.id,
+    #             'test_id': self.test_id.id,
+    #             'comments': self.comments,
+    #             'request_id': self.id
+    #             }
+    #         test_id = image_result.create(vals)
+    #         test_id_list.append(test_id.id)
             
-        self.write({'state': 'done'})
-        imd = self.env['ir.model.data']
-        res_id = imd._xmlid_to_res_id('medical_imaging_test_result_tree')
-        res_id_form = imd._xmlid_to_res_id('medical_imaging_test_result_form')
-        result = {
-            'name': 'Imaging Request',
-            'type': 'list',
-            'views': [(res_id, 'list'),(res_id_form, 'form')],
-            'target': 'current',
-            'res_model': 'medical.imaging.test.result',
-            'type': 'ir.actions.act_window',
-        }
-        if test_id_list:
-            result['domain'] = "[('id','in',%s)]" % test_id_list
-        return result
+    #     self.write({'state': 'done'})
+    #     imd = self.env['ir.model.data']
+    #     res_id = imd._xmlid_to_res_id('medical_imaging_test_result_tree')
+    #     res_id_form = imd._xmlid_to_res_id('medical_imaging_test_result_form')
+    #     result = {
+    #         'name': 'Imaging Request',
+    #         'type': 'list',
+    #         'views': [(res_id, 'list'),(res_id_form, 'form')],
+    #         'target': 'current',
+    #         'res_model': 'medical.imaging.test.result',
+    #         'type': 'ir.actions.act_window',
+    #     }
+    #     if test_id_list:
+    #         result['domain'] = "[('id','in',%s)]" % test_id_list
+    #     return result
 
-    def confirm(self):
-        self.write({'state': 'confirmed'})
+    # def confirm(self):
+    #     self.write({'state': 'confirmed'})
         
-    def cancel(self):
-        self.write({'state': 'cancel'})
+    # def cancel(self):
+    #     self.write({'state': 'cancel'})
             
     # @api.model
     # def create(self, vals):
