@@ -95,7 +95,10 @@
             <form string="Test Requests">
                 <header>
                    <!-- <button name="confirm" string="Confirm" type="object" invisible="state != 'draft'"/> -->
-                    <button name="create_invoice" string="Create Invoice" type="object" invisible="validity_status != 'invoiced' or invoice_id != False"/>
+                   <button name="create_invoice"
+                           string="Create Invoice"
+                           type="object"
+                           invisible="validity_status != 'tobe'"/>
                     <!-- <button name="done" string="Create Result" type="object" invisible="validity_status != 'invoiced' or state == 'done'"/> -->
                     <!-- <button name="cancel" string="Cancel" type="object" invisible="state != 'draft'"/> -->
                     <field name="validity_status" widget="statusbar" statusbar_visible="tobe,invoiced"/>
