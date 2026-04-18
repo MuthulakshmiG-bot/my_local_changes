@@ -7,15 +7,7 @@ from dateutil.relativedelta import relativedelta
 from odoo.exceptions import UserError, RedirectWarning, ValidationError
 from odoo.exceptions import UserError
 
-# class MedicalPatient(models.Model):
-#     _name = "medical.patient"
-#     _inherit = "medical.patient"
-# 
-#     receivable = fields.Float(related='name.credit','Receivable',help='Total amount this patient owes you',readonly=True,store=True)
-    
 # Add Invoicing information to the Appointment
-
-
 class MedicalAppointment (models.Model):
     _name = "medical.appointment"
     _inherit = "medical.appointment"
@@ -186,30 +178,33 @@ class MedicalAppointment (models.Model):
             if pres_lines:
 
                 for line in pres_lines:
+                    product = line.medicament.product_medicament_id
 
-                    product = False
+                    account_id = product.product_tmpl_id.property_account_income_id.id \
+                                 or product.categ_id.property_account_income_categ_id.id
 
-                    # ALWAYS USE TEMPLATE (correct for _inherits)
-                    if line.template and line.template.medicament:
-                        product = line.template.medicament.product_medicament_id
+                    # # ALWAYS USE TEMPLATE (correct for _inherits)
+                    # if line.template and line.template.medicament:
+                    #     product = line.template.medicament.product_medicament_id
+                    #
+                    # # fallback (rare case)
+                    # elif hasattr(line, 'medicament') and line.medicament:
+                    #     product = line.medicament.product_medicament_id
+                    #
+                    # if not product:
+                    #     # skip only invalid lines
+                    #     continue
 
-                    # fallback (rare case)
-                    elif hasattr(line, 'medicament') and line.medicament:
-                        product = line.medicament.product_medicament_id
+                    # acc_id = product.property_account_income_id.id or \
+                    #          product.categ_id.property_account_income_categ_id.id
 
-                    if not product:
-                        # skip only invalid lines
-                        continue
-
-                    acc_id = product.property_account_income_id.id or \
-                             product.categ_id.property_account_income_categ_id.id
-
-                    if not acc_id:
+                    if not account_id:
                         raise UserError(f'Income account missing for {product.name}')
 
                     line_vals.append((0, 0, {
                         'product_id': product.id,
-                        'name': product.name,
+                        # 'name': product.name,
+                        'name': appointment.test_id.name,
                         'quantity': line.quantity or 1,
                         'price_unit': product.lst_price,
                         'account_id': acc_id,
