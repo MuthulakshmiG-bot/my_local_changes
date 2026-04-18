@@ -50,10 +50,13 @@ class MedicalImagingTestRequest(models.Model):
         ('cancel', 'Cancel')], 'State', readonly=True, default='draft')
     comments = fields.Text('Comments')
     urgent = fields.Boolean('Urgent')
-    images = fields.One2many('ir.attachment', 'imaging_request_id', 'Images')
-    # ✅ Simple binary field — no ir.attachment needed
     image_file = fields.Binary('Image', attachment=True)
     image_filename = fields.Char('Image Filename')
+    # images = fields.Many2many(
+    #         'ir.attachment',
+    #         string='Files',
+    #         domain="[('res_model', '=', 'medical.imaging.test.request')]"
+    #     )
     name = fields.Char('Request', size=128, readonly=True, default=lambda self: _('New'))
     validity_status = fields.Selection([
         ('invoiced', 'Invoiced'),
@@ -255,27 +258,18 @@ class MedicalImagingTestRequest(models.Model):
 
     def done(self):
         image_result = self.env['medical.imaging.test.result']
-        test_id_list = []
-
         for obj in self:
+            test_id_list = []
             vals = {
-                'patient_id': obj.patient_id.id,
-                'test_date': obj.test_date,
-                'physician_id': obj.physician_id.id,
-                'test_id': obj.test_id.id,
-                'comments': obj.comments,
-                'request_id': obj.id,
-            }
+                'patient_id': self.patient_id.id,
+                'test_date': self.test_date,
+                'physician_id': self.physician_id.id,
+                'test_id': self.test_id.id,
+                'comments': self.comments,
+                'request_id': self.id
+                }
             test_id = image_result.create(vals)
             test_id_list.append(test_id.id)
-
-            # ✅ Transfer images from request → result
-            if obj.images:
-                obj.images.write({
-                    'request_attach_id': test_id.id,
-                    'imaging_request_id': False,
-                })
-
             
         self.write({'state': 'done'})
         imd = self.env['ir.model.data']
@@ -310,11 +304,13 @@ class MedicalImagingTestRequest(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
+
         for vals in vals_list:
+            # sequence
             if vals.get('name', 'New') == 'New':
                 vals['name'] = self.env['ir.sequence'].next_by_code(
-                    'medical.imaging.test.result') or 'New'
-        return super().create(vals_list)
+                    'medical.imaging.test.request'
+                ) or 'New'
 
         # create records
         records = super().create(vals_list)
@@ -343,14 +339,14 @@ class MedicalImagingTestResult(models.Model):
     name = fields.Char('Number', size=128, readonly=True, default=lambda self: _('New'))
     images = fields.One2many('ir.attachment', 'request_attach_id', 'Images')
     
-    # ✅ FIXED
-    @api.model_create_multi
-    def create(self, vals_list):
-        for vals in vals_list:
-            if vals.get('name', 'New') == 'New':
-                vals['name'] = self.env['ir.sequence'].next_by_code(
-                    'medical.imaging.test.result') or 'New'
-        return super().create(vals_list)
+    @api.model
+    def create(self, vals):
+        for val in vals:
+
+            if val.get('name', 'New') == 'New':
+                val['name'] = self.env['ir.sequence'].next_by_code('medical.imaging.test.result') or 'New'
+        result = super(MedicalImagingTestResult, self).create(vals)
+        return result
 
 
 class IrAttachment(models.Model):
@@ -361,13 +357,6 @@ class IrAttachment(models.Model):
     _name = "ir.attachment"
     
     request_attach_id = fields.Many2one('medical.imaging.test.result', 'Result')
-    imaging_request_id = fields.Many2one('medical.imaging.test.request', 'Request')
-    
-    @api.model_create_multi
-    def create(self, vals_list):
-        for vals in vals_list:
-            vals['type'] = 'binary'
-        return super().create(vals_list)
     
     def action_complaint(self):
         return{
