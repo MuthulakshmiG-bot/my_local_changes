@@ -130,52 +130,77 @@ class MedicalAppointment (models.Model):
     # old invoice method commented - new logic below
 
     def create_invoice(self):
-        # FIX → flush ALL models (important for _inherits)
+        # IMPORTANT: save everything (one2many + inherits)
         self.env.flush_all()
+        self.env.invalidate_all()
 
         invoice_obj = self.env['account.move']
         inv_ids = []
 
         for appointment in self:
 
+            # -----------------------------------
+            # VALIDATIONS
+            # -----------------------------------
             if appointment.state == 'draft':
-                raise UserError(_('The appointment is in Draft State. First Confirm it.'))
+                raise UserError('Confirm the appointment first')
 
             if appointment.validity_status == 'invoiced':
-                raise UserError(_('Appointment already invoiced.'))
+                raise UserError('Already invoiced')
 
             partner = appointment.patient.partner_id
             if not partner:
-                raise UserError(_('Customer not found'))
+                raise UserError('Customer not found')
 
             if not appointment.consultations:
-                raise UserError(_('No consultation service is connected'))
+                raise UserError('Consultation missing')
 
             line_vals = []
 
-            # CONSULTATION
-            product = appointment.consultations
-            account_id = product.property_account_income_id.id or \
-                         product.categ_id.property_account_income_categ_id.id
+            # -----------------------------------
+            # CONSULTATION LINE
+            # -----------------------------------
+            consult_product = appointment.consultations
+
+            account_id = consult_product.property_account_income_id.id or \
+                         consult_product.categ_id.property_account_income_categ_id.id
 
             line_vals.append((0, 0, {
-                'product_id': product.id,
-                'name': product.name,
+                'product_id': consult_product.id,
+                'name': consult_product.name,
                 'quantity': 1,
-                'price_unit': product.lst_price,
+                'price_unit': consult_product.lst_price,
                 'account_id': account_id,
             }))
 
-            # PRESCRIPTION LINES (NOW WILL WORK)
+            # -----------------------------------
+            # PRESCRIPTION LINES (FINAL SAFE LOGIC)
+            # -----------------------------------
             for line in appointment.pres_ids:
 
-                # DEBUG (optional)
-                # print("LINE:", line, "MED:", line.medicament)
+                print("==== DEBUG LINE ====")
+                print("LINE ID:", line.id)
 
-                product = line.medicament.product_medicament_id
+                # ALWAYS use template (safe for _inherits)
+                template = line.template
+
+                if not template:
+                    print(" TEMPLATE MISSING")
+                    continue
+
+                medicament = template.medicament
+
+                if not medicament:
+                    print(" MEDICAMENT MISSING")
+                    continue
+
+                product = medicament.product_medicament_id
 
                 if not product:
+                    print(" PRODUCT MISSING")
                     continue
+
+                print("✔ PRODUCT FOUND:", product.name)
 
                 account_id = product.property_account_income_id.id or \
                              product.categ_id.property_account_income_categ_id.id
@@ -188,10 +213,19 @@ class MedicalAppointment (models.Model):
                     'account_id': account_id,
                 }))
 
+            # -----------------------------------
+            # FINAL CHECK
+            # -----------------------------------
+            if len(line_vals) == 1:
+                raise UserError("No prescription products found")
+
+            # -----------------------------------
+            # CREATE INVOICE
+            # -----------------------------------
             invoice = invoice_obj.create({
                 'partner_id': partner.id,
                 'move_type': 'out_invoice',
-                'invoice_line_ids': line_vals
+                'invoice_line_ids': line_vals,
             })
 
             appointment.write({
