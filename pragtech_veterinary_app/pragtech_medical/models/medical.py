@@ -1528,13 +1528,13 @@ class MedicalPrescriptionLine(models.Model):
             # -----------------------------------
             # ONE PRESCRIPTION PER APPOINTMENT
             # -----------------------------------
-            if vals.get('appointment_id'):
-                existing = self.search([
-                    ('appointment_id', '=', vals.get('appointment_id'))
-                ], limit=1)
-
-                if existing:
-                    raise ValidationError(_('This appointment already has a prescription!'))
+            # if vals.get('appointment_id'):
+            #     existing = self.search([
+            #         ('appointment_id', '=', vals.get('appointment_id'))
+            #     ], limit=1)
+            #
+            #     if existing:
+            #         raise ValidationError(_('This appointment already has a prescription!'))
 
         return super().create(vals_list)
 

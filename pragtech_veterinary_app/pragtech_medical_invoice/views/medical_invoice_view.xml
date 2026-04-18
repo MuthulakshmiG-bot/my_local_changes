@@ -64,7 +64,7 @@
                     <field name="pres_id1"
                            context="{'default_name':patient, 'physician_id':doctor, 'pid1':name, 'prescription_date':appointment_sdate, 'apt_id':True} "/>
                 </page>
-                <page string="Prescription - Updated">
+                <page string="Medication Details">
                     <field name="pres_ids"
                            context="{
                                    'default_appointment_id': id,
@@ -87,7 +87,7 @@
                         <field name="total_amount" widget="monetary"/>
                     </group>
                 </page>
-                <page string="Imaging">
+                <page string="Imaging Test">
                     <field name="img_ids"
                            context="{
                                    'default_appointment_id': id,
@@ -113,7 +113,7 @@
                         </list>
                     </field>
                 </page>
-                <page string="Laboratory">
+                <page string="Laboratory Test">
                     <field name="lab_ids"
                            context="{
                                    'default_appointment_id': id,

@@ -285,7 +285,9 @@
                         <separator string="Information"/>
                         <notebook>
                             <page string="Info">
-                                <field nolabel="1" name="comments"/>
+                                <field nolabel="1"
+                                       name="comments"
+                                       placeholder="Enter notes here... (e.g., Doctor not available, multiple patients waiting, precautions, special instructions)"/>
                             </page>
                         </notebook>
                     </sheet>
