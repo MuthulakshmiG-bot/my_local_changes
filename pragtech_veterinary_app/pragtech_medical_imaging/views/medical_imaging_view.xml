@@ -94,27 +94,31 @@
         <field name="arch" type="xml">
             <form string="Test Requests">
                 <header>
-                    <button name="confirm" string="Confirm" type="object" invisible="state != 'draft'"/>
-                    <button name="create_invoice" string="Create Invoice" type="object" invisible="state != 'confirmed' or invoice_id != False"/>
-                    <button name="done" string="Create Result" type="object" invisible="validity_status != 'invoiced' or state == 'done'"/>
-                    <button name="cancel" string="Cancel" type="object" invisible="state != 'draft'"/>
-                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,done"/>
+                   <!-- <button name="confirm" string="Confirm" type="object" invisible="state != 'draft'"/> -->
+                    <button name="create_invoice" string="Create Invoice" type="object" invisible="validity_status != 'invoiced' or invoice_id != False"/>
+                    <!-- <button name="done" string="Create Result" type="object" invisible="validity_status != 'invoiced' or state == 'done'"/> -->
+                    <!-- <button name="cancel" string="Cancel" type="object" invisible="state != 'draft'"/> -->
+                    <field name="validity_status" widget="statusbar" statusbar_visible="tobe,invoiced"/>
                 </header>
                 <sheet>
                     <group>
                         <group>
-                            <field name="name"/>
+                            <field name="name" string="IMG ID"/>
                             <field name="test_id"/>
-                            <field name="no_invoice"/>
+                            <field name="urgent"/>
+                            <!-- <field name="no_invoice"/> -->
                             <field name="appointment_id"/>
-                            <field name="invoice_id" readonly="1"/>
+                            <field name="test_price"/>
+                            
+                            
                         </group>
                         <group>
                             <field name="test_date"/>
-                            <field name="test_price"/>
+                    
                             <field name="patient_id"/>
                             <field name="physician_id"/>
-                            <field name="urgent"/>
+                            
+                            <field name="invoice_id" readonly="1"/>
                             
                         </group>
                     </group>
