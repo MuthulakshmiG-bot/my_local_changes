@@ -73,7 +73,6 @@
                     <field name="pres_ids"
                            context="{
                                    'default_appointment_id': id,
-                                   'default_doctor': doctor
                                }">
                         <list editable="bottom">
                             <field name="appointment_id" readonly="1"/>

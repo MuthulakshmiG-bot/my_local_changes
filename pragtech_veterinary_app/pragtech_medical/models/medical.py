@@ -1512,31 +1512,25 @@ class MedicalPrescriptionLine(models.Model):
 
     @api.model
     def create(self, vals_list):
-
-        # Ensure always list
         if isinstance(vals_list, dict):
             vals_list = [vals_list]
-
         for vals in vals_list:
 
             # -----------------------------------
-            # SEQUENCE
+            # FORCE APPOINTMENT (CRITICAL)
             # -----------------------------------
-            if vals.get('prescription_id', 'New') == 'New':
+            if not vals.get('appointment_id'):
+                appointment_id = self.env.context.get('default_appointment_id')
+                if appointment_id:
+                    vals['appointment_id'] = appointment_id
+            # ----------------------------------
+            # SEQUENCE FIX
+            # -----------------------------------
+            if not vals.get('prescription_id') or vals.get('prescription_id') == 'New':
                 vals['prescription_id'] = self.env['ir.sequence'].next_by_code('medical.prescription') or 'New'
 
-            # -----------------------------------
-            # ONE PRESCRIPTION PER APPOINTMENT
-            # -----------------------------------
-            # if vals.get('appointment_id'):
-            #     existing = self.search([
-            #         ('appointment_id', '=', vals.get('appointment_id'))
-            #     ], limit=1)
-            #
-            #     if existing:
-            #         raise ValidationError(_('This appointment already has a prescription!'))
-
-        return super().create(vals_list)
+        records = super().create(vals_list)
+        return records
 
 # PATIENT VACCINATION INFORMATION
 class MedicalVaccination(models.Model):
