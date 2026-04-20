@@ -2514,12 +2514,12 @@
 
         <!-- Action to generate a new prescription -->
 
-        <!-- <record model="ir.actions.act_window" id="medical_action_prescription">
+        <record model="ir.actions.act_window" id="medical_action_prescription">
             <field name="name">Prescriptions</field>
             <field name="type">ir.actions.act_window</field>
             <field name="res_model">medical.prescription.order</field>
             <field name="view_id" ref="medical_prescription_tree"/>
-        </record> -->
+        </record>
 
         <record id="medical_prescription_doctor_rule" model="ir.rule">
             <field name="name">Doctor Own Prescriptions</field>
