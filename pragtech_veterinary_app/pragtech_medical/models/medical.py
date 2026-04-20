@@ -584,14 +584,27 @@ class MedicalPatient(models.Model):
                 result.append((partner.id, name))
         return result
 
+    # @api.model
+    # def name_create(self, name):
+    #     partner_id = self.env['res.partner'].sudo().create({
+    #         'name': name,
+    #         'is_patient': True,
+    #         'is_person': True})
+    #     medical_partner_id = self.create({'name': partner_id.id})
+    #     return [(self.id)]
     @api.model
     def name_create(self, name):
-        partner_id = self.env['res.partner'].sudo().create({
+        partner = self.env['res.partner'].sudo().create({
             'name': name,
             'is_patient': True,
-            'is_person': True})
-        medical_partner_id = self.create({'name': partner_id.id})
-        return [(self.id)]
+            'is_person': True
+        })
+
+        patient = self.create({
+            'partner_id': partner.id
+        })
+
+        return patient.name_get()[0]
 
     # @api.model
     # def create(self, vals):
