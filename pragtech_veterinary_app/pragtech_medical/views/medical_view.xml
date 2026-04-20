@@ -25,7 +25,7 @@
 <!--Prescription Line-->
 
         <record id="action_medical_prescription_line" model="ir.actions.act_window">
-            <field name="name">Prescription Lines</field>
+            <field name="name">Prescriptions</field>
             <field name="res_model">medical.prescription.line</field>
             <field name="view_mode">list,form</field>
             <!-- Specify exact views -->
@@ -45,7 +45,7 @@
         </record>
 
         <menuitem
-            name="Prescription Lines"
+            name="Prescriptions"
             id="medical_prescription_line_menu"
             parent="medical_prescription_menu"
             action="action_medical_prescription_line"
@@ -93,10 +93,9 @@
                                 <field name="price"/>
                                 <field name="subtotal"/>
                             </group>
-<!--                            <group>-->
-                                <field name="short_comment"/>
-<!--                                <field name="prnt"/>-->
-<!--                            </group>-->
+                        </group>
+                        <group>
+                            <field name="short_comment"/>
                         </group>
                     </sheet>
                 </form>
@@ -2534,8 +2533,8 @@
 
 
         <!-- Menu entry, under Patients -->
-        <menuitem action="medical_action_prescription" id="medical_conf_prescription"
-                  parent="medical_prescription_menu" sequence="1"/>
+<!--        <menuitem action="medical_action_prescription" id="medical_conf_prescription"-->
+<!--                  parent="medical_prescription_menu" sequence="1"/>-->
 
 
         <!-- Prescription Order Shorctut -->

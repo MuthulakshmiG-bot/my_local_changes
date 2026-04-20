@@ -239,7 +239,7 @@ async getLabRequest() {
         datas.textContent = data
         // this.state.lab_test.value = data;
     } catch (error) {
-        console.error('Error fetching lab requests:', error);
+        console.error('Error fetching :', error);
     }
 }
 

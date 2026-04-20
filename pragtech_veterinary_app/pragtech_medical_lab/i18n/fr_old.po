@@ -362,7 +362,7 @@ msgstr "Frais de dépistage du frottis"
 #. module: medical_lab
 #: model:ir.actions.act_window,name:medical_lab.medical_action_lab_test_request
 #: model:ir.ui.menu,name:medical_lab.medical_labtest_request
-msgid "Lab Requests"
+msgid ""
 msgstr "Demande de test"
 
 #. module: medical_lab

@@ -59,7 +59,7 @@
 
     <menuitem action="medical_action_lab_unit" id="medical_labtest_unit" parent="medical_conf_laboratory"/>
 
-    <!-- lab requests -->
+    <!--  -->
     <record model="ir.ui.view" id="medical_lab_test_request_form">
         <field name="name">Lab Test Requests</field>
         <field name="model">medical.patient.lab.test</field>
@@ -141,27 +141,27 @@
     </record>
 
     <record model="ir.actions.act_window" id="medical_action_lab_test_request">
-        <field name="name">All Lab Requests</field>
+        <field name="name">All </field>
         <field name="type">ir.actions.act_window</field>
         <field name="res_model">medical.patient.lab.test</field>
         <field name="view_mode">list,form</field>
     </record>
 
-    <menuitem name="Lab Requests" id="medical_labtest_request_menu" parent="medical_laboratory_menu"/>
+<!--    <menuitem name="" id="medical_labtest_request_menu" parent="medical_laboratory_menu"/>-->
 
     <menuitem action="medical_action_lab_test_request" id="medical_labtest_request12"
-              parent="medical_labtest_request_menu"/>
+              parent="medical_laboratory_menu"/>
 
-    <record model="ir.actions.act_window" id="medical_action_draft_lab_test_request">
-        <field name="name">Draft Requests</field>
-        <field name="type">ir.actions.act_window</field>
-        <field name="res_model">medical.patient.lab.test</field>
-        <field name="view_mode">list,form</field>
-        <field name="domain">[('state','=','draft')]</field>
-    </record>
+<!--    <record model="ir.actions.act_window" id="medical_action_draft_lab_test_request">-->
+<!--        <field name="name">Draft Requests</field>-->
+<!--        <field name="type">ir.actions.act_window</field>-->
+<!--        <field name="res_model">medical.patient.lab.test</field>-->
+<!--        <field name="view_mode">list,form</field>-->
+<!--        <field name="domain">[('state','=','draft')]</field>-->
+<!--    </record>-->
 
-    <menuitem action="medical_action_draft_lab_test_request" id="medical_draft_labtest_request"
-              parent="medical_labtest_request_menu"/>
+<!--    <menuitem action="medical_action_draft_lab_test_request" id="medical_draft_labtest_request"-->
+<!--              parent="medical_labtest_request_menu"/>-->
 
     <record model="ir.actions.act_window" id="medical_action_today_draft_lab_test_request">
         <field name="name">Today's Draft Requests</field>
