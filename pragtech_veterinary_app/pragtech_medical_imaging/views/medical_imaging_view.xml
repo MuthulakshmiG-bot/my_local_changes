@@ -112,27 +112,16 @@
                             <!-- <field name="no_invoice"/> -->
                             <field name="appointment_id"/>
                             <field name="test_price"/>
-                            
-                            
                         </group>
                         <group>
                             <field name="test_date"/>
-                    
                             <field name="patient_id"/>
                             <field name="physician_id"/>
-                            
                             <field name="invoice_id" readonly="1"/>
-                            
                         </group>
                     </group>
                     <group>
                         <field name="comments"/>
-                    </group>
-                    
-                    <group>
-                        <group>
-                            <field name="validity_status" readonly="1"/>
-                        </group>
                     </group>
                 </sheet>
             </form>
@@ -152,66 +141,64 @@
                 <field name="physician_id"/>
                 <field name="urgent"/>
                 <field name="state"/>
-                                      
-                
             </list>
         </field>
     </record>
 
     <record model="ir.actions.act_window" id="action_medical_imaging_test_request">
-        <field name="name">All Requests</field>
+        <field name="name">Imaging Test</field>
         <field name="type">ir.actions.act_window</field>
         <field name="res_model">medical.imaging.test.request</field>
         <field name="view_mode">list,form</field>
     </record>
-    <menuitem id="main_menu_medical_imaging_test_request" name="Imaging Test Requests" parent="medical_imaging_menu"/>
+<!--    <menuitem id="main_menu_medical_imaging_test_request" name="Imaging Test Requests" parent="medical_imaging_menu"/>-->
     <menuitem action="action_medical_imaging_test_request" id="menu_medical_imaging_test_request"
-              parent="main_menu_medical_imaging_test_request"/>
+              parent="medical_imaging_menu"/>
 
-    <record model="ir.actions.act_window" id="action_medical_imaging_test_request_draft">
-        <field name="name">Draft Requests</field>
-        <field name="type">ir.actions.act_window</field>
-        <field name="res_model">medical.imaging.test.request</field>
-        <field name="view_mode">list,form</field>
-        <field name="domain">[('state','=','draft')]</field>
-    </record>
+<!--    <record model="ir.actions.act_window" id="action_medical_imaging_test_request_draft">-->
+<!--        <field name="name">Draft Requests</field>-->
+<!--        <field name="type">ir.actions.act_window</field>-->
+<!--        <field name="res_model">medical.imaging.test.request</field>-->
+<!--        <field name="view_mode">list,form</field>-->
+<!--        <field name="domain">[('state','=','draft')]</field>-->
+<!--    </record>-->
 
-    <menuitem action="action_medical_imaging_test_request_draft" id="menu_action_medical_imaging_test_request_draft"
-              parent="main_menu_medical_imaging_test_request"/>
+<!--    <menuitem action="action_medical_imaging_test_request_draft" id="menu_action_medical_imaging_test_request_draft"-->
+<!--              parent="main_menu_medical_imaging_test_request"/>-->
 
 
-    <record model="ir.actions.act_window" id="action_medical_imaging_test_request_requested">
-        <field name="name">Confirm Request</field>
-        <field name="type">ir.actions.act_window</field>
-        <field name="res_model">medical.imaging.test.request</field>
-        <field name="view_mode">list,form</field>
-        <field name="domain">[('state','=','confirmed')]</field>
-    </record>
+<!--    <record model="ir.actions.act_window" id="action_medical_imaging_test_request_requested">-->
+<!--        <field name="name">Confirm Request</field>-->
+<!--        <field name="type">ir.actions.act_window</field>-->
+<!--        <field name="res_model">medical.imaging.test.request</field>-->
+<!--        <field name="view_mode">list,form</field>-->
+<!--        <field name="domain">[('state','=','confirmed')]</field>-->
+<!--    </record>-->
 
-    <menuitem action="action_medical_imaging_test_request_requested"
-              id="menu_action_medical_imaging_test_request_requested" parent="main_menu_medical_imaging_test_request"/>
+<!--    <menuitem action="action_medical_imaging_test_request_requested"-->
+<!--              id="menu_action_medical_imaging_test_request_requested" parent="main_menu_medical_imaging_test_request"/>-->
 
-    <record model="ir.actions.act_window" id="action_medical_imaging_test_request_done">
-        <field name="name">Processed Request</field>
-        <field name="type">ir.actions.act_window</field>
-        <field name="res_model">medical.imaging.test.request</field>
-        <field name="view_mode">list,form</field>
-        <field name="domain">[('state','=','done')]</field>
-    </record>
+<!--    <record model="ir.actions.act_window" id="action_medical_imaging_test_request_done">-->
+<!--        <field name="name">Processed Request</field>-->
+<!--        <field name="type">ir.actions.act_window</field>-->
+<!--        <field name="res_model">medical.imaging.test.request</field>-->
+<!--        <field name="view_mode">list,form</field>-->
+<!--        <field name="domain">[('state','=','done')]</field>-->
+<!--    </record>-->
 
-    <menuitem action="action_medical_imaging_test_request_done" id="menu_medical_imaging_test_request_done"
-              parent="main_menu_medical_imaging_test_request"/>
+<!--    <menuitem action="action_medical_imaging_test_request_done" id="menu_medical_imaging_test_request_done"-->
+<!--              parent="main_menu_medical_imaging_test_request"/>-->
 
-    <record model="ir.actions.act_window" id="action_medical_imaging_test_request_cancel">
-        <field name="name">Cancel Request</field>
-        <field name="type">ir.actions.act_window</field>
-        <field name="res_model">medical.imaging.test.request</field>
-        <field name="view_mode">list,form</field>
-        <field name="domain">[('state','=','cancel')]</field>
-    </record>
+<!--    <record model="ir.actions.act_window" id="action_medical_imaging_test_request_cancel">-->
+<!--        <field name="name">Cancel Request</field>-->
+<!--        <field name="type">ir.actions.act_window</field>-->
+<!--        <field name="res_model">medical.imaging.test.request</field>-->
+<!--        <field name="view_mode">list,form</field>-->
+<!--        <field name="domain">[('state','=','cancel')]</field>-->
+<!--    </record>-->
 
-    <menuitem action="action_medical_imaging_test_request_cancel" id="menu_action_medical_imaging_test_request_cancel"
-              parent="main_menu_medical_imaging_test_request"/>
+<!--    <menuitem action="action_medical_imaging_test_request_cancel" id="menu_action_medical_imaging_test_request_cancel"-->
+<!--              parent="main_menu_medical_imaging_test_request"/>-->
 
 
     <record model="ir.ui.view" id="medical_imaging_test_result_form">
@@ -276,7 +263,7 @@
         <field name="view_mode">list,form</field>
     </record>
 
-    <menuitem action="action_medical_imaging_test_result" id="menu_medical_imaging_test_result"
-              parent="medical_imaging_menu"/>
+<!--    <menuitem action="action_medical_imaging_test_result" id="menu_medical_imaging_test_result"-->
+<!--              parent="medical_imaging_menu"/>-->
 </data>
 </odoo>
