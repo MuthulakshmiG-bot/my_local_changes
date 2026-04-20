@@ -84,6 +84,40 @@
                         <field name="urgent"/>
                     </group>
                 </group>
+                <notebook>
+                <page string="Test Cases">
+                    <field name="critearea" colspan="4" nolabel="1">
+                        <list string="Test Cases" colors="red:warning">
+                            <field name="sequence"/>
+                            <field name="warning"/>
+                            <field name="excluded"/>
+                            <field name="name"/>
+                            <field name="lower_limit"/>
+                            <field name="upper_limit"/>
+                            <field name="units"/>
+                            <field name="remark"/>
+                            <field name="result"/>
+                        </list>
+                        <form string="Test Cases">
+                            <group>
+                                <group>
+                                    <field name="sequence"/>
+                                    <field name="warning"/>
+                                    <field name="lower_limit"/>
+                                    <field name="units"/>
+                                    <field name="remark"/>
+                                </group>
+                                <group>
+                                    <field name="name"/>
+                                    <field name="excluded"/>
+                                    <field name="upper_limit"/>
+                                    <field name="result"/>
+                                </group>
+                            </group>
+                        </form>
+                    </field>
+                </page>
+            </notebook>
             </form>
         </field>
     </record>
