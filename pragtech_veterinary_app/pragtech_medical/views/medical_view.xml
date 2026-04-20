@@ -2441,7 +2441,7 @@
         <!--    </record>-->
 
         <!-- Prescription -->
-        <record model="ir.ui.view" id="medical_prescription_view">
+        <!-- <record model="ir.ui.view" id="medical_prescription_view">
             <field name="name">Prescription</field>
             <field name="model">medical.prescription.order</field>
             <field name="type">form</field>
@@ -2492,7 +2492,7 @@
                     <field name="prescription_date"/>
                 </list>
             </field>
-        </record>
+        </record> -->
 
 
         <record id="view_medical_prescription_filter" model="ir.ui.view">
