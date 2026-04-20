@@ -84,7 +84,7 @@
                         <field name="urgent"/>
                     </group>
                 </group>
-                <!-- <notebook>
+                <notebook>
                 <page string="Test Cases">
                     <field name="critearea" colspan="4" nolabel="1">
                         <list string="Test Cases" colors="red:warning">
@@ -117,7 +117,7 @@
                         </form>
                     </field>
                 </page>
-            </notebook> -->
+            </notebook>
             </form>
         </field>
     </record>
