@@ -6,7 +6,7 @@
         <menuitem name="Configuration" id="medical_conf_menu" parent="medical_menu" sequence="12"/>
         <menuitem name="Appointments" id="medical_appointment_menu" parent="medical_menu" sequence="2"/>
         <menuitem name="Patients" id="medical_patients_menu" parent="medical_menu" sequence="2"/>
-        <menuitem name="Prescriptions" id="medical_prescription_menu" parent="medical_menu" sequence="3"/>
+        <!-- <menuitem name="Prescriptions" id="medical_prescription_menu" parent="medical_menu" sequence="3"/> -->
         <menuitem name="Diseases" id="medical_conf_pathology" parent="medical_conf_menu" sequence="3"/>
         <menuitem name="Medical Procedures" id="medical_conf_procedure" parent="medical_conf_menu"
                   sequence="4"/>
