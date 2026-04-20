@@ -494,10 +494,10 @@
                             <label for="indications"/>
                             <field name="indications" colspan="4"/>
                         </page>
-                        <page string="Presentation">
+                        <!-- <page string="Presentation">
                             <label for="presentation"/>
                             <field name="presentation"/>
-                        </page>
+                        </page> -->
                         <page string="Composition">
                             <label for="composition"/>
                             <field name="composition"/>
@@ -2441,7 +2441,7 @@
         <!--    </record>-->
 
         <!-- Prescription -->
-        <!-- <record model="ir.ui.view" id="medical_prescription_view">
+        <record model="ir.ui.view" id="medical_prescription_view">
             <field name="name">Prescription</field>
             <field name="model">medical.prescription.order</field>
             <field name="type">form</field>
@@ -2492,10 +2492,10 @@
                     <field name="prescription_date"/>
                 </list>
             </field>
-        </record> -->
+        </record>
 
 
-        <!-- <record id="view_medical_prescription_filter" model="ir.ui.view">
+        <record id="view_medical_prescription_filter" model="ir.ui.view">
             <field name="name">medical.prescription.select</field>
             <field name="model">medical.prescription.order</field>
             <field name="type">search</field>
@@ -2509,17 +2509,17 @@
                     <field name="pharmacy"/>
                 </search>
             </field>
-        </record> -->
+        </record>
 
 
         <!-- Action to generate a new prescription -->
 
-        <!-- <record model="ir.actions.act_window" id="medical_action_prescription">
+        <record model="ir.actions.act_window" id="medical_action_prescription">
             <field name="name">Prescriptions</field>
             <field name="type">ir.actions.act_window</field>
             <field name="res_model">medical.prescription.order</field>
             <field name="view_id" ref="medical_prescription_tree"/>
-        </record> -->
+        </record>
 
         <record id="medical_prescription_doctor_rule" model="ir.rule">
             <field name="name">Doctor Own Prescriptions</field>
