@@ -593,13 +593,24 @@ class MedicalPatient(models.Model):
         medical_partner_id = self.create({'name': partner_id.id})
         return [(self.id)]
 
+    # @api.model
+    # def create(self, vals):
+    #     for val in vals:
+    #         if val.get('patient_id', 'New') == 'New':
+    #             val['patient_id'] = self.env['ir.sequence'].next_by_code('medical.patient') or 'New'
+    #     result = super(MedicalPatient, self).create(vals)
+    #     return result
+
     @api.model
     def create(self, vals):
+        if isinstance(vals, dict):
+            vals = [vals]
+
         for val in vals:
-            if val.get('patient_id', 'New') == 'New':
+            if val.get('patient_id') == 'New':
                 val['patient_id'] = self.env['ir.sequence'].next_by_code('medical.patient') or 'New'
-        result = super(MedicalPatient, self).create(vals)
-        return result
+
+        return super(MedicalPatient, self).create(vals)
     
     
 
