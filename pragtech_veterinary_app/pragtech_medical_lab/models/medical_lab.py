@@ -86,6 +86,7 @@ class MedicalTestCritearea(models.Model):
     units = fields.Many2one('medical.lab.test.units', 'Units')
     test_type_id = fields.Many2one('medical.test_type', 'Test type')
     medical_lab_id = fields.Many2one('medical.lab', 'Test Cases')
+    medical_lab_test_id = fields.Many2one('medical.patient.lab.test', 'Lab Test')
     sequence = fields.Integer('Sequence', default=1)
 
     @api.onchange('lower_limit', 'upper_limit', 'result')
@@ -116,6 +117,7 @@ class MedicalPatientLabTest(models.Model):
     request = fields.Char('Request', readonly=True, default=lambda self: _('New'))
     urgent = fields.Boolean('Urgent')
     appointment_id = fields.Many2one('medical.appointment', 'Appointment')
+    medical_test_lab = fields.One2many('medical_test.critearea', 'medical_lab_test_id', 'Lab Test')
     owner_name = fields.Many2one('res.partner', 'Owner Name', related="patient_id.current_address", store=True)
 
 

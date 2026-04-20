@@ -86,7 +86,7 @@
                 </group>
                 <notebook>
                 <page string="Test Cases">
-                    <field name="critearea" colspan="4" nolabel="1">
+                    <field name="medical_test_lab" colspan="4" nolabel="1">
                         <list string="Test Cases" colors="red:warning">
                             <field name="sequence"/>
                             <field name="warning"/>
