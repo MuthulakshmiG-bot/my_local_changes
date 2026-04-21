@@ -131,7 +131,7 @@ Veterinary Medical Management
         'pragtech_medical_veterinary/security/ir.model.access.csv',
 
         # For Grooming
-        'pragtech_medical_veterinary/vet_grooming/security/ir.model.access.csv',
+        'vet_grooming/security/ir.model.access.csv',
         'pragtech_medical_veterinary/vet_grooming/views/grooming_views.xml',
     ],
      'assets': {
