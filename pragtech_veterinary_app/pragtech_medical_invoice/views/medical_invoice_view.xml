@@ -89,7 +89,7 @@
                             <field name="price"/>
                             <field name="common_dosage"/>
                             <field name="short_comment"/>
-                            <button name="action_create_invoice" type="object" string="Create Invoice" class="btn-primary"/>
+<!--                            <button name="action_create_invoice" type="object" string="Create Invoice" class="btn-primary"/>-->
                         </list>
                     </field>
                     <group class="oe_subtotal_footer oe_right">

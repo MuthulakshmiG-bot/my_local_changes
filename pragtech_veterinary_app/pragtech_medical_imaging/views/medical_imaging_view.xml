@@ -157,19 +157,10 @@
 
 
     <record id="medical_imaging_test_request_doctor_rule" model="ir.rule">
-        <field name="name">Doctor Own Imaging Test Requests</field>
+        <field name="name">Doctor Own Imaging Test</field>
         <field name="model_id" ref="model_medical_imaging_test_request"/>
-
-        <!-- FIXED DOMAIN -->
-        <field name="domain_force">
-            ['|',
-             ('physician_id', '=', False),
-             ('physician_id.res_partner_physician_id.user_id', '=', user.id)
-            ]
-        </field>
-
+        <field name="domain_force">[('physician_id.res_partner_physician_id', '=', user.partner_id)]</field>
         <field name="groups" eval="[(4, ref('pragtech_veterinary_app.group_medical_doctor'))]"/>
-
         <field name="perm_read" eval="1"/>
         <field name="perm_write" eval="1"/>
         <field name="perm_create" eval="1"/>
@@ -278,7 +269,7 @@
     </record>
 
     <record model="ir.actions.act_window" id="action_medical_imaging_test_result">
-        <field name="name">Imaging Test Result</field>
+        <field name="name">Imaging Test</field>
         <field name="type">ir.actions.act_window</field>
         <field name="res_model">medical.imaging.test.result</field>
         <field name="view_mode">list,form</field>
