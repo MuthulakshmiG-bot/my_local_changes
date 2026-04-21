@@ -50,9 +50,9 @@
 
             <!-- ✅ IMPORTANT DOMAIN -->
             <field name="domain_force">
-                ['|',
-                 ('doctor', '=', False),
-                 ('doctor.res_partner_physician_id.user_id', '=', user.id)
+               ['|',
+                 ('appointment_id', '=', False),
+                 ('appointment_id.doctor.res_partner_physician_id.user_id', '=', user.id)
                 ]
             </field>
 
