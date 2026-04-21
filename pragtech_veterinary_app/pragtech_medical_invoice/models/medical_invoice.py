@@ -262,8 +262,8 @@ class MedicalPatientLabTest (models.Model):
             # -----------------------------------
             # VALIDATIONS
             # -----------------------------------
-            if lab.state == 'draft':
-                raise UserError(_('The lab test is in Draft State. First Confirm it.'))
+            # if lab.state == 'draft':
+            #     raise UserError(_('The lab test is in Draft State. First Confirm it.'))
 
             # if lab.no_invoice:
             #     raise UserError(_('The lab test is invoice exempt.'))
