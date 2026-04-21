@@ -80,9 +80,9 @@
                                    'default_appointment_id': id,
                                }">
                         <list editable="bottom">
-                            <field name="appointment_id" readonly="1"/>
-                            <field name="patient" readonly="1"/>
-                            <field name="doctor" readonly="1"/>
+<!--                            <field name="appointment_id" readonly="1"/>-->
+<!--                            <field name="patient" readonly="1"/>-->
+<!--                            <field name="doctor" readonly="1"/>-->
 
                             <field name="medicament"/>
                             <field name="quantity"/>
