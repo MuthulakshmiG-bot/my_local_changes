@@ -89,7 +89,8 @@
         <field name="model_id" ref="model_medical_imaging_test_request"/>
         <!-- FILTER -->
         <field name="domain_force">
-            [('physician_id.res_partner_physician_id', '=', user.id)]
+<!--            [('physician_id.res_partner_physician_id', '=', user.id)]-->
+            [('physician_id.res_partner_physician_id.user_id', '=', user.id)]
         </field>
         <!-- Apply only for Doctor -->
         <field name="groups" eval="[(4, ref('pragtech_veterinary_app.group_medical_doctor'))]"/>
