@@ -56,7 +56,7 @@
 <!--                 ('appointment_id.doctor.res_partner_physician_id.user_id', '=', user.id)-->
 <!--                ]-->
 <!--            </field>-->
-            <field name="domain_force">[('doctor.res_partner_physician_id', '=', user.partner_id.id)]</field>
+            <field name="domain_force">[('doctor.res_partner_physician_id', '=', user.partner_id)]</field>
 
             <!-- Apply only for doctor -->
             <field name="groups" eval="[(4, ref('pragtech_veterinary_app.group_medical_doctor'))]"/>
