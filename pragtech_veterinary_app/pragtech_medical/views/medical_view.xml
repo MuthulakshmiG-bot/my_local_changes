@@ -44,6 +44,26 @@
             </field>
         </record>
 
+        <record id="medical_prescription_line_doctor_rule" model="ir.rule">
+            <field name="name">Doctor Own Prescription Lines</field>
+            <field name="model_id" ref="model_medical_prescription_line"/>
+
+            <!-- ✅ IMPORTANT DOMAIN -->
+            <field name="domain_force">
+                [
+                 ('doctor.res_partner_physician_id.user_id', '=', user.id)
+                ]
+            </field>
+
+            <!-- Apply only for doctor -->
+            <field name="groups" eval="[(4, ref('pragtech_veterinary_app.group_medical_doctor'))]"/>
+
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="0"/>
+        </record>
+
         <menuitem
             name="Prescriptions"
             id="medical_prescription_line_menu"
