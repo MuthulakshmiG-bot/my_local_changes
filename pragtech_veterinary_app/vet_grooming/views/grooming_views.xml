@@ -2,21 +2,21 @@
   <data>
 
     <!-- Add Groomer checkbox -->
-    <record id="view_partner_form_groomer" model="ir.ui.view">
-        <field name="name">res.partner.groomer</field>
-        <field name="model">res.partner</field>
-        <field name="inherit_id" ref="base.view_partner_form"/>
-        <field name="arch" type="xml">
+<!--    <record id="view_partner_form_groomer" model="ir.ui.view">-->
+<!--        <field name="name">res.partner.groomer</field>-->
+<!--        <field name="model">res.partner</field>-->
+<!--        <field name="inherit_id" ref="base.view_partner_form"/>-->
+<!--        <field name="arch" type="xml">-->
 
-            <!-- Insert inside Medical tab -->
-            <xpath expr="//page[@name='medical']" position="inside">
-                <group>
-                    <field name="is_groomer"/>
-                </group>
-            </xpath>
+<!--            &lt;!&ndash; Insert inside Medical tab &ndash;&gt;-->
+<!--            <xpath expr="//page[@name='medical']" position="inside">-->
+<!--                <group>-->
+<!--                    <field name="is_groomer"/>-->
+<!--                </group>-->
+<!--            </xpath>-->
 
-        </field>
-    </record>
+<!--        </field>-->
+<!--    </record>-->
 
 
     <!-- Grooming Tab in Appointment -->
