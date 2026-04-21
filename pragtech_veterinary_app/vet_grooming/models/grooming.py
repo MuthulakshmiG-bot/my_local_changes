@@ -8,6 +8,15 @@ class ResPartner(models.Model):
     is_groomer = fields.Boolean(string="Is Groomer")
 
 
+class MedicalAppointment(models.Model):
+    _inherit = 'medical.appointment'
+
+    grooming_line_ids = fields.One2many(
+        'medical.grooming.line',
+        'appointment_id',
+        string="Grooming"
+    )
+
 # Grooming Line Model
 class MedicalGroomingLine(models.Model):
     _name = 'medical.grooming.line'
@@ -33,14 +42,4 @@ class MedicalGroomingLine(models.Model):
         related='service_id.lst_price',
         store=True,
         readonly=True
-    )
-
-
-class MedicalAppointment(models.Model):
-    _inherit = 'medical.appointment'
-
-    grooming_line_ids = fields.One2many(
-        'medical.grooming.line',
-        'appointment_id',
-        string="Grooming"
     )
