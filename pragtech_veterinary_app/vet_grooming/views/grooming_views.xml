@@ -23,14 +23,12 @@
     <record id="view_appointment_form_grooming" model="ir.ui.view">
         <field name="name">appointment.form.grooming</field>
         <field name="model">medical.appointment</field>
-        <field name="inherit_id" ref="pragtech_veterinary_app.view_medical_appointment_form"/>
+        <field name="inherit_id" ref="pragtech_veterinary_app.medical_appointment_form"/>
         <field name="arch" type="xml">
 
             <!-- Add before Vaccination -->
             <xpath expr="//page[@name='vaccination']" position="before">
-
                 <page string="Grooming">
-
                     <field name="grooming_line_ids">
                         <list editable="bottom">
                             <field name="service_id"/>
@@ -38,7 +36,6 @@
                             <field name="date"/>
                             <field name="price"/>
                         </list>
-
                         <form>
                             <group>
                                 <field name="service_id"/>
@@ -48,13 +45,9 @@
                                 <field name="notes"/>
                             </group>
                         </form>
-
                     </field>
-
                 </page>
-
             </xpath>
-
         </field>
     </record>
 

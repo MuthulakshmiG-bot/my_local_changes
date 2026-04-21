@@ -21,11 +21,7 @@ class MedicalGroomingLine(models.Model):
         domain=[('type', '=', 'service')]
     )
 
-    groomer_id = fields.Many2one(
-        'res.partner',
-        string="Groomer",
-        domain=[('is_groomer', '=', True)]
-    )
+    groomer_id = fields.Many2one('res.partner',string="Groomer",domain=[('is_groomer', '=', True)])
 
     date = fields.Datetime(default=fields.Datetime.now)
 
