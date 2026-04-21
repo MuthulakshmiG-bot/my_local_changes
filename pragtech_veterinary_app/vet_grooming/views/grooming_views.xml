@@ -9,7 +9,7 @@
         <field name="arch" type="xml">
 
             <!-- Insert inside Medical tab -->
-            <xpath expr="//page[@string='Medical']" position="inside">
+            <xpath expr="//page[@name='medical']" position="inside">
                 <group>
                     <field name="is_groomer"/>
                 </group>
@@ -27,7 +27,7 @@
         <field name="arch" type="xml">
 
             <!-- Add before Vaccination -->
-            <xpath expr="//page[@string='Vaccination']" position="before">
+            <xpath expr="//page[@name='vaccination']" position="before">
 
                 <page string="Grooming">
 

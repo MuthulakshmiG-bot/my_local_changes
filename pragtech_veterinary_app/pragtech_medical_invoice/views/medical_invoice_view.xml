@@ -165,7 +165,7 @@
                         </list>
                     </field>
                 </page>
-                <page string="Vaccination">
+                <page name="vaccination" string="Vaccination">
                     <field name="vacc_ids">
                         <list editable="bottom">
                             <!-- hidden auto fields -->

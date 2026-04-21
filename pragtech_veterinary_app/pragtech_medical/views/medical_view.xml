@@ -2797,7 +2797,7 @@
             <field name="type">form</field>
             <field name="arch" type="xml">
                 <notebook>
-                    <page string="Medical">
+                    <page string="Medical" name="medical">
                         <group col="3">
                             <group>
                                 <field name="is_person" invisible="is_pet  == True"/>
