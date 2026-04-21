@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_hr_employee_payroll_allowances" model="ir.ui.view">
+        <field name="name">hr.employee.payroll.allowances</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='parent_id']" position="after">
+                <field name="qid_number"/>
+            </xpath>
+            <xpath expr="//page[@name='payroll_information']//group[@name='payroll_group']" position="inside">
+                <group name="salary_breakdown" groups="hr.group_hr_user" style="padding-top: 20px;">
+                    <div colspan="2" class="row">
+                        <span class="col-8 text-uppercase fw-bolder small">Salary Breakdown</span>
+                        <div class="w-100 border-top border-1 border-secondary mt-0 mb-3"/>
+                    </div>
+                    <field name="basic_salary"/>
+                    <field name="food_allowance"/>
+                    <field name="transport_allowance"/>
+                    <field name="accommodation_allowance"/>
+                    <field name="other_allowance"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_hr_employee_documents_tab" model="ir.ui.view">
+        <field name="name">hr.employee.documents.tab</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Documents" name="l4e_documents">
+                    <field name="document_ids" nolabel="1">
+                        <list editable="bottom"
+                              decoration-danger="expiry_status == 'expired'"
+                              decoration-warning="expiry_status == 'soon'">
+                            <field name="document_name" required="1" string="Document Name"/>
+                            <field name="document_file" widget="binary" filename="document_filename" string="Document"/>
+                            <field name="document_filename" column_invisible="1"/>
+                            <field name="expiry_date" string="Expiry Date"/>
+                            <field name="notify_employee_ids" widget="many2many_tags" string="Notify Employees"/>
+                            <field name="expiry_status" column_invisible="1"/>
+                            <field name="employee_id" column_invisible="1"/>
+                            <field name="company_id" column_invisible="1"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

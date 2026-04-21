@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="mail_template_document_expiry" model="mail.template">
+        <field name="name">Employee Document: Expiry Reminder</field>
+        <field name="model_id" ref="model_l4e_employee_document"/>
+        <field name="subject">⚠️ Document Expiry Reminder: {{ object.document_name }}</field>
+        <field name="email_from">{{ (object.company_id.email or object.employee_id.company_id.email or user.email) }}</field>
+        <field name="body_html"><![CDATA[
+<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #f9f9f9; border-radius: 8px;">
+
+    <!-- Header -->
+    <div style="background-color: #d9534f; padding: 20px 24px; border-radius: 6px 6px 0 0; text-align: center;">
+        <h1 style="color: #ffffff; margin: 0; font-size: 22px; letter-spacing: 0.5px;">
+            ⚠️ Document Expiry Reminder
+        </h1>
+    </div>
+
+    <!-- Body -->
+    <div style="background-color: #ffffff; padding: 28px 24px; border: 1px solid #e0e0e0; border-top: none; border-radius: 0 0 6px 6px;">
+
+        <p style="font-size: 15px; color: #333333; margin-top: 0;">Hello,</p>
+
+        <p style="font-size: 15px; color: #333333;">
+            This is an automated reminder that the following document is due to expire soon.
+            Please take the necessary action to renew or update it before the expiry date.
+        </p>
+
+        <!-- Document Details Table -->
+        <table style="width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px;">
+            <tr style="background-color: #f2f2f2;">
+                <td style="padding: 10px 14px; font-weight: bold; color: #555555; width: 40%; border: 1px solid #ddd;">Document Name</td>
+                <td style="padding: 10px 14px; color: #222222; border: 1px solid #ddd;">{{ object.document_name }}</td>
+            </tr>
+            <tr>
+                <td style="padding: 10px 14px; font-weight: bold; color: #555555; border: 1px solid #ddd;">
+                    {% if object.employee_id %}Employee{% else %}Company{% endif %}
+                </td>
+                <td style="padding: 10px 14px; color: #222222; border: 1px solid #ddd;">
+                    {% if object.employee_id %}
+                        {{ object.employee_id.name }}
+                        {% if object.employee_id.job_title %} — {{ object.employee_id.job_title }}{% endif %}
+                    {% else %}
+                        {{ object.company_id.name }}
+                    {% endif %}
+                </td>
+            </tr>
+            <tr style="background-color: #f2f2f2;">
+                <td style="padding: 10px 14px; font-weight: bold; color: #555555; border: 1px solid #ddd;">Expiry Date</td>
+                <td style="padding: 10px 14px; color: #d9534f; font-weight: bold; border: 1px solid #ddd;">
+                    {{ object.expiry_date and object.expiry_date | format_date(date_format='dd MMMM yyyy') or 'N/A' }}
+                </td>
+            </tr>
+            <tr>
+                <td style="padding: 10px 14px; font-weight: bold; color: #555555; border: 1px solid #ddd;">Days Remaining</td>
+                <td style="padding: 10px 14px; border: 1px solid #ddd;">
+                    {% set today = datetime.date.today() %}
+                    {% set days_left = (object.expiry_date - today).days if object.expiry_date else 0 %}
+                    <span style="
+                        background-color: {% if days_left <= 16 %}#d9534f{% elif days_left <= 23 %}#f0ad4e{% else %}#5bc0de{% endif %};
+                        color: #ffffff;
+                        padding: 3px 10px;
+                        border-radius: 12px;
+                        font-weight: bold;
+                        font-size: 13px;
+                    ">
+                        {{ days_left }} day(s)
+                    </span>
+                </td>
+            </tr>
+        </table>
+
+        <!-- Call to Action -->
+        <div style="background-color: #fff3cd; border-left: 4px solid #f0ad4e; padding: 14px 18px; margin: 20px 0; border-radius: 4px;">
+            <p style="margin: 0; font-size: 14px; color: #856404;">
+                <strong>Action Required:</strong> Please log in to your HR system to upload the renewed document or
+                contact the HR department if assistance is needed.
+            </p>
+        </div>
+
+        <p style="font-size: 13px; color: #888888; margin-top: 28px; border-top: 1px solid #eeeeee; padding-top: 14px;">
+            This is an automated notification. Please do not reply to this email.<br/>
+            If you believe you received this in error, please contact your HR department.
+        </p>
+    </div>
+
+</div>
+        ]]></field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+
+</odoo>

@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_l4e_employee_document_manager,l4e.employee.document manager,model_l4e_employee_document,hr.group_hr_manager,1,1,1,1
+access_l4e_employee_document_user,l4e.employee.document user,model_l4e_employee_document,hr.group_hr_user,1,1,1,0
+access_l4e_employee_document_employee,l4e.employee.document employee,model_l4e_employee_document,base.group_user,1,0,0,0
