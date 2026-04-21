@@ -111,8 +111,8 @@
         <field name="inherit_id" ref="pragtech_veterinary_app.medical_invoice_appointment_view_invoice"/>
         <field name="arch" type="xml">
             <xpath expr="//field[@name='lab_ids']/list/field[@name='urgent']" position="after">
-                <field name="lab_report_file" column_invisible="1"/>
-                <field name="lab_report_filename" filename="report_filename" widget="binary"/>
+                <field name="report_filename" column_invisible="1"/>
+                <field name="report_file" filename="report_filename" widget="binary"/>
             </xpath>
         </field>
     </record>
@@ -123,8 +123,8 @@
         <field name="inherit_id" ref="pragtech_veterinary_app.medical_lab_test_request_form"/>
         <field name="arch" type="xml">
             <xpath expr="//field[@name='doctor_id']" position="after">
-                <field name="lab_report_file" filename="report_filename" widget="binary"/>
-                <field name="lab_report_filename" invisible="1"/>
+                <field name="report_file" filename="report_filename" widget="binary"/>
+                <field name="report_filename" invisible="1"/>
             </xpath>
         </field>
     </record>
