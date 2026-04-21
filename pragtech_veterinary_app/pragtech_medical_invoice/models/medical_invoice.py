@@ -250,8 +250,8 @@ class MedicalPatientLabTest (models.Model):
     
     no_invoice = fields.Boolean('Invoice exempt', default=True)
     validity_status = fields.Selection([
-        ('invoiced', 'Invoiced'),
-        ('tobe', 'To be Invoiced')], 'Status', default='tobe', copy=False)
+        ('tobe', 'To be Invoiced'),
+        ('invoiced', 'Invoiced')], 'Status', default='tobe', copy=False)
     inv_id = fields.Many2one('account.move', 'Invoice', readonly=True)
 
     def create_lab_invoice(self):
