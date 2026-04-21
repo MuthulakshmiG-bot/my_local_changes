@@ -84,7 +84,7 @@
                     <group>
                         <field name="patient_id" required="1"/>
                         <field name="doctor_id"/>
-                        <field name="state"/>
+                        <field name="state" invisible="1"/>
                     </group>	
                 </group>
                 <group>

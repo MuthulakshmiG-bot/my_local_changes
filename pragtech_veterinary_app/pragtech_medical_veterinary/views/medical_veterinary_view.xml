@@ -239,7 +239,7 @@
             <field name="patient_id" required="1" position="replace">
                 <field name="patient_id"/>
             </field>
-            <xpath expr="//field[@name='date']" position="after">
+            <xpath expr="//field[@name='doctor_id']" position="before">
                 <field name="owner_name"
                        context="{'default_is_owner':True,'default_is_person':True,'is_owner':True,'is_person':True,}"
                        domain="[('is_owner', '=', True)]"/>
