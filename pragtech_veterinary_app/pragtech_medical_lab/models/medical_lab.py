@@ -116,6 +116,7 @@ class MedicalPatientLabTest(models.Model):
     doctor_id = fields.Many2one('medical.physician', 'Doctor', help="Doctor who Request the lab test.", related='appointment_id.doctor', store=True)
     request = fields.Char('Request', readonly=True, default=lambda self: _('New'))
     urgent = fields.Boolean('Urgent')
+    comments = fields.Text(string ='Comments')
     appointment_id = fields.Many2one('medical.appointment', 'Appointment')
     medical_test_lab = fields.One2many('medical_test.critearea', 'medical_lab_test_id', 'Lab Test')
     owner_name = fields.Many2one('res.partner', 'Owner Name', related="patient_id.current_address", store=True)

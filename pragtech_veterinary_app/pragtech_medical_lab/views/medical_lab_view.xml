@@ -72,7 +72,7 @@
                     <!-- <button name="create_lab_invoice" string="Create Invoice" type="object" invisible="validity_status != 'tobe'"/> -->
                     <field name="validity_status" widget="statusbar" statusbar_visible="tobe,invoiced"/>
                 </header>
-
+                <sheet>
                 <group>
                     <group>
                         <field name="request" readonly="1"/>
@@ -87,6 +87,10 @@
                         <field name="state"/>
                     </group>	
                 </group>
+                <group>
+                    <field name="comments" placeholder="Enter your comments here..."/>
+                </group>
+                </sheet>
                 <notebook>
                 <page string="Test Cases" invisible="1">
                     <field name="medical_test_lab" colspan="4" nolabel="1">
