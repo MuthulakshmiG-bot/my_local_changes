@@ -30,7 +30,7 @@
             </xpath>
             <xpath expr="//field[@name='state']" position="after">
                 <newline/>
-                <field name="no_invoice"/>
+                <!-- <field name="no_invoice"/> -->
                 <field name="inv_id" readonly="1"/>
             </xpath>
         </field>
