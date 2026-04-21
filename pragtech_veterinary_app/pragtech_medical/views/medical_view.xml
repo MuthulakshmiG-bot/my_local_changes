@@ -2556,8 +2556,6 @@
 
 
         <!-- Vaccinations -->
-
-
         <record id="action_medical_vaccination" model="ir.actions.act_window">
             <field name="name">Vaccinations</field>
             <field name="res_model">medical.vaccination</field>
