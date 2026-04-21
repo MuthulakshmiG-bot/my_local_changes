@@ -68,7 +68,7 @@
 
             <form string="Test Requests">
                 <header>
-                    <button name="create_lab_test" string="Create Lab Test" type="object" invisible="state != 'draft'"/>
+                    <button name="create_lab_test" string="Create Lab Test" type="object" invisible="1"/>
                     <!-- <button name="create_lab_invoice" string="Create Invoice" type="object" invisible="validity_status != 'tobe'"/> -->
                     <field name="validity_status" widget="statusbar" statusbar_visible="tobe,invoiced"/>
                 </header>
