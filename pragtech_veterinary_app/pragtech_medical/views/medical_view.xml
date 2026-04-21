@@ -17,8 +17,8 @@
         <menuitem name="Physicians/Doctors" id="medical_conf_physicians" parent="medical_conf_menu" sequence="7"/>
         <menuitem name="Medicaments" id="medical_conf_medicaments" parent="medical_conf_menu"
                   sequence="8"/>
-        <menuitem name="Insurances" id="medical_conf_insurances" parent="medical_conf_menu" sequence="9"/>
-        <menuitem name="Misc" id="medical_conf_misc" parent="medical_conf_menu" sequence="10"/>
+        <menuitem name="Insurances" id="medical_conf_insurances" parent="medical_conf_menu" sequence="10"/>
+        <menuitem name="Misc" id="medical_conf_misc" parent="medical_conf_menu" sequence="11"/>
 <!--        <menuitem name="Reporting" id="medical_reporting_menu" parent="medical_menu"-->
 <!--    sequence="11"/>-->
 

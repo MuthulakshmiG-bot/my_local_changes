@@ -129,6 +129,10 @@ Veterinary Medical Management
         "pragtech_medical_veterinary/wizard/wizard_multiple_test_request_vet_view.xml",
         "pragtech_medical_veterinary/data/veternary_diseases.xml",
         'pragtech_medical_veterinary/security/ir.model.access.csv',
+
+        # For Grooming
+        'pragtech_medical_veterinary/vet_grooming/views/security/ir.model.access.csv',
+        'pragtech_medical_veterinary/vet_grooming/views/grooming_views.xml',
     ],
      'assets': {
         'web.assets_backend': [

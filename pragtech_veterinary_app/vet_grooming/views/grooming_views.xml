@@ -1,0 +1,85 @@
+<odoo>
+  <data>
+
+    <!-- Add Groomer checkbox -->
+    <record id="view_partner_form_groomer" model="ir.ui.view">
+        <field name="name">res.partner.groomer</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Insert inside Medical tab -->
+            <xpath expr="//page[@string='Medical']" position="inside">
+                <group>
+                    <field name="is_groomer"/>
+                </group>
+            </xpath>
+
+        </field>
+    </record>
+
+
+    <!-- Grooming Tab in Appointment -->
+    <record id="view_appointment_form_grooming" model="ir.ui.view">
+        <field name="name">appointment.form.grooming</field>
+        <field name="model">medical.appointment</field>
+        <field name="inherit_id" ref="pragtech_veterinary_app.view_medical_appointment_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Add before Vaccination -->
+            <xpath expr="//page[@string='Vaccination']" position="before">
+
+                <page string="Grooming">
+
+                    <field name="grooming_line_ids">
+                        <list editable="bottom">
+                            <field name="service_id"/>
+                            <field name="groomer_id"/>
+                            <field name="date"/>
+                            <field name="price"/>
+                        </list>
+
+                        <form>
+                            <group>
+                                <field name="service_id"/>
+                                <field name="groomer_id"/>
+                                <field name="date"/>
+                                <field name="price"/>
+                                <field name="notes"/>
+                            </group>
+                        </form>
+
+                    </field>
+
+                </page>
+
+            </xpath>
+
+        </field>
+    </record>
+
+
+    <!-- Groomer Action -->
+    <record id="action_groomer" model="ir.actions.act_window">
+        <field name="name">Groomers</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('is_groomer','=',True)]</field>
+    </record>
+
+
+    <!-- Menu -->
+    <menuitem id="menu_grooming_root"
+              name="Grooming"
+              parent="medical_conf_menu"
+              sequence="8"/>
+
+    <menuitem id="menu_groomer"
+              name="Groomers"
+              parent="menu_grooming_root"
+              action="action_groomer"/>
+
+
+
+  </data>
+</odoo>
