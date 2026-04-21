@@ -160,5 +160,6 @@ class MedicalImagingTestRequest(models.Model):
 class MedicalPatientLabTest(models.Model):
     _inherit = "medical.patient.lab.test"
 
-    report_file = fields.Binary('Report File', attachment=True)
-    report_filename = fields.Char('Report Filename')
+    lab_report_file = fields.Binary('Report File', attachment=True)
+    lab_report_filename = fields.Char('Report Filename')
+
