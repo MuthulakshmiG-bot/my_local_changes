@@ -126,6 +126,9 @@
                 <field name="report_file" filename="report_filename" widget="binary"/>
                 <field name="report_filename" invisible="1"/>
             </xpath>
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="price"/>
+            </xpath>
         </field>
     </record>
 
