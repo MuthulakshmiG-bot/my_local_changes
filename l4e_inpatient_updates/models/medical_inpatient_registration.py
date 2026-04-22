@@ -162,4 +162,9 @@ class MedicalPatientLabTest(models.Model):
 
     report_file = fields.Binary('Report File', attachment=True)
     report_filename = fields.Char('Report Filename')
-
+    price = fields.Float(
+        string="Price",
+        related="name.product_id.lst_price",
+        store=True,
+        readonly=True
+    )
