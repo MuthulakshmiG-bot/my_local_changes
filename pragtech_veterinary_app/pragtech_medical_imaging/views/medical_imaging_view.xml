@@ -106,7 +106,7 @@
                 <sheet>
                     <group>
                         <group>
-                            <field name="name" string="IMG ID"/>
+                            <field name="name"/>
                             <field name="test_id"/>
                             <field name="urgent"/>
                             <!-- <field name="no_invoice"/> -->
