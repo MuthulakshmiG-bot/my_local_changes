@@ -76,12 +76,12 @@
                 <group>
                     <group>
                         <field name="request" readonly="1"/>
-                        <field name="date"/>
                         <field name="appointment_id"/>
                         <field name="name" required="1"/>
                          <field name="urgent"/> 
                     </group>
                     <group>
+                        <field name="date"/>
                         <field name="patient_id" required="1"/>
                         <field name="doctor_id"/>
                         <field name="state" invisible="1"/>
