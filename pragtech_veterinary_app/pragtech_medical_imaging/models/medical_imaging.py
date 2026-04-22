@@ -53,7 +53,7 @@ class MedicalImagingTestRequest(models.Model):
         ('confirmed', 'Confirmed'),
         ('done', 'Done'),
         ('cancel', 'Cancel')], 'State', readonly=True, default='draft')
-    comments = fields.Text('Comments')
+    comments = fields.Text('Comments' placeholder="Enter your comments here...")
     urgent = fields.Boolean('Urgent')
     
    

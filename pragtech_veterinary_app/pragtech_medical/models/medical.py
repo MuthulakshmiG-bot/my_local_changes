@@ -1519,7 +1519,7 @@ class MedicalPrescriptionLine(models.Model):
     quantity = fields.Integer('Quantity', default=1)
     refills = fields.Integer('Refills')
     allow_substitution = fields.Boolean('Allow substitution')
-    short_comment = fields.Char('Comment', size=128, help='Short comment on the specific drug')
+    short_comment = fields.Char('Comment', size=128,  help='Short comment on the specific drug',placeholder="Enter your comments here...")
     prnt = fields.Boolean('Print', default=True, help='Check this box to print this line of the prescription.')
 
     patient = fields.Many2one('medical.patient', string='Patient', related='appointment_id.patient', store=True)
