@@ -114,7 +114,7 @@ class MedicalPatientLabTest(models.Model):
                              default='draft')
     patient_id = fields.Many2one('medical.patient', 'Patient', related='appointment_id.patient', store=True)
     doctor_id = fields.Many2one('medical.physician', 'Doctor', help="Doctor who Request the lab test.", related='appointment_id.doctor', store=True)
-    request = fields.Char('Request', readonly=True, default=lambda self: _('New'))
+    request = fields.Char('Lab Test ID', readonly=True, default=lambda self: _('New'))
     urgent = fields.Boolean('Urgent')
     comments = fields.Text(string ='Comments')
     appointment_id = fields.Many2one('medical.appointment', 'Appointment')

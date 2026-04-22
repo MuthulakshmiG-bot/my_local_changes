@@ -78,6 +78,7 @@
                         <field name="request" readonly="1"/>
                         <field name="date"/>
                         <field name="appointment_id"/>
+                        <field name="price"/>
                         <field name="name" required="1"/>
                          <field name="urgent"/> 
                     </group>
@@ -136,12 +137,12 @@
         <field name="arch" type="xml">
             <list string="Test Requests">
                 <field name="request" readonly="1"/>
+                <field name="appointment_id"/>
                 <field name="name"/>
                 <field name="date"/>
                 <field name="patient_id"/>
                 <field name="doctor_id"/>
-                <field name="appointment_id"/>
-                <field name="state" readonly="1"/>
+                <field name="validity_status" readonly="1"/>
                 <field name="urgent"/>
             </list>
         </field>
