@@ -39,7 +39,12 @@ class MedicalImagingTestRequest(models.Model):
     patient_id = fields.Many2one('medical.patient', 'Patient', related='appointment_id.patient', store=True)
     test_date = fields.Datetime('Test Date', required=True, default=fields.Datetime.now)
     test_id = fields.Many2one('medical.imaging.test', 'Test', required=True)
-    test_price = fields.Integer('Test Price')
+    test_price = fields.Float(
+        string="Test Price",
+        related="test_id.product_id.lst_price",
+        store=True,
+        readonly=True
+    )
     no_invoice = fields.Boolean('Invoice exempt', default=False)
     # physician_id =  fields.Many2one('medical.physician','Physician', required=True,default='_get_default_doctor' )
     physician_id = fields.Many2one('medical.physician', 'Physician', related='appointment_id.doctor', store=True)
@@ -57,7 +62,7 @@ class MedicalImagingTestRequest(models.Model):
     #         string='Files',
     #         domain="[('res_model', '=', 'medical.imaging.test.request')]"
     #     )
-    name = fields.Char('Request', size=128, readonly=True, default=lambda self: _('New'))
+    name = fields.Char('Img ID', size=128, readonly=True, default=lambda self: _('New'))
     validity_status = fields.Selection([
         ('tobe', 'To be Invoiced'),
         ('invoiced', 'Invoiced'),], 'Status', default='tobe', copy=False)
