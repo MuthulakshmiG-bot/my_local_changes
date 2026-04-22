@@ -121,7 +121,7 @@
                         </group>
                     </group>
                     <group>
-                        <field name="comments" placeholder="Enter your comments here.../>
+                        <field name="comments" placeholder="Enter your comments here..."/>
                     </group>
                 </sheet>
             </form>
