@@ -1,0 +1,24 @@
+<odoo>
+
+    <record id="product_fields_changes" model="ir.ui.view">
+        <field name="name">product.fields.changes</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+
+            <!-- Make Barcode Mandatory -->
+            <xpath expr="//field[@name='barcode']" position="attributes">
+                <attribute name="required">1</attribute>
+            </xpath>
+
+            <!-- Add fields under Track Inventory -->
+            <xpath expr="//sheet//group/group[1]" position="inside">
+                <field name="product_code" required="1"/>
+                <field name="expiry_date" required="1"/>
+                <field name="description" required="1"/>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>
