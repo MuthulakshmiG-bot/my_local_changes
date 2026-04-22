@@ -16,3 +16,4 @@ from . import pragtech_medical_socioeconomics
 from . import pragtech_medical_stock
 from . import pragtech_medical_veterinary
 from . import pragtech_vetenery_dashboard
+from . import vet_grooming
