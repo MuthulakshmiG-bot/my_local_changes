@@ -123,9 +123,122 @@ class MedicalAppointment (models.Model):
     # old invoice method commented - new logic below
 
 
+    # def create_invoice(self):
+    #
+    #     # VERY IMPORTANT (save UI + inherits data)
+    #     self.env.flush_all()
+    #
+    #     invoice_obj = self.env['account.move']
+    #     inv_ids = []
+    #
+    #     for appointment in self:
+    #
+    #         # -----------------------------------
+    #         # VALIDATION
+    #         # -----------------------------------
+    #         if appointment.state == 'draft':
+    #             raise UserError('Confirm appointment first')
+    #
+    #         if appointment.validity_status == 'invoiced':
+    #             raise UserError('Already invoiced')
+    #
+    #         partner = appointment.patient.partner_id
+    #         if not partner:
+    #             raise UserError('Customer missing')
+    #
+    #         if not appointment.consultations:
+    #             raise UserError('Consultation missing')
+    #
+    #         line_vals = []
+    #
+    #         # -----------------------------------
+    #         # CONSULTATION LINE
+    #         # -----------------------------------
+    #         consult = appointment.consultations
+    #
+    #         acc_id = consult.property_account_income_id.id or \
+    #                  consult.categ_id.property_account_income_categ_id.id
+    #
+    #         if not acc_id:
+    #             raise UserError('Income account missing for consultation')
+    #
+    #         line_vals.append((0, 0, {
+    #             'product_id': consult.id,
+    #             'name': consult.name,
+    #             'quantity': 1,
+    #             'price_unit': consult.lst_price,
+    #             'account_id': acc_id,
+    #         }))
+    #
+    #         # -----------------------------------
+    #         # PRESCRIPTION LINES (FINAL SAFE LOGIC)
+    #         # -----------------------------------
+    #         pres_lines = appointment.pres_ids
+    #         # print("haiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii")
+    #         # print(pres_lines)
+    #         if pres_lines:
+    #             # pres_lines('Product line', pres_lines)
+    #             for line in pres_lines:
+    #                 product = line.medicament.product_medicament_id
+    #                 print('Product',product)
+    #                 account_id = product.product_tmpl_id.property_account_income_id.id \
+    #                              or product.categ_id.property_account_income_categ_id.id
+    #
+    #                 # # ALWAYS USE TEMPLATE (correct for _inherits)
+    #                 # if line.template and line.template.medicament:
+    #                 #     product = line.template.medicament.product_medicament_id
+    #                 #
+    #                 # # fallback (rare case)
+    #                 # elif hasattr(line, 'medicament') and line.medicament:
+    #                 #     product = line.medicament.product_medicament_id
+    #                 #
+    #                 # if not product:
+    #                 #     # skip only invalid lines
+    #                 #     continue
+    #
+    #                 # acc_id = product.property_account_income_id.id or \
+    #                 #          product.categ_id.property_account_income_categ_id.id
+    #
+    #                 if not account_id:
+    #                     raise UserError(f'Income account missing for {product.name}')
+    #
+    #                 line_vals.append((0, 0, {
+    #                     'product_id': product.id,
+    #                     'name': product.name,
+    #                     # 'name': appointment.medicament.name,
+    #                     'quantity': line.quantity or 1,
+    #                     'price_unit': product.lst_price,
+    #                     'account_id': acc_id,
+    #                 }))
+    #
+    #         # -----------------------------------
+    #         # CREATE INVOICE
+    #         # -----------------------------------
+    #         invoice = invoice_obj.create({
+    #             'partner_id': partner.id,
+    #             'move_type': 'out_invoice',
+    #             'invoice_line_ids': line_vals,
+    #         })
+    #
+    #         # -----------------------------------
+    #         # UPDATE APPOINTMENT
+    #         # -----------------------------------
+    #         appointment.write({
+    #             'inv_id': invoice.id,
+    #             'validity_status': 'invoiced'
+    #         })
+    #
+    #         inv_ids.append(invoice.id)
+    #
+    #     return {
+    #         'type': 'ir.actions.act_window',
+    #         'res_model': 'account.move',
+    #         'view_mode': 'form',
+    #         'res_id': inv_ids[0] if inv_ids else False,
+    #     }
+
     def create_invoice(self):
 
-        # VERY IMPORTANT (save UI + inherits data)
         self.env.flush_all()
 
         invoice_obj = self.env['account.move']
@@ -152,14 +265,14 @@ class MedicalAppointment (models.Model):
             line_vals = []
 
             # -----------------------------------
-            # CONSULTATION LINE
+            # 1. CONSULTATION
             # -----------------------------------
             consult = appointment.consultations
 
-            acc_id = consult.property_account_income_id.id or \
-                     consult.categ_id.property_account_income_categ_id.id
+            consult_acc = consult.property_account_income_id.id or \
+                          consult.categ_id.property_account_income_categ_id.id
 
-            if not acc_id:
+            if not consult_acc:
                 raise UserError('Income account missing for consultation')
 
             line_vals.append((0, 0, {
@@ -167,49 +280,57 @@ class MedicalAppointment (models.Model):
                 'name': consult.name,
                 'quantity': 1,
                 'price_unit': consult.lst_price,
-                'account_id': acc_id,
+                'account_id': consult_acc,
             }))
 
             # -----------------------------------
-            # PRESCRIPTION LINES (FINAL SAFE LOGIC)
+            # 2. PRESCRIPTION (FIXED)
             # -----------------------------------
-            pres_lines = appointment.pres_ids
-            print("haiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii")
-            print(pres_lines)
-            if pres_lines:
-                # pres_lines('Product line', pres_lines)
-                for line in pres_lines:
-                    product = line.medicament.product_medicament_id
-                    print('Product',product)
-                    account_id = product.product_tmpl_id.property_account_income_id.id \
-                                 or product.categ_id.property_account_income_categ_id.id
+            for line in appointment.pres_ids:
 
-                    # # ALWAYS USE TEMPLATE (correct for _inherits)
-                    # if line.template and line.template.medicament:
-                    #     product = line.template.medicament.product_medicament_id
-                    #
-                    # # fallback (rare case)
-                    # elif hasattr(line, 'medicament') and line.medicament:
-                    #     product = line.medicament.product_medicament_id
-                    #
-                    # if not product:
-                    #     # skip only invalid lines
-                    #     continue
+                # SAFE FETCH (IMPORTANT)
+                if line.template and line.template.medicament:
+                    product = line.template.medicament.product_medicament_id
+                else:
+                    continue
 
-                    # acc_id = product.property_account_income_id.id or \
-                    #          product.categ_id.property_account_income_categ_id.id
+                account_id = product.property_account_income_id.id or \
+                             product.categ_id.property_account_income_categ_id.id
 
-                    if not account_id:
-                        raise UserError(f'Income account missing for {product.name}')
+                if not account_id:
+                    raise UserError(f'Income account missing for {product.name}')
 
-                    line_vals.append((0, 0, {
-                        'product_id': product.id,
-                        'name': product.name,
-                        # 'name': appointment.medicament.name,
-                        'quantity': line.quantity or 1,
-                        'price_unit': product.lst_price,
-                        'account_id': acc_id,
-                    }))
+                line_vals.append((0, 0, {
+                    'product_id': product.id,
+                    'name': product.name,
+                    'quantity': line.quantity or 1,
+                    'price_unit': product.lst_price,
+                    'account_id': account_id,  # FIXED
+                }))
+
+            # -----------------------------------
+            # 3. IMAGING (NEW)
+            # -----------------------------------
+            for img in appointment.img_ids:
+
+                if not img.test_id or not img.test_id.product_id:
+                    continue
+
+                product = img.test_id.product_id
+
+                account_id = product.property_account_income_id.id or \
+                             product.categ_id.property_account_income_categ_id.id
+
+                if not account_id:
+                    raise UserError(f'Account missing for {product.name}')
+
+                line_vals.append((0, 0, {
+                    'product_id': product.id,
+                    'name': img.test_id.name,
+                    'quantity': 1,
+                    'price_unit': img.test_price or product.lst_price,
+                    'account_id': account_id,
+                }))
 
             # -----------------------------------
             # CREATE INVOICE
@@ -220,9 +341,6 @@ class MedicalAppointment (models.Model):
                 'invoice_line_ids': line_vals,
             })
 
-            # -----------------------------------
-            # UPDATE APPOINTMENT
-            # -----------------------------------
             appointment.write({
                 'inv_id': invoice.id,
                 'validity_status': 'invoiced'
@@ -236,7 +354,7 @@ class MedicalAppointment (models.Model):
             'view_mode': 'form',
             'res_id': inv_ids[0] if inv_ids else False,
         }
-             
+
     def action_cancel(self):
         if self.validity_status == 'invoiced':
             raise ValidationError(_('Can not cancel as invoice is already created.'))
