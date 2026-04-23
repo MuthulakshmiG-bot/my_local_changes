@@ -1,11 +1,22 @@
 from odoo import models, fields, api, _
 from odoo.exceptions import ValidationError
+from dateutil.relativedelta import relativedelta
 
 
 class HrEmployee(models.Model):
     _inherit = 'hr.employee'
-    
-    qid_number = fields.Char(string='QID No')   
+
+    qid_number = fields.Char(string='QID No')
+
+    employment_number = fields.Char(
+        string='Employment Number',
+        copy=False,
+        readonly=True,
+    )
+
+    end_of_probation_date = fields.Date(
+        string='End of Probation Date',
+    )
 
     basic_salary = fields.Monetary(
         string='Basic Salary',
@@ -78,6 +89,34 @@ class HrEmployee(models.Model):
                     total=total,
                     wage=wage,
                 ))
+
+    @api.onchange('hiring_date')
+    def _onchange_hiring_date(self):
+        if self.hiring_date:
+            self.end_of_probation_date = self.hiring_date + relativedelta(months=6)
+        else:
+            self.end_of_probation_date = False
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if not vals.get('employment_number'):
+                vals['employment_number'] = self._generate_employment_number()
+        return super().create(vals_list)
+
+    def _generate_employment_number(self):
+        last_employee = self.search(
+            [('employment_number', '!=', False)],
+            order='employment_number desc',
+            limit=1,
+        )
+        if last_employee and last_employee.employment_number:
+            try:
+                last_number = int(last_employee.employment_number)
+                return str(last_number + 1).zfill(3)
+            except ValueError:
+                pass
+        return '001'
 
     document_ids = fields.One2many(
         comodel_name='l4e.employee.document',
