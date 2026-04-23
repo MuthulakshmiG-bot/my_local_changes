@@ -59,7 +59,7 @@
             </xpath>
             <xpath expr="//field[@name='speciality']" position="after">
                 <newline/>
-                <field name="no_invoice"/>
+<!--                <field name="no_invoice"/>-->
                 <field name="consultations"/>
             </xpath>
             <xpath expr="//field[@name='doctor']" position="after">
