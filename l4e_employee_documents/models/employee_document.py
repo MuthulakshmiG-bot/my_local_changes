@@ -201,7 +201,6 @@ class EmployeeDocument(models.Model):
             _logger.info('Checking %d-day window — target_date: %s', days_before, target_date)
             docs = self.search([
                 ('expiry_date', '=', target_date),
-                (notified_field, '=', False),
                 ('notify_employee_ids', '!=', False),
             ] + extra_domain)
             _logger.info('Found %d document(s) for %d-day window.', len(docs), days_before)
@@ -209,8 +208,6 @@ class EmployeeDocument(models.Model):
                 _logger.info('Processing doc: "%s" (id: %s)', doc.document_name, doc.id)
                 try:
                     doc._send_expiry_notification(days_before=days_before)
-                    doc[notified_field] = True
-                    _logger.info('Flag "%s" set to True for doc "%s".', notified_field, doc.document_name)
                 except Exception as e:
                     _logger.error('Failed to send %s-day notice for doc %s: %s', days_before, doc.id, e)
             return len(docs)
