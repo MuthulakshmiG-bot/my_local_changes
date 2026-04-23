@@ -1,5 +1,6 @@
 from odoo import models, fields, api, _
 from odoo.exceptions import ValidationError
+from markupsafe import Markup
 from datetime import date, timedelta
 import logging
 
@@ -167,19 +168,20 @@ class EmployeeDocument(models.Model):
                 _logger.info('Employee "%s" has no linked Odoo user — skipping internal notification.', emp.name)
 
         if partner_ids:
-            internal_body = _(
+            internal_body = Markup(
                 "<p><strong>Document Expiry Reminder — %(days)s day(s) remaining</strong></p>"
                 "<ul>"
                 "<li><b>Document:</b> %(doc)s</li>"
                 "<li><b>Employee / Company:</b> %(owner)s</li>"
                 "<li><b>Expiry Date:</b> %(expiry)s</li>"
                 "</ul>"
-                "<p>Please take action before the document expires.</p>",
-                days=days_label,
-                doc=self.document_name,
-                owner=owner,
-                expiry=expiry_str,
-            )
+                "<p>Please take action before the document expires.</p>"
+            ) % {
+                'days': days_label,
+                'doc': self.document_name,
+                'owner': owner,
+                'expiry': expiry_str,
+            }
             try:
                 self.message_notify(
                     subject=subject,
