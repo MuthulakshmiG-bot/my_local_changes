@@ -19,7 +19,7 @@
                         <div class="col-7">
                             <strong>Prescription ID</strong>
                             <strong class="px-2">:</strong>
-                            <span t-field="doc.pres_id1.prescription_id"/>
+                            <span t-field="doc.pres_ids.prescription_id"/>
                         </div>
                         <div class="col-6">
                             <strong>Prescription Date</strong>
