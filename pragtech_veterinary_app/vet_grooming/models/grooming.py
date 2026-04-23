@@ -8,15 +8,6 @@ class ResPartner(models.Model):
     is_groomer = fields.Boolean(string="Is Groomer")
 
 
-class MedicalAppointment(models.Model):
-    _inherit = 'medical.appointment'
-
-    grooming_line_ids = fields.One2many(
-        'medical.grooming.line',
-        'appointment_id',
-        string="Grooming"
-    )
-
 # Grooming Line Model
 class MedicalGroomingLine(models.Model):
     _name = 'medical.grooming.line'
@@ -30,7 +21,11 @@ class MedicalGroomingLine(models.Model):
         domain=[('type', '=', 'service')]
     )
 
-    groomer_id = fields.Many2one('res.partner',string="Groomer",domain=[('is_groomer', '=', True)])
+    groomer_id = fields.Many2one(
+        'res.partner',
+        string="Groomer",
+        domain=[('is_groomer', '=', True)]
+    )
 
     date = fields.Datetime(default=fields.Datetime.now)
 
@@ -42,4 +37,14 @@ class MedicalGroomingLine(models.Model):
         related='service_id.lst_price',
         store=True,
         readonly=True
+    )
+
+
+class MedicalAppointment(models.Model):
+    _inherit = 'medical.appointment'
+
+    grooming_line_ids = fields.One2many(
+        'medical.grooming.line',
+        'appointment_id',
+        string="Grooming"
     )

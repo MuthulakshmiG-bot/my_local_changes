@@ -1,55 +1,64 @@
 <odoo>
-  <data>
+  <!-- <data> -->
 
     <!-- Add Groomer checkbox -->
-<!--    <record id="view_partner_form_groomer" model="ir.ui.view">-->
-<!--        <field name="name">res.partner.groomer</field>-->
-<!--        <field name="model">res.partner</field>-->
-<!--        <field name="inherit_id" ref="base.view_partner_form"/>-->
-<!--        <field name="arch" type="xml">-->
+    <!-- <record id="view_partner_form_groomer" model="ir.ui.view">
+        <field name="name">res.partner.groomer</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml"> -->
 
-<!--            &lt;!&ndash; Insert inside Medical tab &ndash;&gt;-->
-<!--            <xpath expr="//page[@name='medical']" position="inside">-->
-<!--                <group>-->
-<!--                    <field name="is_groomer"/>-->
-<!--                </group>-->
-<!--            </xpath>-->
+            <!-- Insert inside Medical tab -->
+            <!-- <xpath expr="//page[@name='Medical']" position="inside">
+                <group>
+                    <field name="is_groomer"/>
+                </group>
+            </xpath> -->
 
-<!--        </field>-->
-<!--    </record>-->
+        <!-- </field>
+    </record> -->
 
 
     <!-- Grooming Tab in Appointment -->
-<!--    <record id="view_appointment_form_grooming" model="ir.ui.view">-->
-<!--        <field name="name">appointment.form.grooming</field>-->
-<!--        <field name="model">medical.appointment</field>-->
-<!--        <field name="inherit_id" ref="pragtech_veterinary_app.medical_appointment_view"/>-->
-<!--        <field name="arch" type="xml">-->
+    <record id="view_appointment_form_grooming" model="ir.ui.view">
+        <field name="name">appointment.form.grooming</field>
+        <field name="model">medical.appointment</field>
+        <field name="inherit_id" ref="pragtech_veterinary_app.medical_appointment_view"/>
+        <field name="arch" type="xml">
 
-<!--            &lt;!&ndash; Add before Vaccination &ndash;&gt;-->
-<!--            <xpath expr="//page[@name='vaccination']" position="before">-->
-<!--                <page string="Grooming">-->
-<!--                    <field name="grooming_line_ids">-->
-<!--                        <list editable="bottom">-->
-<!--                            <field name="service_id"/>-->
-<!--                            <field name="groomer_id"/>-->
-<!--                            <field name="date"/>-->
-<!--                            <field name="price"/>-->
-<!--                        </list>-->
-<!--                        <form>-->
-<!--                            <group>-->
-<!--                                <field name="service_id"/>-->
-<!--                                <field name="groomer_id"/>-->
-<!--                                <field name="date"/>-->
-<!--                                <field name="price"/>-->
-<!--                                <field name="notes"/>-->
-<!--                            </group>-->
-<!--                        </form>-->
-<!--                    </field>-->
-<!--                </page>-->
-<!--            </xpath>-->
-<!--        </field>-->
-<!--    </record>-->
+            <!-- Add before Vaccination -->
+            <!-- <xpath expr="//page//field[@name='sur_ids']" position="before"> -->
+            <xpath expr="//page[.//field[@name='sur_ids']]" position="after">
+
+
+                <page string="Grooming">
+
+                    <field name="grooming_line_ids">
+                        <list editable="bottom">
+                            <field name="service_id"/>
+                            <field name="groomer_id"/>
+                            <field name="date"/>
+                            <field name="price"/>
+                        </list>
+
+                        <form>
+                            <group>
+                                <field name="service_id"/>
+                                <field name="groomer_id"/>
+                                <field name="date"/>
+                                <field name="price"/>
+                                <field name="notes"/>
+                            </group>
+                        </form>
+
+                    </field>
+
+                </page>
+
+            </xpath>
+
+        </field>
+    </record>
 
 
     <!-- Groomer Action -->
@@ -74,5 +83,5 @@
 
 
 
-  </data>
+  <!-- </data> -->
 </odoo>
