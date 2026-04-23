@@ -74,9 +74,15 @@ class EmployeeDocument(models.Model):
     def _send_expiry_notification(self, days_before=None):
         self.ensure_one()
 
+        _logger.info('_send_expiry_notification called — doc: "%s", days_before: %s', self.document_name, days_before)
+
         recipients = self.notify_employee_ids.filtered('work_email')
+
+        _logger.info('Total notify_employee_ids: %d, with work_email: %d',
+            len(self.notify_employee_ids), len(recipients))
+
         if not recipients:
-            _logger.info('Document "%s" has no notify employees with work email — skipping.', self.document_name)
+            _logger.info('Document "%s" — no notify employees with work_email, skipping.', self.document_name)
             return
 
         owner = self._get_owner_display()
@@ -138,21 +144,26 @@ class EmployeeDocument(models.Model):
         }
 
         for employee in recipients:
+            _logger.info('Sending mail — employee: %s, email: %s', employee.name, employee.work_email)
             try:
-                self.env['mail.mail'].sudo().create({
+                mail = self.env['mail.mail'].sudo().create({
                     'subject': subject,
                     'body_html': body_html,
                     'email_to': employee.work_email,
-                }).sudo().send()
-                _logger.info('Mail sent to %s for document "%s".', employee.work_email, self.document_name)
+                })
+                mail.sudo().send()
+                _logger.info('Mail sent successfully to %s for document "%s".', employee.work_email, self.document_name)
             except Exception as e:
                 _logger.error('Failed to send mail to %s for doc %s: %s', employee.work_email, self.id, e)
 
-        partner_ids = (
-            self.notify_employee_ids
-            .filtered(lambda e: e.user_id and e.user_id.partner_id)
-            .mapped('user_id.partner_id.id')
-        )
+        partner_ids = []
+        for emp in self.notify_employee_ids:
+            _logger.info('Checking internal notify — employee: %s, user_id: %s', emp.name, emp.user_id)
+            if emp.user_id and emp.user_id.partner_id:
+                partner_ids.append(emp.user_id.partner_id.id)
+                _logger.info('Partner added for internal notification: %s (id: %s)', emp.user_id.partner_id.name, emp.user_id.partner_id.id)
+            else:
+                _logger.info('Employee "%s" has no linked Odoo user — skipping internal notification.', emp.name)
 
         if partner_ids:
             internal_body = _(
@@ -177,22 +188,29 @@ class EmployeeDocument(models.Model):
                 _logger.info('Internal notification sent for document "%s" to partner ids %s.', self.document_name, partner_ids)
             except Exception as e:
                 _logger.error('Failed to send internal notification for doc %s: %s', self.id, e)
+        else:
+            _logger.info('No partners found for internal notification for document "%s".', self.document_name)
 
     @api.model
     def _cron_send_expiry_notifications(self):
         today = date.today()
+        _logger.info('Cron started — today: %s', today)
 
         def send_for_range(days_before, notified_field, extra_domain=[]):
             target_date = today + timedelta(days=days_before)
+            _logger.info('Checking %d-day window — target_date: %s', days_before, target_date)
             docs = self.search([
                 ('expiry_date', '=', target_date),
                 (notified_field, '=', False),
                 ('notify_employee_ids', '!=', False),
             ] + extra_domain)
+            _logger.info('Found %d document(s) for %d-day window.', len(docs), days_before)
             for doc in docs:
+                _logger.info('Processing doc: "%s" (id: %s)', doc.document_name, doc.id)
                 try:
                     doc._send_expiry_notification(days_before=days_before)
                     doc[notified_field] = True
+                    _logger.info('Flag "%s" set to True for doc "%s".', notified_field, doc.document_name)
                 except Exception as e:
                     _logger.error('Failed to send %s-day notice for doc %s: %s', days_before, doc.id, e)
             return len(docs)
@@ -202,4 +220,4 @@ class EmployeeDocument(models.Model):
         c16 = send_for_range(16, 'notified_16')
         c7 = send_for_range(7, 'notified_7')
 
-        _logger.info('Document expiry cron done — 30d: %d, 23d: %d, 16d: %d, 7d: %d', c30, c23, c16, c7)
+        _logger.info('Cron finished — 30d: %d, 23d: %d, 16d: %d, 7d: %d', c30, c23, c16, c7)
