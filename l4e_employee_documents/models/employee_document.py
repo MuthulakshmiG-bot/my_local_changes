@@ -10,6 +10,7 @@ class EmployeeDocument(models.Model):
     _name = 'l4e.employee.document'
     _description = 'Employee Document'
     _order = 'expiry_date asc, document_name asc'
+    _inherit = ['mail.thread', 'mail.activity.mixin']
 
     document_name = fields.Char(string='Document Name', required=True)
     document_file = fields.Binary(string='Document', attachment=True)
