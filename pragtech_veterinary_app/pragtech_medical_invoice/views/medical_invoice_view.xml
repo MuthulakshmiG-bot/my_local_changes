@@ -105,9 +105,9 @@
 <!--                        'default_physician_id': doctor-->
                         <list editable="bottom">
                             <!-- hidden auto fields -->
-                            <field name="appointment_id" readonly="1"/>
-                            <field name="patient_id" readonly="1"/>
-                            <field name="physician_id" readonly="1"/>
+<!--                            <field name="appointment_id" readonly="1"/>-->
+<!--                            <field name="patient_id" readonly="1"/>-->
+<!--                            <field name="physician_id" readonly="1"/>-->
 
                             <field name="test_id"/>
                             <field name="test_price"/>
@@ -115,10 +115,10 @@
                             <field name="urgent"/>
                             <field name="comments"/>
 
-                            <button name="confirm" string="Confirm" type="object" invisible="state != 'draft'"/>
-                            <button name="create_invoice" string="Create Invoice" type="object" invisible="state != 'confirmed' or invoice_id != False"/>
+<!--                            <button name="confirm" string="Confirm" type="object" invisible="state != 'draft'"/>-->
+<!--                            <button name="create_invoice" string="Create Invoice" type="object" invisible="state != 'confirmed' or invoice_id != False"/>-->
                             <button name="done" string="Create Result" type="object" invisible="validity_status != 'invoiced' or state == 'done'"/>
-                            <button name="cancel" string="Cancel" type="object" invisible="state != 'draft'"/>
+<!--                            <button name="cancel" string="Cancel" type="object" invisible="state != 'draft'"/>-->
                         </list>
                     </field>
                 </page>
